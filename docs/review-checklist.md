@@ -75,7 +75,7 @@ required.
 ## Previous release review
 
 Checklist source:
-https://github.com/ChristianHaake/DEV-Memory/blob/main/standards/haak3-webapps/docs/review-checklist.md
+https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps/docs/review-checklist.md
 
 ## Release
 
