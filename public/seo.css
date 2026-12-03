@@ -2,11 +2,12 @@
 .seo-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid #d5d8df; }
 .seo-header img { width: 44px; height: 44px; object-fit: contain; }
 .seo-header nav, .seo-footer nav, .seo-languages { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
-.seo-header a, .seo-footer a, .seo-languages a { color: #17418f; }
+.seo-header a, .seo-footer a, .seo-languages a, .seo-related a { color: #17418f; }
 .seo-languages { margin: 0 0 1.5rem; font-size: .9rem; }
 .seo-languages [aria-current="page"] { font-weight: 700; text-decoration: none; color: inherit; }
 .seo-page .markdown-body { max-width: 72ch; }
 .seo-page .markdown-body h1 { line-height: 1.15; }
 .seo-page .markdown-body blockquote { border-left: 4px solid #245dcc; padding-left: 1rem; margin-left: 0; }
+.seo-related { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #d5d8df; }
 .seo-footer { padding: 1.5rem 1.25rem; border-top: 1px solid #d5d8df; }
 @media (max-width: 600px) { .seo-header { align-items: flex-start; flex-direction: column; } }

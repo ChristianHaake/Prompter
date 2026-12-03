@@ -47,6 +47,7 @@ test('public content is complete HTML without JavaScript', async ({ page, reques
 
 test('localized pages link to all reciprocal language versions', async ({ page }) => {
   await page.goto('/fr/hilfe/');
+  await expect(page.locator('.seo-related a[href="/fr/referat-ueben/"]')).toBeVisible();
   for (const [lang, path] of [
     ['de', '/hilfe/'], ['en', '/en/hilfe/'], ['fr', '/fr/hilfe/'],
     ['es', '/es/hilfe/'], ['nl', '/nl/hilfe/'],

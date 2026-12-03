@@ -10,11 +10,11 @@ const locales = ['de', 'en', 'fr', 'es', 'nl'];
 const translatedPages = ['hilfe', 'ueber', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'datenschutz', 'impressum', 'beispiele', 'online-teleprompter', 'referat-ueben'];
 const noindexPages = new Set(['agb', 'datenschutz', 'impressum']);
 const labels = {
-  de: { app: 'Teleprompter öffnen', help: 'Hilfe', examples: 'Beispiel', teachers: 'Für Lehrkräfte', privacy: 'Datenschutz', imprint: 'Impressum', skip: 'Zum Inhalt springen', language: 'Sprache', navigation: 'Navigation', legal: 'Rechtliches' },
-  en: { app: 'Open teleprompter', help: 'Help', examples: 'Example', teachers: 'For teachers', privacy: 'Privacy', imprint: 'Imprint', skip: 'Skip to content', language: 'Language', navigation: 'Navigation', legal: 'Legal' },
-  fr: { app: 'Ouvrir le téléprompteur', help: 'Aide', examples: 'Exemple', teachers: 'Pour les enseignants', privacy: 'Confidentialité', imprint: 'Mentions légales', skip: 'Aller au contenu', language: 'Langue', navigation: 'Navigation', legal: 'Informations légales' },
-  es: { app: 'Abrir teleprónter', help: 'Ayuda', examples: 'Ejemplo', teachers: 'Para docentes', privacy: 'Privacidad', imprint: 'Aviso legal', skip: 'Ir al contenido', language: 'Idioma', navigation: 'Navegación', legal: 'Información legal' },
-  nl: { app: 'Teleprompter openen', help: 'Help', examples: 'Voorbeeld', teachers: 'Voor docenten', privacy: 'Privacy', imprint: 'Colofon', skip: 'Naar de inhoud springen', language: 'Taal', navigation: 'Navigatie', legal: 'Juridische informatie' },
+  de: { app: 'Teleprompter öffnen', help: 'Hilfe', examples: 'Beispiel', teachers: 'Für Lehrkräfte', privacy: 'Datenschutz', imprint: 'Impressum', skip: 'Zum Inhalt springen', language: 'Sprache', navigation: 'Navigation', legal: 'Rechtliches', teleprompter: 'Online-Teleprompter', practice: 'Referat üben', related: 'Weitere Anleitungen' },
+  en: { app: 'Open teleprompter', help: 'Help', examples: 'Example', teachers: 'For teachers', privacy: 'Privacy', imprint: 'Imprint', skip: 'Skip to content', language: 'Language', navigation: 'Navigation', legal: 'Legal', teleprompter: 'Online teleprompter', practice: 'Practise a talk', related: 'More guides' },
+  fr: { app: 'Ouvrir le téléprompteur', help: 'Aide', examples: 'Exemple', teachers: 'Pour les enseignants', privacy: 'Confidentialité', imprint: 'Mentions légales', skip: 'Aller au contenu', language: 'Langue', navigation: 'Navigation', legal: 'Informations légales', teleprompter: 'Téléprompteur en ligne', practice: 'Préparer un exposé', related: 'Autres guides' },
+  es: { app: 'Abrir teleprónter', help: 'Ayuda', examples: 'Ejemplo', teachers: 'Para docentes', privacy: 'Privacidad', imprint: 'Aviso legal', skip: 'Ir al contenido', language: 'Idioma', navigation: 'Navegación', legal: 'Información legal', teleprompter: 'Teleprónter en línea', practice: 'Ensayar una exposición', related: 'Más guías' },
+  nl: { app: 'Teleprompter openen', help: 'Help', examples: 'Voorbeeld', teachers: 'Voor docenten', privacy: 'Privacy', imprint: 'Colofon', skip: 'Naar de inhoud springen', language: 'Taal', navigation: 'Navigatie', legal: 'Juridische informatie', teleprompter: 'Online teleprompter', practice: 'Spreekbeurt oefenen', related: 'Meer handleidingen' },
 };
 const descriptions = {
   'beispiele': 'Photosynthese in 90 Sekunden erklären: Beispielskript und Übungsablauf für ein kurzes Referat mit dem Online-Teleprompter Prompter.',
@@ -79,7 +79,7 @@ ${cssLinks}
 <body>
 <a class="skip-link" href="#content">${label.skip}</a>
 <header class="seo-header"><a href="/" aria-label="Prompter"><img src="/logo.png" alt="Prompter" width="44" height="44" /></a><nav aria-label="${label.navigation}"><a href="/">${label.app}</a><a href="${prefix}hilfe/">${label.help}</a><a href="${prefix}beispiele/">${label.examples}</a><a href="${prefix}fuer-lehrkraefte/">${label.teachers}</a></nav></header>
-<main id="content" class="seo-page">${languageLinks}<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer })}</article></main>
+<main id="content" class="seo-page">${languageLinks}<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer })}</article><nav class="seo-related" aria-label="${label.related}"><a href="${prefix}online-teleprompter/">${label.teleprompter}</a><a href="${prefix}referat-ueben/">${label.practice}</a><a href="${prefix}beispiele/">${label.examples}</a></nav></main>
 <footer class="seo-footer"><nav aria-label="${label.legal}"><a href="${prefix}datenschutz/">${label.privacy}</a><a href="${prefix}impressum/">${label.imprint}</a><a href="https://github.com/ChristianHaake/Prompter">GitHub</a></nav></footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0315bf4d3c443be8958d9a34c948b79"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
