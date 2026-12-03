@@ -64,8 +64,11 @@
 - [x] Previous Stage Worker version
   `04d26a77-873b-4977-9016-ab008297e657` is recorded as the Stage rollback
   target.
-- [ ] The exact production rollback artifact is recorded before production
-  deployment.
+- [x] Cloudflare deployment `4e2b92c7-bbb6-497e-82eb-e82f63b0eb75` served
+  Live Worker version `ddf2a8a9-f784-4da1-b9ab-010f88410a82` at 100% when
+  checked on 2026-12-04. This is the current production rollback reference.
+- [ ] Recheck the active Live deployment immediately before production release
+  and record its version as the final rollback target.
 
 Stage deployment completed on 2026-11-26; device results and operator approval
 remain to be recorded. GitHub Actions was enabled for the repository on
@@ -83,7 +86,7 @@ a separate Stage check before production.
 
 Rollback source baseline: `c5b16b3` on `main`, with compatible
 `prompter_project_v1`, `prompter_pitch_history_v1`, and `.prompter` schema 1.0.
-The exact deployable rollback artifact must be recorded at release time.
+Revalidate the Cloudflare version recorded above at release time.
 
 ### Reproduce the automated checks
 
