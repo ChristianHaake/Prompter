@@ -19,6 +19,12 @@
 - [x] Mobile Lighthouse identified a footer shift (CLS 0.358). Reserving
   viewport height for the app reduced local laboratory CLS to 0.001, with
   LCP at 2.1 s. Search Console still has insufficient field data.
+- [x] Updated Stage Worker version `6b6f9215-d290-432a-96fe-57e85cdb52f1`
+  passed 113 Chromium/mobile Chromium/WebKit browser tests with one known
+  WebKit offline skip on 2026-12-04. Mobile Lighthouse on the Stage home page
+  scored 98 for performance, with LCP 2.0 s and CLS 0. The prior version
+  `462c8a50-0bbf-4fd3-8d5b-57bdada90be2` is the current Stage rollback
+  target.
 - [ ] Submit the sitemap after production release and inspect indexing and
   mobile Core Web Vitals.
 - [ ] Operator review of legal text and translations and the manual release

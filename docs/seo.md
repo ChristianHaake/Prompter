@@ -57,6 +57,9 @@ downloaded through Safari and kept outside this public repository.
 Lighthouse on the Stage home page found a layout shift of 0.358 before the
 initial app render. The footer moved when JavaScript populated the empty main
 element. Reserving viewport height for `#app` reduced CLS to 0.001 in a local
-mobile Lighthouse run on 2026-12-04; LCP was 2.1 s in that run. Laboratory
-values are diagnostic and do not replace the unavailable Core Web Vitals field
-data in Search Console.
+mobile Lighthouse run on 2026-12-04; LCP was 2.1 s in that run. After deploying
+the change to Stage, a mobile Lighthouse run scored 98 for performance, with
+LCP 2.0 s and CLS 0. Stage continued to return `X-Robots-Tag: noindex` for
+the root and sampled content pages, and unknown paths returned HTTP 404.
+Laboratory values are diagnostic and do not replace the unavailable Core Web
+Vitals field data in Search Console.
