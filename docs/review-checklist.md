@@ -16,6 +16,9 @@
   is the Stage rollback target.
 - [x] Search Console baseline exported as CSV outside this repository on
   2026-12-03. See `docs/seo.md` for the observed figures.
+- [x] Mobile Lighthouse identified a footer shift (CLS 0.358). Reserving
+  viewport height for the app reduced local laboratory CLS to 0.001, with
+  LCP at 2.1 s. Search Console still has insufficient field data.
 - [ ] Submit the sitemap after production release and inspect indexing and
   mobile Core Web Vitals.
 - [ ] Operator review of legal text and translations and the manual release

@@ -51,3 +51,12 @@ last updated 2026-11-30, showed 0 indexed pages and 1 crawled but currently not
 indexed page. Mobile and desktop Core Web Vitals had insufficient field data
 for the preceding 90 days. The performance and indexing CSV exports were
 downloaded through Safari and kept outside this public repository.
+
+## Mobile laboratory check
+
+Lighthouse on the Stage home page found a layout shift of 0.358 before the
+initial app render. The footer moved when JavaScript populated the empty main
+element. Reserving viewport height for `#app` reduced CLS to 0.001 in a local
+mobile Lighthouse run on 2026-12-04; LCP was 2.1 s in that run. Laboratory
+values are diagnostic and do not replace the unavailable Core Web Vitals field
+data in Search Console.
