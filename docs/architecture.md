@@ -126,6 +126,13 @@ The app targets Cloudflare static asset deployment via Wrangler.
 - Output directory: `dist`
 - Wrangler config: `wrangler.jsonc`
 - SPA fallback: Vite PWA uses `navigateFallback: /index.html`
+- SEO content: the build script turns the localized Markdown pages into static
+  HTML under language-specific paths. PWA navigation fallback is limited to `/`;
+  Cloudflare serves unmatched paths with HTTP 404. Legacy hash links still work.
+- Indexing: static pages have unique metadata, self-canonicals, and reciprocal
+  `hreflang`; `robots.txt` and `sitemap.xml` contain only live URLs. The draft
+  terms and legal notices are reachable but carry `noindex`. A host-specific
+  `_headers` rule adds `X-Robots-Tag: noindex` to the Stage domain.
 - Headers: `public/_headers`
 - Cache policy: HTML, service worker, registration script, manifest, and
   favicon revalidate; fingerprinted assets are immutable.

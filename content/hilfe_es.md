@@ -14,6 +14,13 @@ Prompter es un teleprónter local que funciona en el navegador. Puedes escribir 
 6. Usa las flechas derecha e izquierda o Re Pág/Av Pág para saltar entre encabezados y marcadores de sección.
 7. Pulsa `R` para reiniciar y Escape para volver al editor. Las ejecuciones completadas y canceladas aparecen en el historial de presentaciones.
 
+## Probarlo en 90 segundos
+
+Abre el [ejemplo sobre la fotosíntesis](/es/beispiele/) y carga el proyecto en
+la aplicación. Lee el inicio en voz alta en la vista previa, reformula una frase
+difícil y haz un ensayo con la opción de 90 segundos. Después compara la
+duración prevista con la real en el historial local.
+
 ## Vista previa y formato
 
 La vista previa usa la misma presentación visual que el modo de presentación y se puede reproducir, pero no incluye la cuenta atrás ni añade entradas al historial. Los cambios en el tamaño de fuente, el interlineado, el modo espejo y la línea de enfoque se muestran al instante.

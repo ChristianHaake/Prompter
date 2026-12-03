@@ -8,7 +8,7 @@ const locales = {
     history: 'Pitch-Verlauf',
     previewBack: 'Vorschau schließen', back: 'Zurück', fullscreen: 'Vollbild', faster: 'Geschwindigkeit erhöhen',
     helpBody: 'lokaler Browser-Teleprompter',
-    headings: ['Hilfe', 'Über Prompter', 'Für Lehrkräfte', 'Unterstützen', 'Nutzungsbedingungen (AGB)', 'Datenschutzerklärung', 'Impressum'],
+    headings: ['Hilfe', 'Über Prompter', 'Teleprompter für den Unterricht: Anleitung für Lehrkräfte', 'Unterstützen', 'Nutzungsbedingungen (AGB)', 'Datenschutzerklärung', 'Impressum'],
     example: 'Beispielprojekt', exampleAction: 'Beispielprojekt öffnen', exampleBody: 'lokales Beispielprojekt zur Photosynthese',
   },
   en: {
@@ -35,7 +35,7 @@ const locales = {
     history: 'Historial de presentaciones',
     previewBack: 'Cerrar vista previa', back: 'Volver', fullscreen: 'Pantalla completa', faster: 'Aumentar velocidad',
     helpBody: 'teleprónter local que funciona en el navegador',
-    headings: ['Ayuda', 'Acerca de Prompter', 'Para docentes', 'Apoyar', 'Condiciones de uso (AGB)', 'Política de privacidad', 'Aviso legal'],
+    headings: ['Ayuda', 'Acerca de Prompter', 'Teleprónter en clase: guía para docentes', 'Apoyar', 'Condiciones de uso (AGB)', 'Política de privacidad', 'Aviso legal'],
     example: 'Proyecto de ejemplo', exampleAction: 'Abrir proyecto de ejemplo', exampleBody: 'proyecto local de ejemplo sobre la fotosíntesis',
   },
   nl: {
@@ -44,7 +44,7 @@ const locales = {
     history: 'Presentatiegeschiedenis',
     previewBack: 'Voorbeeld sluiten', back: 'Terug', fullscreen: 'Volledig scherm', faster: 'Sneller',
     helpBody: 'lokale teleprompter in de browser',
-    headings: ['Hulp', 'Over Prompter', 'Voor docenten', 'Steunen', 'Gebruiksvoorwaarden (algemene voorwaarden)', 'Privacyverklaring', 'Colofon'],
+    headings: ['Hulp', 'Over Prompter', 'Teleprompter in de les: handleiding voor docenten', 'Steunen', 'Gebruiksvoorwaarden (algemene voorwaarden)', 'Privacyverklaring', 'Colofon'],
     example: 'Voorbeeldproject', exampleAction: 'Voorbeeldproject openen', exampleBody: 'lokaal voorbeeldproject over fotosynthese',
   },
 } as const;

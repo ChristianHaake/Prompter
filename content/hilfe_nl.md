@@ -18,6 +18,13 @@ script, stelt de doelduur en leesbaarheid in en start de presentatiemodus.
 7. Gebruik `R` om opnieuw te beginnen en Escape om terug te keren naar de editor.
    Afgeronde en afgebroken presentaties verschijnen in de presentatiegeschiedenis.
 
+## Probeer het in 90 seconden
+
+Open het [voorbeeld over fotosynthese](/nl/beispiele/) en laad het project in de
+app. Lees het begin hardop in het voorbeeld, herschrijf een moeilijke zin in je
+eigen woorden en oefen met de instelling van 90 seconden. Vergelijk daarna de
+streeftijd en de werkelijke duur in de lokale presentatiegeschiedenis.
+
 ## Voorbeeld en opmaak
 
 Het voorbeeld gebruikt dezelfde weergave als de presentatiemodus en kan worden

@@ -1,0 +1,65 @@
+import { test, expect } from '@playwright/test';
+
+test.use({ javaScriptEnabled: false });
+
+test('public content is complete HTML without JavaScript', async ({ page, request }) => {
+  for (const [path, lang, heading] of [
+    ['/hilfe/', 'de', 'Hilfe'],
+    ['/en/hilfe/', 'en', 'Help'],
+    ['/fr/hilfe/', 'fr', 'Aide'],
+    ['/es/hilfe/', 'es', 'Ayuda'],
+    ['/nl/hilfe/', 'nl', 'Hulp'],
+    ['/beispiele/', 'de', '90-Sekunden-Beispiel: Photosynthese erklären'],
+    ['/fuer-lehrkraefte/', 'de', 'Teleprompter für den Unterricht: Anleitung für Lehrkräfte'],
+    ['/online-teleprompter/', 'de', 'Online-Teleprompter für kurze Präsentationen'],
+    ['/referat-ueben/', 'de', 'Referat üben mit einem Teleprompter'],
+  ] as const) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('article h1')).toHaveText(heading);
+    await expect(page.locator('article')).not.toBeEmpty();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://prompter.haak3.de${path}`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+  }
+
+  for (const locale of ['de', 'en', 'fr', 'es', 'nl']) {
+    for (const route of ['beispiele', 'online-teleprompter', 'referat-ueben', 'fuer-lehrkraefte']) {
+      const path = `${locale === 'de' ? '' : `/${locale}`}/${route}/`;
+      const response = await page.goto(path);
+      expect([200, 304]).toContain(response?.status());
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page.locator('article h1')).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://prompter.haak3.de${path}`);
+    }
+  }
+
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain('Sitemap: https://prompter.haak3.de/sitemap.xml');
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  const xml = await sitemap.text();
+  expect(xml).toContain('https://prompter.haak3.de/hilfe/');
+  expect(xml).toContain('https://prompter.haak3.de/en/hilfe/');
+  expect(xml).not.toContain('https://prompter.haak3.de/agb/');
+});
+
+test('localized pages link to all reciprocal language versions', async ({ page }) => {
+  await page.goto('/fr/hilfe/');
+  await expect(page.locator('.seo-related a[href="/fr/referat-ueben/"]')).toBeVisible();
+  for (const [lang, path] of [
+    ['de', '/hilfe/'], ['en', '/en/hilfe/'], ['fr', '/fr/hilfe/'],
+    ['es', '/es/hilfe/'], ['nl', '/nl/hilfe/'],
+  ] as const) {
+    await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`))
+      .toHaveAttribute('href', `https://prompter.haak3.de${path}`);
+  }
+});
+
+test('unapproved terms remain accessible but are not indexable', async ({ page }) => {
+  const response = await page.goto('/agb/');
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('article')).toContainText('Entwurf zur Betreiberprüfung');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+});

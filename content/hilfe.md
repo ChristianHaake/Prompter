@@ -18,6 +18,13 @@ Skript, stellst Zieldauer und Lesbarkeit ein und startest den Präsentationsmodu
 7. Mit `R` zurücksetzen und mit Escape zum Editor zurückkehren. Abgeschlossene
    und abgebrochene Durchläufe erscheinen im Pitch-Verlauf.
 
+## In 90 Sekunden ausprobieren
+
+Öffne das [Photosynthese-Beispiel](/beispiele/) und lade das Projekt in der App.
+Lies den Einstieg laut in der Vorschau, ersetze eine schwierige Formulierung
+durch eigene Worte und starte einen Durchlauf mit der 90-Sekunden-Vorlage.
+Vergleiche danach im lokalen Pitch-Verlauf Zielzeit und tatsächliche Dauer.
+
 ## Vorschau und Formatierung
 
 Die Vorschau nutzt dieselbe Darstellung wie der Präsentationsmodus und lässt sich

@@ -14,6 +14,13 @@ Prompter est un téléprompteur local dans le navigateur. Vous pouvez écrire ou
 6. Utilisez les flèches gauche/droite ou Page précédente/Page suivante pour passer d’un titre ou repère de section à l’autre.
 7. Appuyez sur `R` pour réinitialiser et sur Échap pour revenir à l’éditeur. Les passages terminés ou interrompus apparaissent dans l’historique des présentations.
 
+## Essayer en 90 secondes
+
+Ouvre l’[exemple sur la photosynthèse](/fr/beispiele/) et charge le projet dans
+l’application. Lis le début à voix haute dans l’aperçu, reformule un passage
+difficile et lance un essai avec le réglage de 90 secondes. Compare ensuite la
+durée visée et la durée réelle dans l’historique local.
+
 ## Aperçu et mise en forme
 
 L’aperçu utilise le même affichage que le mode présentation et peut être lu, mais il n’affiche pas le compte à rebours et n’ajoute aucun passage à l’historique. Les changements de taille de police, d’interligne, de mode miroir et de ligne de repère y sont visibles immédiatement.
