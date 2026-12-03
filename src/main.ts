@@ -8,12 +8,24 @@ import { t, type TranslationKey } from './i18n';
 import type { Language } from './types';
 import exampleProject from '../docs/examples/photosynthese-90s.prompter?raw';
 
-const contentFiles = import.meta.glob('../content/*.md', {
+const contentFiles = import.meta.glob([
+  '../content/*.md',
+  '!../content/beispiele*.md',
+  '!../content/online-teleprompter*.md',
+  '!../content/referat-ueben*.md',
+], {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-const contentPages = new Set(['hilfe', 'ueber', 'datenschutz', 'impressum', 'fuer-lehrkraefte', 'unterstuetzung', 'agb']);
+const contentPages = new Set(['hilfe', 'ueber', 'datenschutz', 'impressum', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'beispiele']);
+const homeSeo: Record<Language, { title: string; description: string }> = {
+  de: { title: 'Online-Teleprompter für Referate und Präsentationen | Prompter', description: 'Online-Teleprompter für Referate, Pitches und kurze Präsentationen. Skript schreiben, Tempo einstellen und direkt im Browser üben – ohne Konto oder Upload.' },
+  en: { title: 'Online teleprompter for talks and presentations | Prompter', description: 'Write a script, set the pace and rehearse a presentation in your browser. No account or script upload required.' },
+  fr: { title: 'Téléprompteur en ligne pour les exposés | Prompter', description: 'Rédigez un texte, réglez la vitesse et entraînez-vous directement dans le navigateur, sans compte ni transfert de texte.' },
+  es: { title: 'Teleprónter en línea para exposiciones | Prompter', description: 'Escribe un guion, ajusta la velocidad y ensaya en el navegador, sin cuenta ni subir el texto.' },
+  nl: { title: 'Online teleprompter voor spreekbeurten | Prompter', description: 'Schrijf je script, stel het tempo in en oefen in de browser, zonder account of upload van je tekst.' },
+};
 
 const languageSelect = document.querySelector<HTMLSelectElement>('#lang-select');
 languageSelect?.addEventListener('change', () => store.setLanguage(languageSelect.value as Language));
@@ -31,12 +43,23 @@ function updateShellTranslations() {
     if (key) el.setAttribute('aria-label', t(key));
   });
   if (languageSelect) languageSelect.value = store.getState().language;
+  const contentLinks = document.querySelectorAll<HTMLAnchorElement>('.app-header .header-button, .footer-nav a[href^="/"]');
+  const localePrefix = store.getState().language === 'de' ? '' : `/${store.getState().language}`;
+  contentLinks.forEach(link => {
+    const page = link.pathname.split('/').filter(Boolean).at(-1);
+    if (page && contentPages.has(page)) link.href = `${localePrefix}/${page}/`;
+  });
   const repositoryLink = document.querySelector<HTMLAnchorElement>('.github-link');
   if (repositoryLink) {
     repositoryLink.title = t('nav.repository');
     repositoryLink.setAttribute('aria-label', t('nav.repository'));
   }
   document.documentElement.lang = store.getState().language;
+  const seo = homeSeo[store.getState().language];
+  document.title = seo.title;
+  document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', seo.description);
+  document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', seo.title);
+  document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', seo.description);
 }
 
 function updateProjectTheme() {

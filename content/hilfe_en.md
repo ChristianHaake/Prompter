@@ -14,6 +14,13 @@ Prompter is a local browser teleprompter. You write or open a script, adjust the
 6. Use left/right arrow or Page Up/Page Down to jump between headings and section markers.
 7. Use `R` to reset and Escape to return to the editor. Completed and cancelled runs appear in the pitch history.
 
+## Try it in 90 seconds
+
+Open the [photosynthesis example](/en/beispiele/) and load the project in the app.
+Read the opening aloud in Preview, replace a difficult phrase with your own
+words and run it with the 90-second preset. Then compare your target and actual
+times in the local pitch history.
+
 ## Preview and Formatting
 
 Preview uses the same display as presentation mode and can be played back, but it skips the countdown and does not write pitch history. Font size, line height, mirror mode, and focus-line changes update immediately.

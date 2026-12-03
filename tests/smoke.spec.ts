@@ -46,7 +46,7 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
 
   const supportLink = page.locator('.support-link');
   await expect(supportLink).toBeVisible();
-  await expect(supportLink).toHaveAttribute('href', '#/unterstuetzung');
+  await expect(supportLink).toHaveAttribute('href', '/unterstuetzung/');
   await expect(supportLink).toContainText('Unterstützen');
 
   await expect(page.locator('.footer-local')).toContainText('Dein Skript bleibt in diesem Browser');
@@ -430,7 +430,7 @@ test('all five languages have content pages and preserve the draft', async ({ pa
   };
   await page.goto('/');
   await page.locator('#project-text').fill('My unchanged draft');
-  await page.locator('a[href="#/hilfe"]').click();
+  await page.goto('/#/hilfe');
   await page.locator('.back-link').click();
 
   for (const language of ['de', 'en', 'fr', 'es', 'nl']) {
@@ -450,7 +450,7 @@ test('all five languages have content pages and preserve the draft', async ({ pa
 test('opening the local example requires confirmation and preserves a cancelled draft', async ({ page }) => {
   await page.goto('/');
   await page.locator('#project-text').fill('Keep this script');
-  await page.locator('a[href="#/beispiele"]').click();
+  await page.goto('/#/beispiele');
   page.once('dialog', dialog => dialog.dismiss());
   await page.locator('#load-example').click();
   await page.goto('/');
@@ -676,7 +676,7 @@ test('responsive shell and footer remain reachable without overflow', async ({ p
     expect(language?.height).toBeGreaterThanOrEqual(44);
     expect(support?.height).toBeGreaterThanOrEqual(44);
     for (const route of ['hilfe', 'beispiele', 'ueber', 'agb', 'impressum', 'datenschutz', 'unterstuetzung']) {
-      await expect(page.locator(`.footer-nav a[href="#/${route}"]`)).toBeVisible();
+      await expect(page.locator(`.footer-nav a[href="/${route}/"]`)).toBeVisible();
     }
     if (viewport.width <= 800) {
       const text = await page.locator('.preview-panel').boundingBox();

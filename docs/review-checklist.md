@@ -1,5 +1,21 @@
 # Release Review
 
+## SEO implementation — 2026-12-03
+
+- [x] Static HTML content pages have crawlable text, localized metadata,
+  self-canonicals, reciprocal `hreflang`, and canonical Live sitemap entries.
+- [x] Existing hash routes and app editor remain covered by browser tests.
+- [x] Unknown Cloudflare paths return HTTP 404 in local Wrangler verification.
+- [x] Stage-specific `X-Robots-Tag: noindex` rule is parsed by local Wrangler.
+- [x] AGB draft and legal pages remain available but are excluded from indexing.
+- [ ] Confirm Stage `X-Robots-Tag` on the deployed domain and complete Stage
+  smoke tests.
+- [ ] Export Search Console baseline, submit the sitemap after production
+  release, and inspect indexing and mobile Core Web Vitals.
+- [ ] Operator review of legal text and translations and the manual release
+  checks below remain necessary before production publication.
+
+
 ## Redesign 1.1.0 — 2026-11-26
 
 - [x] Core editor, local project format, import failure recovery, history, CSV,

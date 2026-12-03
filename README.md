@@ -181,12 +181,24 @@ Auf Linux läuft der Befehl ohne Projektfilter auch mit Firefox.
 - `src/store.ts`: Projektzustand, Validierung, Persistenz, Undo, Pitch-History.
 - `src/analytics.ts`: Analytics und CSV-Export.
 - `content/`: gebündelte Markdown-Seiten.
+- `scripts/build-seo-pages.mjs`: erzeugt beim Build eigenständige HTML-Seiten,
+  `robots.txt`, `sitemap.xml` und eine 404-Seite aus den Inhalten.
 - `public/_headers`: Produktions-Header für Cloudflare-Auslieferung.
 - `tests/`: Vitest-Unit-Tests und Playwright-Smoke-Tests.
 - `docs/`: Architektur, Review-Checklist, Beispielprojekt, Screenshots und
   manuelle Release-Checks.
 
 Weitere Details stehen in [docs/architecture.md](docs/architecture.md).
+
+## Suchmaschinen
+
+Die App bleibt unter `/` erreichbar. Öffentlich nutzbare Anleitungen und
+Beispiele liegen zusätzlich als vollständige HTML-Seiten unter eigenen Pfaden,
+etwa `/hilfe/`, `/beispiele/` und `/en/hilfe/`. Bestehende `/#/…`-Links bleiben
+für alte Verweise funktionsfähig. Unbekannte Pfade liefern auf Cloudflare HTTP
+404. Die Stage-Domain erhält `X-Robots-Tag: noindex`; die Sitemap enthält nur
+kanonische Live-Adressen. Einzelheiten und die Mess-Checkliste stehen in
+[docs/seo.md](docs/seo.md).
 
 ## Lizenz
 
