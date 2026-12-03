@@ -41,3 +41,13 @@
 No traffic target is asserted until Search Console baseline and post-release
 data exist. Google indexing and field performance cannot be verified from a
 local build or Stage alone.
+
+## Baseline recorded 2026-12-03
+
+The Search Console property for `https://prompter.haak3.de/` showed 0 clicks,
+0 impressions, 0% CTR, and no search queries for the three-month report range
+(the visible chart covered 2026-11-29 through 2026-12-01). The indexing report,
+last updated 2026-11-30, showed 0 indexed pages and 1 crawled but currently not
+indexed page. Mobile and desktop Core Web Vitals had insufficient field data
+for the preceding 90 days. The performance and indexing CSV exports were
+downloaded through Safari and kept outside this public repository.

@@ -8,10 +8,16 @@
 - [x] Unknown Cloudflare paths return HTTP 404 in local Wrangler verification.
 - [x] Stage-specific `X-Robots-Tag: noindex` rule is parsed by local Wrangler.
 - [x] AGB draft and legal pages remain available but are excluded from indexing.
-- [ ] Confirm Stage `X-Robots-Tag` on the deployed domain and complete Stage
-  smoke tests.
-- [ ] Export Search Console baseline, submit the sitemap after production
-  release, and inspect indexing and mobile Core Web Vitals.
+- [x] Stage `X-Robots-Tag: noindex` is present on the deployed root and content
+  pages. `/hilfe` redirects to `/hilfe/`, sitemap is XML, and unknown paths are
+  HTTP 404. Worker version `462c8a50-0bbf-4fd3-8d5b-57bdada90be2` passed
+  113 Chromium/mobile Chromium/WebKit browser tests with one known WebKit
+  offline skip. Previous version `17ce622f-5254-4372-9c4c-a8b476c98cf0`
+  is the Stage rollback target.
+- [x] Search Console baseline exported as CSV outside this repository on
+  2026-12-03. See `docs/seo.md` for the observed figures.
+- [ ] Submit the sitemap after production release and inspect indexing and
+  mobile Core Web Vitals.
 - [ ] Operator review of legal text and translations and the manual release
   checks below remain necessary before production publication.
 
