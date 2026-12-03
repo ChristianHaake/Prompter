@@ -144,6 +144,10 @@ main {
   padding: 0 clamp(16px, 4vw, 64px) calc(var(--fixed-footer-space) + 24px);
 }
 
+#app {
+  min-height: 100dvh;
+}
+
 .intro {
   display: flex;
   align-items: end;
