@@ -82,7 +82,7 @@ ${cssLinks}
 <a class="skip-link" href="#content">${label.skip}</a>
 <header class="seo-header"><a href="/" aria-label="Prompter"><img src="/logo.png" alt="Prompter" width="44" height="44" /></a><nav aria-label="${label.navigation}"><a href="/">${label.app}</a><a href="${prefix}hilfe/">${label.help}</a><a href="${prefix}beispiele/">${label.examples}</a><a href="${prefix}fuer-lehrkraefte/">${label.teachers}</a></nav></header>
 <main id="content" class="seo-page">${languageLinks}<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer })}</article><nav class="seo-related" aria-label="${label.related}"><a href="${prefix}online-teleprompter/">${label.teleprompter}</a><a href="${prefix}referat-ueben/">${label.practice}</a><a href="${prefix}beispiele/">${label.examples}</a></nav></main>
-<footer class="seo-footer"><nav aria-label="${label.legal}"><a href="${prefix}kontakt/">${label.contact}</a><a href="${prefix}datenschutz/">${label.privacy}</a><a href="${prefix}impressum/">${label.imprint}</a><a href="https://github.com/ChristianHaake/Prompter">GitHub</a></nav></footer>
+<footer class="seo-footer"><nav aria-label="${label.legal}"><a href="${prefix}kontakt/">${label.contact}</a><a href="${prefix}datenschutz/">${label.privacy}</a><a href="${prefix}impressum/">${label.imprint}</a><a href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0315bf4d3c443be8958d9a34c948b79"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>`;

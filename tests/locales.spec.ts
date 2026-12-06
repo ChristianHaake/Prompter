@@ -135,6 +135,17 @@ test('every language renders without raw translation keys and localizes the foot
     await page.locator('#lang-select').selectOption(language);
     await expect(page.locator('html')).toHaveAttribute('lang', language);
 
+    // Open the collapsed settings groups so that their text is part of the
+    // rendered output and a leaked key cannot hide inside a closed details.
+    const groups = page.locator('details.settings-disclosure');
+    const groupCount = await groups.count();
+    for (let index = 0; index < groupCount; index++) {
+      const group = groups.nth(index);
+      if (!(await group.evaluate(element => element.hasAttribute('open')))) {
+        await group.locator('summary').click();
+      }
+    }
+
     const bodyText = await page.locator('body').innerText();
     const leakedKeys = bodyText
       .split('\n')

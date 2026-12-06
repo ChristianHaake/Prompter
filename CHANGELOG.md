@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The repository tooltip no longer creates horizontal overflow at tablet width.
+- The translation leak check now also inspects the collapsed settings groups.
+- The repository link on the static content pages opens in a new tab with
+  `rel="noopener noreferrer"`.
 
 ## [1.1.0] - 2026-07-22
 
