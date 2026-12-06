@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The repository tooltip no longer creates horizontal overflow at tablet width.
+- Collapsed settings groups now hide their content explicitly. Browsers without
+  `::details-content` support (Chrome before 131, Firefox before 143, Safari
+  before 18.4) hid the closed content with a user-agent `display: none` rule
+  that the author `display: grid` overrode, so all groups stayed expanded.
+  The same latent defect affected the keyboard shortcuts panel.
 - The translation leak check now also inspects the collapsed settings groups.
 - The repository link on the static content pages opens in a new tab with
   `rel="noopener noreferrer"`.

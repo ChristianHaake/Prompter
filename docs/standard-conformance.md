@@ -34,7 +34,10 @@ release checks remain open)
   showing the raw key.
 - Advanced editor settings are grouped in native `<details>`/`<summary>`
   elements. Only title and target duration stay expanded; the disclosure state
-  is not persisted, so the project schema stays unchanged.
+  is not persisted, so the project schema stays unchanged. The closed state is
+  set explicitly on author level because browsers without `::details-content`
+  support would otherwise let the author `display` rule override the
+  user-agent hiding rule and keep the groups expanded.
 - The contact page is an internal route with the assigned Creator forms,
   `apps@haak3.de` and the Creator profiles. The public school app directory is
   linked from the footer as informational navigation, separated from support

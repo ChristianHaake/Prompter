@@ -643,6 +643,10 @@ main {
   padding: 0 12px 12px;
 }
 
+.shortcuts-panel:not([open]) > dl {
+  display: none;
+}
+
 .shortcuts-panel dl > div {
   display: grid;
   grid-template-columns: minmax(108px, 0.8fr) minmax(0, 1fr);
@@ -1559,6 +1563,15 @@ main {
   display: grid;
   gap: 14px;
   padding: 4px 14px 16px;
+}
+
+/* Browser ohne ::details-content (Chrome < 131, Firefox < 143, Safari < 18.4)
+   blenden den geschlossenen Bereich per User-Agent-Regel mit display: none aus.
+   Eine Autor-Regel auf display: grid haette Vorrang und wuerde die Gruppen
+   dauerhaft aufgeklappt zeigen, deshalb wird der geschlossene Zustand hier
+   ausdruecklich auf Autor-Ebene gesetzt. */
+.settings-disclosure:not([open]) > .settings-disclosure__body {
+  display: none;
 }
 
 /* --- Kontaktseite: dekorative Plattform-Icons --- */

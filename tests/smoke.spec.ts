@@ -822,9 +822,14 @@ test('advanced settings are collapsed by default and operable with the keyboard'
   await expect(groups.nth(2).locator('summary')).toHaveText('Wiedergabe');
   await expect(page.locator('#project-fontsize')).toBeHidden();
 
+  const closedBody = groups.nth(0).locator('.settings-disclosure__body');
+  await expect(closedBody).toHaveCSS('display', 'none');
+  await expect(page.locator('.shortcuts-panel dl')).toHaveCSS('display', 'none');
+
   await groups.nth(0).locator('summary').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#project-fontsize')).toBeVisible();
+  await expect(closedBody).toHaveCSS('display', 'grid');
 
   await page.locator('#project-fontsize').fill('72');
   await expect(page.locator('#project-fontsize')).toHaveValue('72');
