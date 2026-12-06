@@ -65,6 +65,13 @@ Do not mark a check passed from a browser emulator alone.
 - Operator reviews AGB, imprint, privacy, and all translations; update the
   notice date before production release. The contact address is `apps@haak3.de`.
 
+## Stage Build Under Test
+
+Stage build `462b4349-5d37-49c0-abd5-54cc9e7dd7c3`, deployed on 2026-12-06 to
+`stage.prompter.haak3.de` from branch `codex/prompter-redesign-completion`
+(PR #43). The automated Stage smoke test passed with 134 tests and one skipped
+check (WebKit offline navigation, a documented test environment limit).
+
 ## Stage Sign-off Record
 
 | Area | Device / browser | Result and date | Evidence or defect |

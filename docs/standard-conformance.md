@@ -38,7 +38,9 @@ release checks remain open)
 - The contact page is an internal route with the assigned Creator forms,
   `apps@haak3.de` and the Creator profiles. The public school app directory is
   linked from the footer as informational navigation, separated from support
-  and legal links.
+  and legal links. The directory is reachable and lists the family apps,
+  including TalkCreator as of 2026-12-06, so the earlier gap noted in the
+  shared standard no longer applies.
 - Non-German terms, privacy and imprint pages carry a visible notice that the
   text was translated with AI assistance and link directly to the German
   original. The notice is part of the Markdown source, so it also appears in
