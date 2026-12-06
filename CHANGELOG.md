@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Internal contact page in five languages (`/kontakt/`) with the Creator error
+  and feature forms, `apps@haak3.de` and Creator profile links, linked from the
+  footer and published as crawlable pages with reciprocal `hreflang`.
+- Localized footer link "Weitere Apps" to the public school app directory,
+  separated from support and legal links, with a 44 × 44 px touch target.
+- Collapsible settings groups for appearance, focus line and playback in the
+  editor; title and target duration stay directly visible.
+- Visible focus and hover tooltip for the repository link.
+- AI-translation notice with a direct link to the German original on all
+  non-German terms, privacy and imprint pages.
+
+### Changed
+- The interface translations live in `src/i18n/translations.ts`; the runtime
+  module keeps only language selection and lookup.
+- A missing translation now falls back to the German text instead of showing
+  the raw key. A unit test enforces complete translations for all five locales.
+
+### Fixed
+- The repository tooltip no longer creates horizontal overflow at tablet width.
+
 ## [1.1.0] - 2026-07-22
 
 ### Added

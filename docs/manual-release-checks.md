@@ -41,6 +41,21 @@ Do not mark a check passed from a browser emulator alone.
   app shell still opens.
 - Confirm local draft and pitch history remain local and recover after reload.
 
+## Redesign Additions
+
+- Open the footer at 320 and 360 CSS pixels: "Weitere Apps", "Kontakt", support
+  and all legal links stay visible and wrapped, with no horizontal overflow.
+- Open the "Weitere Apps" link in a new tab, confirm the public app directory
+  loads, then return and confirm the current draft is still there.
+- Open the contact page in all five languages: forms, `apps@haak3.de` and the
+  profile links work, and every external link opens safely in a new tab.
+- Open the terms, privacy and imprint page in French, Spanish and Dutch: the
+  notice about the AI-assisted translation is visible near the title and links
+  to the German original.
+- Open the editor on a phone: open "Darstellung", "Fokus-Linie" and "Wiedergabe"
+  with the keyboard, confirm that title and target duration stay visible.
+- Focus the repository icon with the keyboard and confirm the tooltip appears.
+
 ## Privacy
 
 - Confirm no script text or project file content is sent to an application
@@ -61,6 +76,8 @@ Do not mark a check passed from a browser emulator alone.
 | Safari PWA install and offline restart | Pending | Pending | |
 | Android Chrome workflow and offline restart | Pending | Pending | |
 | Exported `.prompter` and CSV opened; old project re-imported | Pending | Pending | |
+| Footer links, contact page and AI translation notices in five languages | Pending | Pending | |
+| Collapsible settings groups on phone and tablet | Pending | Pending | |
 | AGB, privacy, imprint, and translations approved by operator | Pending | Pending | |
 
 Record each failure in a linked issue. Legal approval requires the operator's

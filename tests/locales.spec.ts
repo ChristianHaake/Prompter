@@ -8,7 +8,7 @@ const locales = {
     history: 'Pitch-Verlauf',
     previewBack: 'Vorschau schließen', back: 'Zurück', fullscreen: 'Vollbild', faster: 'Geschwindigkeit erhöhen',
     helpBody: 'lokaler Browser-Teleprompter',
-    headings: ['Hilfe', 'Über Prompter', 'Teleprompter für den Unterricht: Anleitung für Lehrkräfte', 'Unterstützen', 'Nutzungsbedingungen (AGB)', 'Datenschutzerklärung', 'Impressum'],
+    headings: ['Hilfe', 'Über Prompter', 'Teleprompter für den Unterricht: Anleitung für Lehrkräfte', 'Unterstützen', 'Nutzungsbedingungen (AGB)', 'Datenschutzerklärung', 'Impressum', 'Kontakt'],
     example: 'Beispielprojekt', exampleAction: 'Beispielprojekt öffnen', exampleBody: 'lokales Beispielprojekt zur Photosynthese',
   },
   en: {
@@ -17,7 +17,7 @@ const locales = {
     history: 'Pitch history',
     previewBack: 'Close preview', back: 'Back', fullscreen: 'Fullscreen', faster: 'Increase speed',
     helpBody: 'local browser teleprompter',
-    headings: ['Help', 'About Prompter', 'For Teachers', 'Support Prompter', 'Terms and conditions', 'Privacy Policy', 'Imprint'],
+    headings: ['Help', 'About Prompter', 'For Teachers', 'Support Prompter', 'Terms and conditions', 'Privacy Policy', 'Imprint', 'Contact'],
     example: 'Example project', exampleAction: 'Open example project', exampleBody: 'local photosynthesis example project',
   },
   fr: {
@@ -26,7 +26,7 @@ const locales = {
     history: 'Historique des présentations',
     previewBack: 'Fermer l’aperçu', back: 'Retour', fullscreen: 'Plein écran', faster: 'Accélérer',
     helpBody: 'téléprompteur local dans le navigateur',
-    headings: ['Aide', 'À propos de Prompter', 'Pour les enseignants', 'Soutenir Prompter', 'Conditions d’utilisation (AGB)', 'Politique de confidentialité', 'Mentions légales'],
+    headings: ['Aide', 'À propos de Prompter', 'Pour les enseignants', 'Soutenir Prompter', 'Conditions d’utilisation (AGB)', 'Politique de confidentialité', 'Mentions légales', 'Contact'],
     example: 'Projet exemple', exampleAction: 'Ouvrir le projet exemple', exampleBody: 'projet local exemple sur la photosynthèse',
   },
   es: {
@@ -35,7 +35,7 @@ const locales = {
     history: 'Historial de presentaciones',
     previewBack: 'Cerrar vista previa', back: 'Volver', fullscreen: 'Pantalla completa', faster: 'Aumentar velocidad',
     helpBody: 'teleprónter local que funciona en el navegador',
-    headings: ['Ayuda', 'Acerca de Prompter', 'Teleprónter en clase: guía para docentes', 'Apoyar', 'Condiciones de uso (AGB)', 'Política de privacidad', 'Aviso legal'],
+    headings: ['Ayuda', 'Acerca de Prompter', 'Teleprónter en clase: guía para docentes', 'Apoyar', 'Condiciones de uso (AGB)', 'Política de privacidad', 'Aviso legal', 'Contacto'],
     example: 'Proyecto de ejemplo', exampleAction: 'Abrir proyecto de ejemplo', exampleBody: 'proyecto local de ejemplo sobre la fotosíntesis',
   },
   nl: {
@@ -44,12 +44,12 @@ const locales = {
     history: 'Presentatiegeschiedenis',
     previewBack: 'Voorbeeld sluiten', back: 'Terug', fullscreen: 'Volledig scherm', faster: 'Sneller',
     helpBody: 'lokale teleprompter in de browser',
-    headings: ['Hulp', 'Over Prompter', 'Teleprompter in de les: handleiding voor docenten', 'Steunen', 'Gebruiksvoorwaarden (algemene voorwaarden)', 'Privacyverklaring', 'Colofon'],
+    headings: ['Hulp', 'Over Prompter', 'Teleprompter in de les: handleiding voor docenten', 'Steunen', 'Gebruiksvoorwaarden (algemene voorwaarden)', 'Privacyverklaring', 'Colofon', 'Contact'],
     example: 'Voorbeeldproject', exampleAction: 'Voorbeeldproject openen', exampleBody: 'lokaal voorbeeldproject over fotosynthese',
   },
 } as const;
 
-const routes = ['hilfe', 'ueber', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'datenschutz', 'impressum'];
+const routes = ['hilfe', 'ueber', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'datenschutz', 'impressum', 'kontakt'];
 
 for (const [language, expected] of Object.entries(locales)) {
   test(`${language}: localized core workflow, content, errors and exports`, async ({ page }) => {
@@ -128,3 +128,41 @@ for (const [language, expected] of Object.entries(locales)) {
     await expect(page.locator('#project-text')).toHaveValue(`# Locale ${language}\n\nA persistent draft.`);
   });
 }
+
+test('every language renders without raw translation keys and localizes the footer links', async ({ page }) => {
+  await page.goto('/');
+  for (const language of ['de', 'en', 'fr', 'es', 'nl']) {
+    await page.locator('#lang-select').selectOption(language);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+
+    const bodyText = await page.locator('body').innerText();
+    const leakedKeys = bodyText
+      .split('\n')
+      .map(line => line.trim())
+      .filter(line => /^[a-z]+(\.[a-zA-Z]+)+$/.test(line));
+    expect(leakedKeys, `language ${language} leaks translation keys`).toEqual([]);
+
+    await expect(page.locator('.more-apps-link')).not.toHaveText('');
+    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveCount(1);
+    const expectedContactPath = language === 'de' ? '/kontakt/' : `/${language}/kontakt/`;
+    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveAttribute('href', expectedContactPath);
+  }
+});
+
+test('translated legal pages name the AI translation and link to the German original', async ({ page }) => {
+  await page.goto('/');
+  const expectations = [
+    ['fr', '/#/agb', '/agb/', 'IA'],
+    ['es', '/#/datenschutz', '/datenschutz/', 'IA'],
+    ['nl', '/#/impressum', '/impressum/', 'KI'],
+  ] as const;
+
+  for (const [language, route, germanPath, marker] of expectations) {
+    await page.locator('#lang-select').selectOption(language);
+    await page.goto(route);
+    const notice = page.locator('.markdown-body blockquote').first();
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText(marker);
+    await expect(notice.locator('a')).toHaveAttribute('href', germanPath);
+  }
+});

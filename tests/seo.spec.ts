@@ -63,3 +63,30 @@ test('unapproved terms remain accessible but are not indexable', async ({ page }
   await expect(page.locator('article')).toContainText('Entwurf zur Betreiberprüfung');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
+
+test('contact pages are published per language and legal translations stay linked to the German original', async ({ page, request }) => {
+  for (const [path, lang, heading] of [
+    ['/kontakt/', 'de', 'Kontakt'],
+    ['/en/kontakt/', 'en', 'Contact'],
+    ['/fr/kontakt/', 'fr', 'Contact'],
+    ['/es/kontakt/', 'es', 'Contacto'],
+    ['/nl/kontakt/', 'nl', 'Contact'],
+  ] as const) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('article h1')).toHaveText(heading);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://prompter.haak3.de${path}`);
+    await expect(page.locator('article')).toContainText('apps@haak3.de');
+    await expect(page.locator('article a[href^="https://haak3.atlassian.net/"]').first()).toHaveAttribute('rel', /noopener/);
+  }
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('https://prompter.haak3.de/kontakt/');
+  expect(sitemap).toContain('https://prompter.haak3.de/nl/kontakt/');
+
+  await page.goto('/fr/agb/');
+  const notice = page.locator('article blockquote').first();
+  await expect(notice).toContainText('IA');
+  await expect(notice.locator('a')).toHaveAttribute('href', '/agb/');
+});
