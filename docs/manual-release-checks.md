@@ -75,6 +75,15 @@ state for the settings groups. The automated Stage smoke test passed with 134
 tests and one skipped check (WebKit offline navigation, a documented test
 environment limit).
 
+## CI Cross-Check
+
+The Linux CI run for this build (run `47706399353`, commit `275ea83`) executed
+the complete verification gate on `ubuntu-latest` with Chromium, Mobile Chromium,
+Firefox 151 and WebKit: 180 browser tests, 179 passed, 1 skipped (the WebKit
+offline service-worker check). The collapsed settings groups were verified in
+all four engines, including the Firefox project, which is the engine that cannot
+run on this macOS host.
+
 ## Stage Sign-off Record
 
 | Area | Device / browser | Result and date | Evidence or defect |
