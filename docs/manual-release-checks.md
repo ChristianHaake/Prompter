@@ -67,10 +67,13 @@ Do not mark a check passed from a browser emulator alone.
 
 ## Stage Build Under Test
 
-Stage build `462b4349-5d37-49c0-abd5-54cc9e7dd7c3`, deployed on 2026-12-06 to
+Stage build `c1eb129d-2cba-4456-9a6b-36bc44d8f16b`, deployed on 2026-12-06 to
 `stage.prompter.haak3.de` from branch `codex/prompter-redesign-completion`
-(PR #43). The automated Stage smoke test passed with 134 tests and one skipped
-check (WebKit offline navigation, a documented test environment limit).
+(PR #43). It supersedes the earlier build
+`462b4349-5d37-49c0-abd5-54cc9e7dd7c3`, which lacked the explicit collapsed
+state for the settings groups. The automated Stage smoke test passed with 134
+tests and one skipped check (WebKit offline navigation, a documented test
+environment limit).
 
 ## Stage Sign-off Record
 
