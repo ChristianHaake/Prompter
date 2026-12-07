@@ -62,27 +62,44 @@ Do not mark a check passed from a browser emulator alone.
   backend during edit, preview, presentation, import, export, or CSV export.
 - Confirm Cloudflare/Web Analytics wording is still accurate on the privacy
   page.
+- Confirm that `https://haak3.de/apps-fur-die-schule/` is reachable and lists
+  the family apps. The automated tests only verify the link attributes, not the
+  reachability of the target.
 - Operator reviews AGB, imprint, privacy, and all translations; update the
   notice date before production release. The contact address is `apps@haak3.de`.
 
 ## Stage Build Under Test
 
-Stage build `c1eb129d-2cba-4456-9a6b-36bc44d8f16b`, deployed on 2026-12-06 to
+Stage build `5874e0ca-6dfe-41a2-80a8-97ea14ef178f`, deployed on 2026-12-07 to
 `stage.prompter.haak3.de` from branch `codex/prompter-redesign-completion`
-(PR #43). It supersedes the earlier build
-`462b4349-5d37-49c0-abd5-54cc9e7dd7c3`, which lacked the explicit collapsed
-state for the settings groups. The automated Stage smoke test passed with 134
-tests and one skipped check (WebKit offline navigation, a documented test
-environment limit).
+(PR #43, commit `a229938`). It supersedes the build
+`c1eb129d-2cba-4456-9a6b-36bc44d8f16b` from 2026-12-06 and adds the AI
+translation notice to the English legal pages, per-language meta descriptions
+for the legal pages and the repository tooltip without the duplicated native
+tooltip. The automated Stage suite passed with 149 tests and one skipped check
+(WebKit offline navigation, a documented test environment limit) in Chromium,
+Mobile Chromium and WebKit. The follow-up commit `bc3526d` only relaxes the
+CSP console filter for report-only policies and does not change the deployed
+bundle.
 
 ## CI Cross-Check
 
-The Linux CI run for this build (run `47706399353`, commit `275ea83`) executed
+The Linux CI run for this build (run `47723562688`, commit `bc3526d`) executed
 the complete verification gate on `ubuntu-latest` with Chromium, Mobile Chromium,
-Firefox 151 and WebKit: 180 browser tests, 179 passed, 1 skipped (the WebKit
-offline service-worker check). The collapsed settings groups were verified in
-all four engines, including the Firefox project, which is the engine that cannot
-run on this macOS host.
+Firefox 151 and WebKit: 23 unit tests passed, 200 browser tests, 199 passed,
+1 skipped (the WebKit offline service-worker check). The collapsed settings
+groups, the English AI translation notice, the per-language meta descriptions
+and the new click-through suite were verified in all four engines, including
+the Firefox project, which is the engine that cannot run on this macOS host.
+
+## Click-Through Coverage
+
+`tests/ui-clickthrough.spec.ts` walks five click paths through the interface:
+the shell, the editor and every settings control; preview and presentation
+runtime; import, export, reset, undo, pitch history and the example project;
+the content pages, the footer links and the language switch; and the layout at
+320 CSS pixels. The suite runs in all four engines on Linux CI and in Chromium,
+Mobile Chromium and WebKit against the Stage build.
 
 ## Stage Sign-off Record
 
