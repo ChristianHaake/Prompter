@@ -104,6 +104,12 @@ test('click path: preview and presentation runtime', async ({ page }) => {
   await expect(page.locator('#prompter-text h1')).toHaveText('Abschnitt');
   await page.locator('#preview-fontsize').fill('80');
   await expect(page.locator('#prompter-text')).toHaveCSS('font-size', '80px');
+  await page.locator('#preview-lineheight').fill('1.9');
+  await expect
+    .poll(async () => page.locator('#prompter-text').evaluate(el => parseFloat(getComputedStyle(el).lineHeight)))
+    .toBeGreaterThan(100);
+  await page.locator('#preview-focus-position').fill('40');
+  await expect(page.locator('#preview-focus-position')).toHaveAttribute('aria-valuetext', '40%');
   await page.locator('#preview-mirror').selectOption('true');
   await expect
     .poll(async () => page.locator('#prompter-text').evaluate(el => (el as HTMLElement).style.transform))
@@ -272,6 +278,26 @@ test('click path: content pages, footer links and language switch', async ({ pag
     await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveText(contactLabel);
     await expect(page.locator('#project-text')).toHaveValue('Entwurf bleibt erhalten');
   }
+});
+
+test('click path: presentation fullscreen control', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#project-text').fill('# Vollbild\n\nEin kurzer Text fuer den Vollbildmodus.');
+  await openAllSettingsGroups(page);
+  await chooseSegment(page, 'countdown', 'false');
+
+  await page.locator('#btn-present').click();
+  await expect(page.locator('#prompter-text')).toBeVisible();
+
+  const fullscreenButton = page.locator('#btn-fullscreen');
+  await expect(fullscreenButton).toBeVisible();
+  await fullscreenButton.click();
+
+  // Either the browser enters the fullscreen mode or it refuses the request;
+  // in both cases the presentation stays usable and the button reports the state.
+  await expect(fullscreenButton).toHaveText(/Vollbild/);
+  await expect(page.locator('#prompter-text')).toBeVisible();
+  await expect(page.locator('#btn-playpause')).toBeVisible();
 });
 
 test('click path: mobile layout at 320 CSS pixels', async ({ page }) => {

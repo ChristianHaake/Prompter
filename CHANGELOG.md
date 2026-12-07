@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   covered by a unit test.
 - The AI-translation notice and the reciprocal `hreflang` links of the contact
   page are covered by browser tests.
+- The focus line slider in the preview keeps its accessible value in sync while
+  it is moved, so screen readers announce the current position.
 
 ### Changed
 - The interface translations live in `src/i18n/translations.ts`; the runtime
