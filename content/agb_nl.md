@@ -1,6 +1,6 @@
-> **Opmerking:** De Duitse versie is leidend. Deze Nederlandse vertaling moet door de beheerder worden gecontroleerd.
-
 # Gebruiksvoorwaarden (algemene voorwaarden)
+
+> **Opmerking:** Deze pagina is met hulp van een KI vertaald. De Duitse versie is leidend: zie de [Duitse versie](/agb/). Deze vertaling moet door de beheerder worden gecontroleerd.
 
 **Concept ter beoordeling door de beheerder. Deze versie is nog niet goedgekeurd.**
 

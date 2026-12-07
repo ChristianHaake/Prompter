@@ -1,6 +1,6 @@
-> **Opmerking:** De Duitse originele tekst is leidend. Deze Nederlandse vertaling moet door de beheerder worden gecontroleerd.
-
 # Privacyverklaring
+
+> **Opmerking:** Deze pagina is met hulp van een KI vertaald. De Duitse versie is leidend: zie de [Duitse versie](/datenschutz/). Deze vertaling moet door de beheerder worden gecontroleerd.
 
 ## 1. Verwerkingsverantwoordelijke
 

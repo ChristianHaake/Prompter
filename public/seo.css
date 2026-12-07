@@ -11,3 +11,26 @@
 .seo-related { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #d5d8df; }
 .seo-footer { padding: 1.5rem 1.25rem; border-top: 1px solid #d5d8df; }
 @media (max-width: 600px) { .seo-header { align-items: flex-start; flex-direction: column; } }
+.seo-page .markdown-body a[href*="linkedin.com"]::before,
+.seo-page .markdown-body a[href*="instagram.com"]::before,
+.seo-page .markdown-body a[href*="threads.com"]::before,
+.seo-page .markdown-body a[href*="atlassian.net"]::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.seo-page .markdown-body a[href*="linkedin.com"]::before { -webkit-mask-image: url('/icons/linkedin.svg'); mask-image: url('/icons/linkedin.svg'); }
+.seo-page .markdown-body a[href*="instagram.com"]::before { -webkit-mask-image: url('/icons/instagram.svg'); mask-image: url('/icons/instagram.svg'); }
+.seo-page .markdown-body a[href*="threads.com"]::before { -webkit-mask-image: url('/icons/threads.svg'); mask-image: url('/icons/threads.svg'); }
+.seo-page .markdown-body a[href*="atlassian.net"]::before { -webkit-mask-image: url('/icons/feedback.svg'); mask-image: url('/icons/feedback.svg'); }
+.seo-page .markdown-body img { max-width: 100%; height: auto; }

@@ -1,6 +1,6 @@
-> **Nota:** El texto original en alemán es el autoritativo. Esta traducción al español está pendiente de revisión por parte del operador.
-
 # Condiciones de uso (AGB)
+
+> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/agb/). Esta traducción está pendiente de revisión por parte del operador.
 
 **Borrador para revisión del operador. Esta versión aún no ha sido aprobada.**
 

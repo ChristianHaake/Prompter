@@ -31,6 +31,9 @@ one presentation view, and a small local store.
 ## Source Structure
 
 - `src/main.ts`: shell routing, Markdown content pages, and view mounting.
+- `src/i18n.ts`: language selection and translation lookup at runtime.
+- `src/i18n/translations.ts`: translation data for the five implemented
+  languages, free of runtime dependencies so completeness can be unit-tested.
 - `src/store.ts`: app state, localStorage persistence, project validation, import
   and reset behavior, undo snapshots, pitch run history.
 - `src/EditorView.ts`: editor UI, text/project import, export/reset controls,
@@ -39,9 +42,12 @@ one presentation view, and a small local store.
   fullscreen, keyboard controls, section navigation, progress, timing, wake lock,
   end signal, run recording.
 - `src/analytics.ts`: pure pitch-history analytics and CSV export mapping.
-- `content/`: bundled Markdown pages for help, about, privacy, and imprint.
+- `content/`: bundled Markdown pages for help, about, privacy, imprint, and
+  contact.
 - `docs/examples/`: importable release/example project files and generated
   screenshots for demonstrating the school-oriented Prompter workflow.
+- `public/icons/`: local decorative icons for the contact page profiles and
+  feedback links; they are rendered as CSS masks so they follow the theme.
 - `tests/`: Vitest unit tests and Playwright browser tests.
 
 ## State

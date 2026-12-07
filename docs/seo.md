@@ -3,8 +3,9 @@
 ## URL and indexing rules
 
 - The app is the canonical home page at `https://prompter.haak3.de/`.
-- `npm run build` generates standalone HTML for ten content routes in German,
-  English, French, Spanish, and Dutch. Each route uses a trailing slash.
+- `npm run build` generates standalone HTML for eleven content routes in
+  German, English, French, Spanish, and Dutch. Each route uses a trailing slash.
+  The contact route is indexable and carries reciprocal `hreflang` links.
 - The four language alternatives of each indexable content route have reciprocal
   `hreflang` links in HTML and the sitemap. Titles, descriptions, document
   language, and canonicals are generated from each localized source page.

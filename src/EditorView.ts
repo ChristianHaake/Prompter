@@ -189,92 +189,108 @@ export class EditorView {
                   </div>
                 </div>
 
-                <div class="settings-grid">
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-fontsize">${t('editor.settings.fontSize')}</label>
-                    <input type="number" id="project-fontsize" value="${this.currentProject.fontSize}" min="16" max="160" step="4" />
-                  </div>
+                <details class="settings-disclosure">
+                  <summary>${t('editor.settings.groupDisplay')}</summary>
+                  <div class="settings-disclosure__body">
+                    <div class="settings-grid">
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-fontsize">${t('editor.settings.fontSize')}</label>
+                        <input type="number" id="project-fontsize" value="${this.currentProject.fontSize}" min="16" max="160" step="4" />
+                      </div>
 
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-lineheight">${t('editor.settings.lineHeight')}</label>
-                    <input type="number" id="project-lineheight" value="${this.currentProject.lineHeight}" min="1.1" max="2.4" step="0.1" />
-                  </div>
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-lineheight">${t('editor.settings.lineHeight')}</label>
+                        <input type="number" id="project-lineheight" value="${this.currentProject.lineHeight}" min="1.1" max="2.4" step="0.1" />
+                      </div>
 
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-fontfamily">${t('editor.settings.fontFamily')}</label>
-                    <select id="project-fontfamily">
-                      <option value="system" ${this.currentProject.fontFamily === 'system' ? 'selected' : ''}>${t('editor.font.system')}</option>
-                      <option value="serif" ${this.currentProject.fontFamily === 'serif' ? 'selected' : ''}>${t('editor.font.serif')}</option>
-                      <option value="mono" ${this.currentProject.fontFamily === 'mono' ? 'selected' : ''}>${t('editor.font.mono')}</option>
-                      <option value="dyslexic" ${this.currentProject.fontFamily === 'dyslexic' ? 'selected' : ''}>${t('editor.font.dyslexic')}</option>
-                    </select>
-                  </div>
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-fontfamily">${t('editor.settings.fontFamily')}</label>
+                        <select id="project-fontfamily">
+                          <option value="system" ${this.currentProject.fontFamily === 'system' ? 'selected' : ''}>${t('editor.font.system')}</option>
+                          <option value="serif" ${this.currentProject.fontFamily === 'serif' ? 'selected' : ''}>${t('editor.font.serif')}</option>
+                          <option value="mono" ${this.currentProject.fontFamily === 'mono' ? 'selected' : ''}>${t('editor.font.mono')}</option>
+                          <option value="dyslexic" ${this.currentProject.fontFamily === 'dyslexic' ? 'selected' : ''}>${t('editor.font.dyslexic')}</option>
+                        </select>
+                      </div>
 
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-theme">${t('editor.settings.theme')}</label>
-                    <select id="project-theme">
-                      <option value="light" ${this.currentProject.theme === 'light' ? 'selected' : ''}>${t('editor.settings.themeLight')}</option>
-                      <option value="dark" ${this.currentProject.theme === 'dark' ? 'selected' : ''}>${t('editor.settings.themeDark')}</option>
-                      <option value="highContrast" ${this.currentProject.theme === 'highContrast' ? 'selected' : ''}>${t('editor.settings.themeHighContrast')}</option>
-                    </select>
-                  </div>
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-theme">${t('editor.settings.theme')}</label>
+                        <select id="project-theme">
+                          <option value="light" ${this.currentProject.theme === 'light' ? 'selected' : ''}>${t('editor.settings.themeLight')}</option>
+                          <option value="dark" ${this.currentProject.theme === 'dark' ? 'selected' : ''}>${t('editor.settings.themeDark')}</option>
+                          <option value="highContrast" ${this.currentProject.theme === 'highContrast' ? 'selected' : ''}>${t('editor.settings.themeHighContrast')}</option>
+                        </select>
+                      </div>
 
-                  <div class="field field--compact field--wide">
-                    <label class="field-label" for="project-textcolor">${t('editor.settings.textColorTheme')}</label>
-                    <select id="project-textcolor">
-                      <option value="dark" ${this.currentProject.textColorTheme === 'dark' ? 'selected' : ''}>${t('editor.textColor.dark')}</option>
-                      <option value="light" ${this.currentProject.textColorTheme === 'light' ? 'selected' : ''}>${t('editor.textColor.light')}</option>
-                      <option value="highContrast" ${this.currentProject.textColorTheme === 'highContrast' ? 'selected' : ''}>${t('editor.textColor.highContrast')}</option>
-                    </select>
-                  </div>
-                </div>
+                      <div class="field field--compact field--wide">
+                        <label class="field-label" for="project-textcolor">${t('editor.settings.textColorTheme')}</label>
+                        <select id="project-textcolor">
+                          <option value="dark" ${this.currentProject.textColorTheme === 'dark' ? 'selected' : ''}>${t('editor.textColor.dark')}</option>
+                          <option value="light" ${this.currentProject.textColorTheme === 'light' ? 'selected' : ''}>${t('editor.textColor.light')}</option>
+                          <option value="highContrast" ${this.currentProject.textColorTheme === 'highContrast' ? 'selected' : ''}>${t('editor.textColor.highContrast')}</option>
+                        </select>
+                      </div>
+                    </div>
 
-                <div class="field">
-                  <label class="field-label">${t('editor.settings.mirrorMode')}</label>
-                  <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.mirrorMode')}">
-                    <label>
-	                      <input type="radio" name="mirror" value="false" ${!this.currentProject.mirrorMode ? 'checked' : ''} />
-	                      <span>${t('editor.options.normal')}</span>
-	                    </label>
-	                    <label>
-	                      <input type="radio" name="mirror" value="true" ${this.currentProject.mirrorMode ? 'checked' : ''} />
-	                      <span>${t('editor.options.mirror')}</span>
-	                    </label>
+                    <div class="field">
+                      <label class="field-label">${t('editor.settings.mirrorMode')}</label>
+                      <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.mirrorMode')}">
+                        <label>
+                          <input type="radio" name="mirror" value="false" ${!this.currentProject.mirrorMode ? 'checked' : ''} />
+                          <span>${t('editor.options.normal')}</span>
+                        </label>
+                        <label>
+                          <input type="radio" name="mirror" value="true" ${this.currentProject.mirrorMode ? 'checked' : ''} />
+                          <span>${t('editor.options.mirror')}</span>
+                        </label>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </details>
 
-                <div class="field">
-                  <label class="field-label">${t('editor.settings.focusLine')}</label>
-                  <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.focusLine')}">
-                    <label>
-	                      <input type="radio" name="focusLine" value="true" ${this.currentProject.focusLine ? 'checked' : ''} />
-	                      <span>${t('editor.options.on')}</span>
-	                    </label>
-	                    <label>
-	                      <input type="radio" name="focusLine" value="false" ${!this.currentProject.focusLine ? 'checked' : ''} />
-	                      <span>${t('editor.options.off')}</span>
-	                    </label>
+                <details class="settings-disclosure">
+                  <summary>${t('editor.settings.groupFocus')}</summary>
+                  <div class="settings-disclosure__body">
+                    <div class="field">
+                      <label class="field-label">${t('editor.settings.focusLine')}</label>
+                      <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.focusLine')}">
+                        <label>
+                          <input type="radio" name="focusLine" value="true" ${this.currentProject.focusLine ? 'checked' : ''} />
+                          <span>${t('editor.options.on')}</span>
+                        </label>
+                        <label>
+                          <input type="radio" name="focusLine" value="false" ${!this.currentProject.focusLine ? 'checked' : ''} />
+                          <span>${t('editor.options.off')}</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="project-focus-position">${t('editor.settings.focusLinePosition')}</label>
+                      <input type="range" id="project-focus-position" value="${this.currentProject.focusLinePosition}" min="20" max="80" step="1" aria-valuetext="${this.currentProject.focusLinePosition}%" />
+                    </div>
                   </div>
-                </div>
+                </details>
 
-                <div class="field">
-                  <label class="field-label" for="project-focus-position">${t('editor.settings.focusLinePosition')}</label>
-                  <input type="range" id="project-focus-position" value="${this.currentProject.focusLinePosition}" min="20" max="80" step="1" aria-valuetext="${this.currentProject.focusLinePosition}%" />
-                </div>
-
-                <div class="field">
-                  <label class="field-label">${t('editor.settings.countdown')}</label>
-                  <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.countdown')}">
-                    <label>
-	                      <input type="radio" name="countdown" value="true" ${this.currentProject.countdownEnabled ? 'checked' : ''} />
-	                      <span>${t('editor.options.on')}</span>
-	                    </label>
-	                    <label>
-	                      <input type="radio" name="countdown" value="false" ${!this.currentProject.countdownEnabled ? 'checked' : ''} />
-	                      <span>${t('editor.options.off')}</span>
-	                    </label>
+                <details class="settings-disclosure">
+                  <summary>${t('editor.settings.groupPlayback')}</summary>
+                  <div class="settings-disclosure__body">
+                    <div class="field">
+                      <label class="field-label">${t('editor.settings.countdown')}</label>
+                      <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.countdown')}">
+                        <label>
+                          <input type="radio" name="countdown" value="true" ${this.currentProject.countdownEnabled ? 'checked' : ''} />
+                          <span>${t('editor.options.on')}</span>
+                        </label>
+                        <label>
+                          <input type="radio" name="countdown" value="false" ${!this.currentProject.countdownEnabled ? 'checked' : ''} />
+                          <span>${t('editor.options.off')}</span>
+                        </label>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </details>
+
 
                   <details class="shortcuts-panel">
                     <summary>${t('editor.shortcuts.title')}</summary>

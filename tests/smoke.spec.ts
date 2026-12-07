@@ -1,7 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect, type Page } from '@playwright/test';
 
+async function openSettingsGroups(page: Page) {
+  const groups = page.locator('details.settings-disclosure');
+  const count = await groups.count();
+  for (let index = 0; index < count; index++) {
+    const group = groups.nth(index);
+    if (!(await group.evaluate(element => element.hasAttribute('open')))) {
+      await group.locator('summary').click();
+    }
+  }
+}
+
 async function disableCountdown(page: Page) {
+  await openSettingsGroups(page);
   await page
     .locator('.field')
     .filter({ hasText: '3-Sekunden Countdown' })
@@ -56,9 +68,11 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   await expect(footerLinks.nth(0)).toHaveText('Hilfe');
   await expect(footerLinks.nth(1)).toHaveText('Beispiele');
   await expect(footerLinks.nth(2)).toHaveText('Über das Projekt');
-  await expect(footerLinks.nth(3)).toHaveText('AGB');
-  await expect(footerLinks.nth(4)).toHaveText('Impressum');
-  await expect(footerLinks.nth(5)).toHaveText('Datenschutz');
+  await expect(footerLinks.nth(3)).toHaveText('Weitere Apps');
+  await expect(footerLinks.nth(4)).toHaveText('AGB');
+  await expect(footerLinks.nth(5)).toHaveText('Impressum');
+  await expect(footerLinks.nth(6)).toHaveText('Datenschutz');
+  await expect(footerLinks.nth(7)).toHaveText('Kontakt');
 });
 
 test('editor workflow actions are floating pills below the text editor', async ({ page }) => {
@@ -466,13 +480,18 @@ test('export and sanitized presentation work under production CSP', async ({ pag
   const cspErrors: string[] = [];
   page.on('console', message => {
     const text = message.text();
-    if (!text.startsWith('[Report Only]') && /Content Security Policy|violates|Refused/.test(text)) {
+    // Cloudflare can add a report-only policy to the Stage response. Those
+    // messages are only logged and do not block a script, so they are not
+    // violations of the enforced policy.
+    const isReportOnly = text.startsWith('[Report Only]') || /policy is report-only/i.test(text);
+    if (!isReportOnly && /Content Security Policy|violates|Refused/.test(text)) {
       cspErrors.push(text);
     }
   });
 
   await page.goto('/');
   await disableCountdown(page);
+  await openSettingsGroups(page);
   await page.locator('#project-title').fill('Runtime / Audit: File?');
   await page.locator('#project-fontsize').fill('72');
   await page.locator('#project-lineheight').fill('1.8');
@@ -699,6 +718,7 @@ test('large fonts and high contrast keep keyboard and layout paths usable', asyn
   await page.goto('/');
 
   await disableCountdown(page);
+  await openSettingsGroups(page);
   await page.locator('#project-theme').selectOption('highContrast');
   await page.locator('#project-textcolor').selectOption('highContrast');
   await page.locator('#project-fontsize').fill('160');
@@ -720,6 +740,7 @@ test('large fonts and high contrast keep keyboard and layout paths usable', asyn
 test('display settings use compact responsive layout', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
+  await openSettingsGroups(page);
 
   const desktopColumns = await page.locator('.settings-grid').evaluate(element => {
     return getComputedStyle(element).gridTemplateColumns.split(' ').length;
@@ -756,4 +777,79 @@ test('duration presets and custom duration share one compact control', async ({ 
 
   await page.locator('[data-timer-preset="90"]').click();
   await expect(page.locator('#project-duration')).toHaveValue('1.5');
+});
+
+test('footer links to the public school app directory with a safe external target', async ({ page }) => {
+  await page.goto('/');
+
+  const moreApps = page.locator('.more-apps-link');
+  await expect(moreApps).toBeVisible();
+  await expect(moreApps).toHaveText('Weitere Apps');
+  await expect(moreApps).toHaveAttribute('href', 'https://haak3.de/apps-fur-die-schule/');
+  await expect(moreApps).toHaveAttribute('target', '_blank');
+  await expect(moreApps).toHaveAttribute('rel', /noopener/);
+
+  const box = await moreApps.boundingBox();
+  expect(box).toBeTruthy();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+  expect(box!.width).toBeGreaterThanOrEqual(44);
+});
+
+test('repository link shows a tooltip on hover and keyboard focus', async ({ page }) => {
+  await page.goto('/');
+
+  const tooltip = page.locator('.github-link__tooltip');
+  await expect(tooltip).toHaveCount(1);
+  await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
+  await expect(tooltip).toHaveText('Repository auf GitHub');
+  await expect(tooltip).toBeHidden();
+
+  await page.locator('.github-link').hover();
+  await expect(tooltip).toBeVisible();
+
+  await page.locator('.github-link').focus();
+  await expect(tooltip).toBeVisible();
+
+  const box = await page.locator('.github-link').boundingBox();
+  expect(box).toBeTruthy();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+  expect(box!.width).toBeGreaterThanOrEqual(44);
+});
+
+test('advanced settings are collapsed by default and operable with the keyboard', async ({ page }) => {
+  await page.goto('/');
+
+  const groups = page.locator('details.settings-disclosure');
+  await expect(groups).toHaveCount(3);
+  await expect(groups.nth(0).locator('summary')).toHaveText('Darstellung');
+  await expect(groups.nth(1).locator('summary')).toHaveText('Fokus-Linie');
+  await expect(groups.nth(2).locator('summary')).toHaveText('Wiedergabe');
+  await expect(page.locator('#project-fontsize')).toBeHidden();
+
+  const closedBody = groups.nth(0).locator('.settings-disclosure__body');
+  await expect(closedBody).toHaveCSS('display', 'none');
+  await expect(page.locator('.shortcuts-panel dl')).toHaveCSS('display', 'none');
+
+  await groups.nth(0).locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#project-fontsize')).toBeVisible();
+  await expect(closedBody).toHaveCSS('display', 'grid');
+
+  await page.locator('#project-fontsize').fill('72');
+  await expect(page.locator('#project-fontsize')).toHaveValue('72');
+  await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
+});
+
+test('contact page is reachable from the footer and keeps the current draft', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#project-text').fill('Entwurf vor dem Kontakt');
+  await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
+
+  await page.locator('.footer-nav a[href="/kontakt/"]').click();
+  await expect(page.locator('article h1')).toHaveText('Kontakt');
+  await expect(page.locator('article')).toContainText('apps@haak3.de');
+  await expect(page.locator('article a[href^="https://haak3.atlassian.net/"]').first()).toHaveAttribute('target', '_blank');
+
+  await page.locator('.seo-header a[aria-label="Prompter"]').click();
+  await expect(page.locator('#project-text')).toHaveValue('Entwurf vor dem Kontakt');
 });

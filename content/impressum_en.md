@@ -1,6 +1,6 @@
 # Imprint
 
-The German version is authoritative. This translation requires operator review.
+> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/impressum/). This translation requires operator review.
 
 Information according to § 5 DDG
 

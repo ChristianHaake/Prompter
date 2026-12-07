@@ -60,8 +60,15 @@ Skript.
 - **Recovery Flow**: Rückgängig-Funktion für destruktive Aktionen wie neues
   Projekt und Verlauf leeren.
 - **Mehrsprachige App-Shell**: Deutsch, Englisch, Französisch, Spanisch und
-  Niederländisch mit Hilfe, Beispielprojekt, Unterstützung, AGB-Entwurf,
-  Datenschutz, Impressum und Informationen für Lehrkräfte.
+  Niederländisch mit Hilfe, Beispielprojekt, Unterstützung, Kontakt, AGB-Entwurf,
+  Datenschutz, Impressum und Informationen für Lehrkräfte. Alle fünf Sprachen
+  sind vollständig übersetzt; ein automatischer Test verhindert Rückfälle.
+- **Ausklappbare Einstellungsgruppen**: Darstellung, Fokus-Linie und Wiedergabe
+  sind eingeklappt, Titel und Zieldauer bleiben direkt sichtbar.
+- **Kontaktseite**: Fehler- und Feature-Formulare, `apps@haak3.de` und
+  Creator-Profile in allen fünf Sprachen.
+- **Weitere Apps**: sichtbarer, lokalisierter Footer-Link zur öffentlichen
+  Übersicht der Schul-Apps.
 
 ## Beispielprojekt
 
@@ -95,6 +102,14 @@ Release-Gate ist `npm run verify`; manuelle Zielgeräte-, Screenreader-,
 Rechtstext- und PWA-Prüfungen stehen in
 [docs/manual-release-checks.md](docs/manual-release-checks.md). Eine
 Produktionsfreigabe ist damit noch nicht verbunden.
+
+Stand des Redesigns: Shell, Kontaktseite, Footer-Link „Weitere Apps“,
+GitHub-Tooltip, ausklappbare Einstellungsgruppen und der KI-Hinweis in den
+fremdsprachigen Rechtstexten sind umgesetzt. Die Oberfläche ist in allen fünf
+Sprachen vollständig übersetzt und durch einen automatischen Vollständigkeitstest
+abgesichert. Offen bleiben die Betreiberprüfung der Rechtstexte, die manuelle
+Screenreader- und Geräteabnahme sowie die Bestätigung der Web-Analytics-Messung
+im Cloudflare-Dashboard.
 
 ## Tastatursteuerung
 
@@ -177,10 +192,14 @@ Auf Linux läuft der Befehl ohne Projektfilter auch mit Firefox.
 ## Projektstruktur
 
 - `src/EditorView.ts`: Editor, Einstellungen, Import/Export, Verlauf, Analytics.
+- `src/i18n.ts`: Sprachauswahl und Übersetzungszugriff.
+- `src/i18n/translations.ts`: Übersetzungsdaten für Deutsch, Englisch,
+  Französisch, Spanisch und Niederländisch.
 - `src/PresentationView.ts`: Vorschau und Präsentationsruntime.
 - `src/store.ts`: Projektzustand, Validierung, Persistenz, Undo, Pitch-History.
 - `src/analytics.ts`: Analytics und CSV-Export.
-- `content/`: gebündelte Markdown-Seiten.
+- `content/`: gebündelte Markdown-Seiten, darunter Hilfe, Beispiele, Über,
+  Unterstützung, Kontakt, AGB, Datenschutz und Impressum je Sprache.
 - `scripts/build-seo-pages.mjs`: erzeugt beim Build eigenständige HTML-Seiten,
   `robots.txt`, `sitemap.xml` und eine 404-Seite aus den Inhalten.
 - `public/_headers`: Produktions-Header für Cloudflare-Auslieferung.

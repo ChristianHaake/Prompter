@@ -1,5 +1,7 @@
 # Privacy Policy
 
+> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/datenschutz/). This translation requires operator review.
+
 ## 1. Controller
 
 Christian Haake  
@@ -100,4 +102,3 @@ current version published on this website applies.
 
 Last updated: June 2026
 
-The German version is authoritative. This translation requires operator review.

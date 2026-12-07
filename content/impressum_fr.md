@@ -1,6 +1,6 @@
-> **Note :** La version allemande originale fait autorité. Cette traduction doit être vérifiée par l’exploitant.
-
 # Mentions légales
+
+> **Note :** Cette page a été traduite avec l’aide d’une IA. La version allemande fait foi et reste la version de référence : voir la [version allemande](/impressum/). Cette traduction doit être vérifiée par l’exploitant.
 
 Informations conformément au § 5 DDG
 

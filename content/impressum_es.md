@@ -1,6 +1,6 @@
-> **Nota:** El original en alemán es el texto autoritativo. Esta traducción al español está pendiente de revisión por parte del operador.
-
 # Aviso legal
+
+> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/impressum/). Esta traducción está pendiente de revisión por parte del operador.
 
 Información conforme al § 5 DDG
 

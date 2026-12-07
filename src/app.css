@@ -643,6 +643,10 @@ main {
   padding: 0 12px 12px;
 }
 
+.shortcuts-panel:not([open]) > dl {
+  display: none;
+}
+
 .shortcuts-panel dl > div {
   display: grid;
   grid-template-columns: minmax(108px, 0.8fr) minmax(0, 1fr);
@@ -1464,4 +1468,148 @@ main {
     font-size: 0.88rem;
   }
 
+}
+
+/* --- Footer: Weitere Apps, Linkgruppen, GitHub-Tooltip --- */
+.more-apps-link {
+  color: var(--text-main);
+  font-weight: 750;
+}
+
+.footer-nav__separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: var(--border-soft);
+}
+
+.github-link {
+  position: relative;
+}
+
+.github-link__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: 30;
+  max-width: min(220px, 70vw);
+  padding: 6px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.github-link:hover .github-link__tooltip,
+.github-link:focus-visible .github-link__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* --- Einstellungen: ausklappbare Gruppen --- */
+.settings-disclosure {
+  margin-top: 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+
+.settings-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+
+.settings-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-disclosure > summary::after {
+  content: '\25be';
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.settings-disclosure[open] > summary::after {
+  content: '\25b4';
+}
+
+.settings-disclosure > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.settings-disclosure__body {
+  display: grid;
+  gap: 14px;
+  padding: 4px 14px 16px;
+}
+
+/* Browser ohne ::details-content (Chrome < 131, Firefox < 143, Safari < 18.4)
+   blenden den geschlossenen Bereich per User-Agent-Regel mit display: none aus.
+   Eine Autor-Regel auf display: grid haette Vorrang und wuerde die Gruppen
+   dauerhaft aufgeklappt zeigen, deshalb wird der geschlossene Zustand hier
+   ausdruecklich auf Autor-Ebene gesetzt. */
+.settings-disclosure:not([open]) > .settings-disclosure__body {
+  display: none;
+}
+
+/* --- Kontaktseite: dekorative Plattform-Icons --- */
+.markdown-body a[href*="linkedin.com"]::before,
+.markdown-body a[href*="instagram.com"]::before,
+.markdown-body a[href*="threads.com"]::before,
+.markdown-body a[href*="atlassian.net"]::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.markdown-body a[href*="linkedin.com"]::before {
+  -webkit-mask-image: url('/icons/linkedin.svg');
+  mask-image: url('/icons/linkedin.svg');
+}
+
+.markdown-body a[href*="instagram.com"]::before {
+  -webkit-mask-image: url('/icons/instagram.svg');
+  mask-image: url('/icons/instagram.svg');
+}
+
+.markdown-body a[href*="threads.com"]::before {
+  -webkit-mask-image: url('/icons/threads.svg');
+  mask-image: url('/icons/threads.svg');
+}
+
+.markdown-body a[href*="atlassian.net"]::before {
+  -webkit-mask-image: url('/icons/feedback.svg');
+  mask-image: url('/icons/feedback.svg');
 }

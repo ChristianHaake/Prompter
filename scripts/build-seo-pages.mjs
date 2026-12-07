@@ -7,26 +7,55 @@ const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
 const origin = 'https://prompter.haak3.de';
 const locales = ['de', 'en', 'fr', 'es', 'nl'];
-const translatedPages = ['hilfe', 'ueber', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'datenschutz', 'impressum', 'beispiele', 'online-teleprompter', 'referat-ueben'];
+const translatedPages = ['hilfe', 'ueber', 'fuer-lehrkraefte', 'unterstuetzung', 'kontakt', 'agb', 'datenschutz', 'impressum', 'beispiele', 'online-teleprompter', 'referat-ueben'];
 const noindexPages = new Set(['agb', 'datenschutz', 'impressum']);
 const labels = {
-  de: { app: 'Teleprompter öffnen', help: 'Hilfe', examples: 'Beispiel', teachers: 'Für Lehrkräfte', privacy: 'Datenschutz', imprint: 'Impressum', skip: 'Zum Inhalt springen', language: 'Sprache', navigation: 'Navigation', legal: 'Rechtliches', teleprompter: 'Online-Teleprompter', practice: 'Referat üben', related: 'Weitere Anleitungen' },
-  en: { app: 'Open teleprompter', help: 'Help', examples: 'Example', teachers: 'For teachers', privacy: 'Privacy', imprint: 'Imprint', skip: 'Skip to content', language: 'Language', navigation: 'Navigation', legal: 'Legal', teleprompter: 'Online teleprompter', practice: 'Practise a talk', related: 'More guides' },
-  fr: { app: 'Ouvrir le téléprompteur', help: 'Aide', examples: 'Exemple', teachers: 'Pour les enseignants', privacy: 'Confidentialité', imprint: 'Mentions légales', skip: 'Aller au contenu', language: 'Langue', navigation: 'Navigation', legal: 'Informations légales', teleprompter: 'Téléprompteur en ligne', practice: 'Préparer un exposé', related: 'Autres guides' },
-  es: { app: 'Abrir teleprónter', help: 'Ayuda', examples: 'Ejemplo', teachers: 'Para docentes', privacy: 'Privacidad', imprint: 'Aviso legal', skip: 'Ir al contenido', language: 'Idioma', navigation: 'Navegación', legal: 'Información legal', teleprompter: 'Teleprónter en línea', practice: 'Ensayar una exposición', related: 'Más guías' },
-  nl: { app: 'Teleprompter openen', help: 'Help', examples: 'Voorbeeld', teachers: 'Voor docenten', privacy: 'Privacy', imprint: 'Colofon', skip: 'Naar de inhoud springen', language: 'Taal', navigation: 'Navigatie', legal: 'Juridische informatie', teleprompter: 'Online teleprompter', practice: 'Spreekbeurt oefenen', related: 'Meer handleidingen' },
+  de: { app: 'Teleprompter öffnen', help: 'Hilfe', examples: 'Beispiel', teachers: 'Für Lehrkräfte', privacy: 'Datenschutz', imprint: 'Impressum', skip: 'Zum Inhalt springen', language: 'Sprache', navigation: 'Navigation', legal: 'Rechtliches', contact: 'Kontakt', teleprompter: 'Online-Teleprompter', practice: 'Referat üben', related: 'Weitere Anleitungen' },
+  en: { app: 'Open teleprompter', help: 'Help', examples: 'Example', teachers: 'For teachers', privacy: 'Privacy', imprint: 'Imprint', skip: 'Skip to content', language: 'Language', navigation: 'Navigation', legal: 'Legal', contact: 'Contact', teleprompter: 'Online teleprompter', practice: 'Practise a talk', related: 'More guides' },
+  fr: { app: 'Ouvrir le téléprompteur', help: 'Aide', examples: 'Exemple', teachers: 'Pour les enseignants', privacy: 'Confidentialité', imprint: 'Mentions légales', skip: 'Aller au contenu', language: 'Langue', navigation: 'Navigation', legal: 'Informations légales', contact: 'Contact', teleprompter: 'Téléprompteur en ligne', practice: 'Préparer un exposé', related: 'Autres guides' },
+  es: { app: 'Abrir teleprónter', help: 'Ayuda', examples: 'Ejemplo', teachers: 'Para docentes', privacy: 'Privacidad', imprint: 'Aviso legal', skip: 'Ir al contenido', language: 'Idioma', navigation: 'Navegación', legal: 'Información legal', contact: 'Contacto', teleprompter: 'Teleprónter en línea', practice: 'Ensayar una exposición', related: 'Más guías' },
+  nl: { app: 'Teleprompter openen', help: 'Help', examples: 'Voorbeeld', teachers: 'Voor docenten', privacy: 'Privacy', imprint: 'Colofon', skip: 'Naar de inhoud springen', language: 'Taal', navigation: 'Navigatie', legal: 'Juridische informatie', contact: 'Contact', teleprompter: 'Online teleprompter', practice: 'Spreekbeurt oefenen', related: 'Meer handleidingen' },
 };
 const descriptions = {
-  'beispiele': 'Photosynthese in 90 Sekunden erklären: Beispielskript und Übungsablauf für ein kurzes Referat mit dem Online-Teleprompter Prompter.',
-  'online-teleprompter': 'Kostenloser Online-Teleprompter für Referate, Pitches und Videostatements. Skript lokal schreiben, Tempo einstellen und im Browser präsentieren.',
-  'referat-ueben': 'Referat mit einem Teleprompter üben: Skript gliedern, laut vortragen, Dauer messen und mit einem konkreten Photosynthese-Beispiel verbessern.',
+  'beispiele': {
+    de: 'Photosynthese in 90 Sekunden erklären: Beispielskript und Übungsablauf für ein kurzes Referat mit dem Online-Teleprompter Prompter.',
+  },
+  'online-teleprompter': {
+    de: 'Kostenloser Online-Teleprompter für Referate, Pitches und Videostatements. Skript lokal schreiben, Tempo einstellen und im Browser präsentieren.',
+  },
+  'referat-ueben': {
+    de: 'Referat mit einem Teleprompter üben: Skript gliedern, laut vortragen, Dauer messen und mit einem konkreten Photosynthese-Beispiel verbessern.',
+  },
+  'agb': {
+    de: 'Nutzungsbedingungen von Prompter: kostenloser Browser-Teleprompter ohne Konto, Skript bleibt lokal im Browser. Entwurf zur Betreiberprüfung.',
+    en: 'Terms and conditions of Prompter: a free browser teleprompter without an account, your script stays local in the browser. Draft for operator review.',
+    fr: 'Conditions d’utilisation de Prompter : un téléprompteur navigateur gratuit sans compte, votre script reste local. Projet à l’examen de l’exploitant.',
+    es: 'Condiciones de uso de Prompter: un teleprónter gratuito en el navegador sin cuenta y con el guion guardado localmente. Borrador para revisión del operador.',
+    nl: 'Gebruiksvoorwaarden van Prompter: een gratis browser-teleprompter zonder account, je script blijft lokaal. Concept ter beoordeling door de beheerder.',
+  },
+  'datenschutz': {
+    de: 'Datenschutzerklärung von Prompter: keine Konten, keine Server-Speicherung von Skripten, keine Cookies, Texte bleiben im Browser.',
+    en: 'Privacy policy of Prompter: no accounts, no server storage of scripts, no cookies, all text stays in your browser.',
+    fr: 'Politique de confidentialité de Prompter : aucun compte, aucun stockage des scripts sur le serveur, aucun cookie, le texte reste dans le navigateur.',
+    es: 'Política de privacidad de Prompter: sin cuentas, sin almacenamiento de guiones en el servidor y sin cookies; el texto permanece en el navegador.',
+    nl: 'Privacyverklaring van Prompter: geen accounts, geen opslag van scripts op de server en geen cookies; de tekst blijft in je browser.',
+  },
+  'impressum': {
+    de: 'Impressum von Prompter: Anbieterkennzeichnung nach § 5 DDG mit Name, Anschrift und Kontaktdaten des Betreibers.',
+    en: 'Imprint of Prompter: provider identification under § 5 DDG with the name, address and contact details of the operator.',
+    fr: 'Mentions légales de Prompter : identification du responsable selon § 5 DDG avec nom, adresse et coordonnées de l’exploitant.',
+    es: 'Aviso legal de Prompter: identificación del responsable conforme al § 5 DDG con nombre, dirección y datos de contacto del operador.',
+    nl: 'Colofon van Prompter: aanbiederidentificatie op basis van § 5 DDG met naam, adres en contactgegevens van de beheerder.',
+  },
 };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const markdownRenderer = new Renderer();
 markdownRenderer.html = ({ text }) => escapeHtml(text);
 markdownRenderer.link = function ({ href, title, tokens }) {
     const safeHref = /^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(href) ? href : '#';
-    return `<a href="${escapeHtml(safeHref)}"${title ? ` title="${escapeHtml(title)}"` : ''}>${this.parser.parseInline(tokens)}</a>`;
+    const external = /^https?:\/\//i.test(safeHref);
+    const externalAttrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${escapeHtml(safeHref)}"${externalAttrs}${title ? ` title="${escapeHtml(title)}"` : ''}>${this.parser.parseInline(tokens)}</a>`;
   };
 markdownRenderer.image = ({ href, text }) => {
     if (!/^\/(?!\/)/.test(href)) return escapeHtml(text);
@@ -46,7 +75,7 @@ function renderPage(page, locale) {
   const firstParagraph = tokens.find(token => token.type === 'paragraph')?.text;
   if (!heading || !firstParagraph) throw new Error(`Missing heading or paragraph: ${page}/${locale}`);
   const title = `${heading.replace(/\*|_|`/g, '')} | Prompter`;
-  const description = (locale === 'de' ? descriptions[page] : undefined) ?? firstParagraph.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').slice(0, 170);
+  const description = descriptions[page]?.[locale] ?? firstParagraph.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').slice(0, 170);
   const canonical = urlFor(page, locale);
   const path = new URL(canonical).pathname;
   const hreflang = translatedPages.includes(page) && !noindexPages.has(page)
@@ -80,7 +109,7 @@ ${cssLinks}
 <a class="skip-link" href="#content">${label.skip}</a>
 <header class="seo-header"><a href="/" aria-label="Prompter"><img src="/logo.png" alt="Prompter" width="44" height="44" /></a><nav aria-label="${label.navigation}"><a href="/">${label.app}</a><a href="${prefix}hilfe/">${label.help}</a><a href="${prefix}beispiele/">${label.examples}</a><a href="${prefix}fuer-lehrkraefte/">${label.teachers}</a></nav></header>
 <main id="content" class="seo-page">${languageLinks}<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer })}</article><nav class="seo-related" aria-label="${label.related}"><a href="${prefix}online-teleprompter/">${label.teleprompter}</a><a href="${prefix}referat-ueben/">${label.practice}</a><a href="${prefix}beispiele/">${label.examples}</a></nav></main>
-<footer class="seo-footer"><nav aria-label="${label.legal}"><a href="${prefix}datenschutz/">${label.privacy}</a><a href="${prefix}impressum/">${label.imprint}</a><a href="https://github.com/ChristianHaake/Prompter">GitHub</a></nav></footer>
+<footer class="seo-footer"><nav aria-label="${label.legal}"><a href="${prefix}kontakt/">${label.contact}</a><a href="${prefix}datenschutz/">${label.privacy}</a><a href="${prefix}impressum/">${label.imprint}</a><a href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0315bf4d3c443be8958d9a34c948b79"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>`;

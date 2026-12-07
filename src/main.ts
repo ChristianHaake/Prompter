@@ -18,7 +18,7 @@ const contentFiles = import.meta.glob([
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-const contentPages = new Set(['hilfe', 'ueber', 'datenschutz', 'impressum', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'beispiele']);
+const contentPages = new Set(['hilfe', 'ueber', 'datenschutz', 'impressum', 'fuer-lehrkraefte', 'unterstuetzung', 'agb', 'beispiele', 'kontakt']);
 const homeSeo: Record<Language, { title: string; description: string }> = {
   de: { title: 'Online-Teleprompter für Referate und Präsentationen | Prompter', description: 'Online-Teleprompter für Referate, Pitches und kurze Präsentationen. Skript schreiben, Tempo einstellen und direkt im Browser üben – ohne Konto oder Upload.' },
   en: { title: 'Online teleprompter for talks and presentations | Prompter', description: 'Write a script, set the pace and rehearse a presentation in your browser. No account or script upload required.' },
@@ -51,7 +51,8 @@ function updateShellTranslations() {
   });
   const repositoryLink = document.querySelector<HTMLAnchorElement>('.github-link');
   if (repositoryLink) {
-    repositoryLink.title = t('nav.repository');
+    // The visible tooltip in the markup replaces the native browser tooltip,
+    // so the link only keeps the accessible name.
     repositoryLink.setAttribute('aria-label', t('nav.repository'));
   }
   document.documentElement.lang = store.getState().language;

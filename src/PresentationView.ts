@@ -681,10 +681,15 @@ export class PresentationView {
       store.updateProject({ lineHeight: Number((event.target as HTMLInputElement).value) || this.project.lineHeight });
     });
     this.container.querySelector('#preview-focus-position')?.addEventListener('input', event => {
+      const input = event.target as HTMLInputElement;
+      const position = Number(input.value) || this.project.focusLinePosition;
       store.updateProject({
         focusLine: true,
-        focusLinePosition: Number((event.target as HTMLInputElement).value) || this.project.focusLinePosition,
+        focusLinePosition: position,
       });
+      // The active control is skipped by the form sync, so the accessible
+      // value is updated here as well.
+      input.setAttribute('aria-valuetext', `${position}%`);
     });
     this.container.querySelector('#preview-mirror')?.addEventListener('change', event => {
       store.updateProject({ mirrorMode: (event.target as HTMLSelectElement).value === 'true' });

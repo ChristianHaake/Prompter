@@ -1,6 +1,6 @@
-> **Note :** La version allemande fait foi. Cette traduction doit être vérifiée par l’exploitant.
-
 # Conditions d’utilisation (AGB)
+
+> **Note :** Cette page a été traduite avec l’aide d’une IA. La version allemande fait foi et reste la version de référence : voir la [version allemande](/agb/). Cette traduction doit être vérifiée par l’exploitant.
 
 **Projet soumis à l’examen de l’exploitant. Cette version n’a pas encore été approuvée.**
 

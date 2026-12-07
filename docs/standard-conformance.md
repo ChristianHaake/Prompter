@@ -5,7 +5,9 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-11-26` (redesign implementation; release checks remain open)
+Last reviewed: `2026-12-06` (redesign completed for Stage: contact page,
+public app directory link, AI translation notice, collapsible settings groups;
+release checks remain open)
 
 ## App-Specific Decisions
 
@@ -26,6 +28,26 @@ Last reviewed: `2026-11-26` (redesign implementation; release checks remain open
 - CSV column names and status values remain stable machine-readable identifiers
   in every language; only the app's export control and surrounding text are
   localized. Changing CSV columns would break existing consumers.
+- All five interface languages are complete. The translation data lives in
+  `src/i18n/translations.ts` without runtime dependencies, a unit test enforces
+  completeness, and a missing key falls back to the German text instead of
+  showing the raw key.
+- Advanced editor settings are grouped in native `<details>`/`<summary>`
+  elements. Only title and target duration stay expanded; the disclosure state
+  is not persisted, so the project schema stays unchanged. The closed state is
+  set explicitly on author level because browsers without `::details-content`
+  support would otherwise let the author `display` rule override the
+  user-agent hiding rule and keep the groups expanded.
+- The contact page is an internal route with the assigned Creator forms,
+  `apps@haak3.de` and the Creator profiles. The public school app directory is
+  linked from the footer as informational navigation, separated from support
+  and legal links. The directory is reachable and lists the family apps,
+  including TalkCreator as of 2026-12-06, so the earlier gap noted in the
+  shared standard no longer applies.
+- Non-German terms, privacy and imprint pages carry a visible notice that the
+  text was translated with AI assistance and link directly to the German
+  original. The notice is part of the Markdown source, so it also appears in
+  the static pages and in print.
 
 ## Exceptions and Release Gaps
 
@@ -57,6 +79,14 @@ Review date: Before production release
 Rule: PWA installability and offline behavior should be checked on target devices.
 Reason: PWA manifest and service worker are configured, but device install prompts and offline behavior still need manual browser validation.
 Scope: PWA install and offline usage
+Temporary or permanent: Temporary
+Review date: Before public production release
+```
+
+```text
+Rule: Translated interface texts should be checked by a native speaker.
+Reason: The French, Spanish and Dutch interface translations are technically complete and enforced by a unit test, but no documented human review of the interface wording is recorded. The legal pages carry a visible AI-translation notice.
+Scope: Interface texts in French, Spanish and Dutch
 Temporary or permanent: Temporary
 Review date: Before public production release
 ```
