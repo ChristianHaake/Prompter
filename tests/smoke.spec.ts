@@ -480,7 +480,11 @@ test('export and sanitized presentation work under production CSP', async ({ pag
   const cspErrors: string[] = [];
   page.on('console', message => {
     const text = message.text();
-    if (!text.startsWith('[Report Only]') && /Content Security Policy|violates|Refused/.test(text)) {
+    // Cloudflare can add a report-only policy to the Stage response. Those
+    // messages are only logged and do not block a script, so they are not
+    // violations of the enforced policy.
+    const isReportOnly = text.startsWith('[Report Only]') || /policy is report-only/i.test(text);
+    if (!isReportOnly && /Content Security Policy|violates|Refused/.test(text)) {
       cspErrors.push(text);
     }
   });
