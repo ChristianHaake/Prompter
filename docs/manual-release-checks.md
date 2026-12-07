@@ -62,11 +62,28 @@ Do not mark a check passed from a browser emulator alone.
   backend during edit, preview, presentation, import, export, or CSV export.
 - Confirm Cloudflare/Web Analytics wording is still accurate on the privacy
   page.
-- Confirm that `https://haak3.de/apps-fur-die-schule/` is reachable and lists
-  the family apps. The automated tests only verify the link attributes, not the
-  reachability of the target.
+- Confirm before a release that the public app directory still lists Prompter
+  and the other apps. The result of the last check is recorded in "External
+  Target Check" below.
 - Operator reviews AGB, imprint, privacy, and all translations; update the
   notice date before production release. The contact address is `apps@haak3.de`.
+
+## External Target Check
+
+Checked on 2026-12-07 with a browser click path and a direct request against
+`https://haak3.de/apps-fur-die-schule/` (the automated suite only verifies the
+link attributes, not the target itself).
+
+| Check | Result |
+| --- | --- |
+| Page reachable | HTTP 200, no redirect, `text/html`, title "Apps für die Schule" |
+| Opens from the app | The footer link "Weitere Apps" on Stage opens the directory in a new tab with `target="_blank"` and `rel="noopener"` |
+| Apps listed | Norea.Schule, TalkCreator, SeriesCreator, Prompter, SocialMedia Creator, Storyboard Creator, Feedbackbogen Generator |
+| Prompter entry | Links to `https://prompter.haak3.de` with `target="_blank"` and `rel="noopener"`; the live app opens with a visible editor |
+| App targets | All listed app targets answer HTTP 200: TalkCreator, SeriesCreator, Prompter, SocialMedia Creator, Storyboard Creator, Feedbackbogen Generator, plus the internal `/norea-schule/` page |
+| TalkCreator gap | TalkCreator is listed and was verified again on 2026-12-07, so the gap noted in the shared standard no longer applies |
+| Console | No application errors; only the blocked Cloudflare challenge script, which the strict CSP of the live app rejects and which is already documented |
+| Side finding | The internal topic link `/schulentwicklung/` on the directory page answers HTTP 404. It belongs to the directory site, not to this app, and is reported to the operator of the directory |
 
 ## Stage Build Under Test
 

@@ -5,7 +5,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-12-06` (redesign completed for Stage: contact page,
+Last reviewed: `2026-12-07` (redesign completed for Stage: contact page,
 public app directory link, AI translation notice, collapsible settings groups;
 release checks remain open)
 
@@ -41,9 +41,10 @@ release checks remain open)
 - The contact page is an internal route with the assigned Creator forms,
   `apps@haak3.de` and the Creator profiles. The public school app directory is
   linked from the footer as informational navigation, separated from support
-  and legal links. The directory is reachable and lists the family apps,
-  including TalkCreator as of 2026-12-06, so the earlier gap noted in the
-  shared standard no longer applies.
+  and legal links. The directory was opened as a real target on 2026-12-07:
+  it answers HTTP 200, lists the family apps including TalkCreator, and every
+  listed app target is reachable. The earlier gap noted in the shared standard
+  therefore no longer applies.
 - Non-German terms, privacy and imprint pages carry a visible notice that the
   text was translated with AI assistance and link directly to the German
   original. The notice is part of the Markdown source, so it also appears in
