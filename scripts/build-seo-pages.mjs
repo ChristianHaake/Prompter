@@ -17,9 +17,36 @@ const labels = {
   nl: { app: 'Teleprompter openen', help: 'Help', examples: 'Voorbeeld', teachers: 'Voor docenten', privacy: 'Privacy', imprint: 'Colofon', skip: 'Naar de inhoud springen', language: 'Taal', navigation: 'Navigatie', legal: 'Juridische informatie', contact: 'Contact', teleprompter: 'Online teleprompter', practice: 'Spreekbeurt oefenen', related: 'Meer handleidingen' },
 };
 const descriptions = {
-  'beispiele': 'Photosynthese in 90 Sekunden erklären: Beispielskript und Übungsablauf für ein kurzes Referat mit dem Online-Teleprompter Prompter.',
-  'online-teleprompter': 'Kostenloser Online-Teleprompter für Referate, Pitches und Videostatements. Skript lokal schreiben, Tempo einstellen und im Browser präsentieren.',
-  'referat-ueben': 'Referat mit einem Teleprompter üben: Skript gliedern, laut vortragen, Dauer messen und mit einem konkreten Photosynthese-Beispiel verbessern.',
+  'beispiele': {
+    de: 'Photosynthese in 90 Sekunden erklären: Beispielskript und Übungsablauf für ein kurzes Referat mit dem Online-Teleprompter Prompter.',
+  },
+  'online-teleprompter': {
+    de: 'Kostenloser Online-Teleprompter für Referate, Pitches und Videostatements. Skript lokal schreiben, Tempo einstellen und im Browser präsentieren.',
+  },
+  'referat-ueben': {
+    de: 'Referat mit einem Teleprompter üben: Skript gliedern, laut vortragen, Dauer messen und mit einem konkreten Photosynthese-Beispiel verbessern.',
+  },
+  'agb': {
+    de: 'Nutzungsbedingungen von Prompter: kostenloser Browser-Teleprompter ohne Konto, Skript bleibt lokal im Browser. Entwurf zur Betreiberprüfung.',
+    en: 'Terms and conditions of Prompter: a free browser teleprompter without an account, your script stays local in the browser. Draft for operator review.',
+    fr: 'Conditions d’utilisation de Prompter : un téléprompteur navigateur gratuit sans compte, votre script reste local. Projet à l’examen de l’exploitant.',
+    es: 'Condiciones de uso de Prompter: un teleprónter gratuito en el navegador sin cuenta y con el guion guardado localmente. Borrador para revisión del operador.',
+    nl: 'Gebruiksvoorwaarden van Prompter: een gratis browser-teleprompter zonder account, je script blijft lokaal. Concept ter beoordeling door de beheerder.',
+  },
+  'datenschutz': {
+    de: 'Datenschutzerklärung von Prompter: keine Konten, keine Server-Speicherung von Skripten, keine Cookies, Texte bleiben im Browser.',
+    en: 'Privacy policy of Prompter: no accounts, no server storage of scripts, no cookies, all text stays in your browser.',
+    fr: 'Politique de confidentialité de Prompter : aucun compte, aucun stockage des scripts sur le serveur, aucun cookie, le texte reste dans le navigateur.',
+    es: 'Política de privacidad de Prompter: sin cuentas, sin almacenamiento de guiones en el servidor y sin cookies; el texto permanece en el navegador.',
+    nl: 'Privacyverklaring van Prompter: geen accounts, geen opslag van scripts op de server en geen cookies; de tekst blijft in je browser.',
+  },
+  'impressum': {
+    de: 'Impressum von Prompter: Anbieterkennzeichnung nach § 5 DDG mit Name, Anschrift und Kontaktdaten des Betreibers.',
+    en: 'Imprint of Prompter: provider identification under § 5 DDG with the name, address and contact details of the operator.',
+    fr: 'Mentions légales de Prompter : identification du responsable selon § 5 DDG avec nom, adresse et coordonnées de l’exploitant.',
+    es: 'Aviso legal de Prompter: identificación del responsable conforme al § 5 DDG con nombre, dirección y datos de contacto del operador.',
+    nl: 'Colofon van Prompter: aanbiederidentificatie op basis van § 5 DDG met naam, adres en contactgegevens van de beheerder.',
+  },
 };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const markdownRenderer = new Renderer();
@@ -48,7 +75,7 @@ function renderPage(page, locale) {
   const firstParagraph = tokens.find(token => token.type === 'paragraph')?.text;
   if (!heading || !firstParagraph) throw new Error(`Missing heading or paragraph: ${page}/${locale}`);
   const title = `${heading.replace(/\*|_|`/g, '')} | Prompter`;
-  const description = (locale === 'de' ? descriptions[page] : undefined) ?? firstParagraph.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').slice(0, 170);
+  const description = descriptions[page]?.[locale] ?? firstParagraph.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').slice(0, 170);
   const canonical = urlFor(page, locale);
   const path = new URL(canonical).pathname;
   const hreflang = translatedPages.includes(page) && !noindexPages.has(page)

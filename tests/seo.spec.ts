@@ -81,6 +81,14 @@ test('contact pages are published per language and legal translations stay linke
     await expect(page.locator('article a[href^="https://haak3.atlassian.net/"]').first()).toHaveAttribute('rel', /noopener/);
   }
 
+  for (const [lang, path] of [
+    ['de', '/kontakt/'], ['en', '/en/kontakt/'], ['fr', '/fr/kontakt/'],
+    ['es', '/es/kontakt/'], ['nl', '/nl/kontakt/'],
+  ] as const) {
+    await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`))
+      .toHaveAttribute('href', `https://prompter.haak3.de${path}`);
+  }
+
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('https://prompter.haak3.de/kontakt/');
   expect(sitemap).toContain('https://prompter.haak3.de/nl/kontakt/');

@@ -163,6 +163,7 @@ test('every language renders without raw translation keys and localizes the foot
 test('translated legal pages name the AI translation and link to the German original', async ({ page }) => {
   await page.goto('/');
   const expectations = [
+    ['en', '/#/agb', '/agb/', 'AI'],
     ['fr', '/#/agb', '/agb/', 'IA'],
     ['es', '/#/datenschutz', '/datenschutz/', 'IA'],
     ['nl', '/#/impressum', '/impressum/', 'KI'],

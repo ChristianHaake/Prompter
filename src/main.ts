@@ -51,7 +51,8 @@ function updateShellTranslations() {
   });
   const repositoryLink = document.querySelector<HTMLAnchorElement>('.github-link');
   if (repositoryLink) {
-    repositoryLink.title = t('nav.repository');
+    // The visible tooltip in the markup replaces the native browser tooltip,
+    // so the link only keeps the accessible name.
     repositoryLink.setAttribute('aria-label', t('nav.repository'));
   }
   document.documentElement.lang = store.getState().language;

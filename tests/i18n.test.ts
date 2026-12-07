@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { LANGUAGES, translations, type TranslationKey } from '../src/i18n/translations';
+import { t } from '../src/i18n';
+import { store } from '../src/store';
 
 const REFERENCE_LANGUAGE = 'de';
 const referenceKeys = Object.keys(translations[REFERENCE_LANGUAGE]) as TranslationKey[];
@@ -22,6 +24,20 @@ describe('Translation completeness', () => {
         expect(value.trim(), `${code}/${key} is empty`).not.toBe('');
         expect(value, `${code}/${key} leaks the raw key`).not.toBe(key);
       }
+    }
+  });
+
+  test('a missing translation falls back to the German text', () => {
+    const key = 'editor.intro.title';
+    const original = translations.nl[key];
+    store.setLanguage('nl');
+    try {
+      translations.nl[key] = '';
+      expect(t(key), 'the German text is used as fallback').toBe(translations.de[key]);
+      expect(t(key)).not.toBe('');
+    } finally {
+      translations.nl[key] = original;
+      store.setLanguage('de');
     }
   });
 

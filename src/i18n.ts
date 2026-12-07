@@ -2,7 +2,6 @@ import { store } from './store';
 import { translations, type TranslationKey } from './i18n/translations';
 
 export type { TranslationKey } from './i18n/translations';
-export { LANGUAGES, translations } from './i18n/translations';
 
 const warned = new Set<string>();
 
