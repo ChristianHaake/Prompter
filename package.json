@@ -21,7 +21,7 @@
     "test": "vitest run tests/*.test.ts",
     "test:e2e": "playwright test",
     "lint": "eslint .",
-    "audit": "npm audit --omit=dev",
+    "audit": "npm audit",
     "typecheck": "tsc --noEmit",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run audit && npm run build && npm run test:e2e"
   },
@@ -37,6 +37,11 @@
     "vite": "^8.0.12",
     "vite-plugin-pwa": "^1.3.0",
     "vitest": "^4.1.9"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.6"
+    }
   },
   "dependencies": {
     "dompurify": "3.5.0",
