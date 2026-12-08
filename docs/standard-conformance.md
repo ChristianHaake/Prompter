@@ -5,9 +5,18 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-12-08` (local audit corrections: shared app/content shell,
-contrast, touch targets, mobile editing and runtime; Stage is unchanged and
-manual release checks remain open)
+The link above points to the current private standard; the version recorded here
+identifies this app's reviewed adoption.
+
+Last reviewed: `2026-12-08` (shared app/content shell, contrast, touch targets,
+mobile editing and runtime). Stage commit `4017a37` passed the full Linux CI,
+including Firefox, and a fresh live Stage browser run. Manual release checks
+remain open.
+
+Production rollback target, rechecked before this release:
+`ddf2a8a9-f784-4da1-b9ab-010f88410a82` at 100%. The release preserves
+`prompter_project_v1`, `prompter_pitch_history_v1`, and `.prompter` schema `1.0`;
+existing persisted projects and imported files are covered by regression tests.
 
 ## App-Specific Decisions
 
