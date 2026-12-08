@@ -20,6 +20,12 @@ existing persisted projects and imported files are covered by regression tests.
 
 ## App-Specific Decisions
 
+- The development dependency audit includes the full dependency tree. Workbox
+  `7.4.1` still requires vulnerable Glob `^11.0.1`, so a scoped npm override pins
+  its build-time file discovery to patched Glob `14.0.6`. This deliberately
+  crosses the upstream major-version range; remove the override when Workbox
+  requires a patched Glob version (`>=14.0.6`). Build output, precache entries,
+  and the full browser suite must remain compatible when updating this override.
 - Audit corrections on 2026-12-08 unify the app and static content shell using
   `index.html` as their shared markup source. Both render paths use the same
   style rules, full-name language menu, required footer links, accessible
