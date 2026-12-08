@@ -174,18 +174,35 @@ test('PWA manifest and service worker are available in production preview', asyn
   expect(serviceWorkerText.match(/manifest\.webmanifest/g)).toHaveLength(1);
 });
 
-test('service worker keeps the app shell navigable offline', async ({ page, context }, testInfo) => {
-  test.skip(testInfo.project.name === 'webkit', 'Playwright WebKit fails offline navigation internally; check Safari on a device.');
+test('service worker keeps the app shell navigable offline', async ({ page, context }) => {
   await page.goto('/');
+  await page.locator('#project-text').fill('Offline draft remains available');
+  await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise<void>(resolve => navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), { once: true }));
+    }
   });
 
-  await context.setOffline(true);
-  await page.goto('/');
-  await expect(page.locator('#btn-present')).toBeVisible();
-  await expect(page.locator('#project-text')).toBeVisible();
-  await context.setOffline(false);
+  try {
+    await context.setOffline(true);
+    expect(await page.evaluate(() => navigator.onLine)).toBe(false);
+    const response = await page.goto('/');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('#btn-present')).toBeVisible();
+    await expect(page.locator('#project-text')).toHaveValue('Offline draft remains available');
+    expect(await page.evaluate(async () => {
+      try {
+        await fetch(`/offline-network-probe?${Date.now()}`, { cache: 'no-store' });
+        return false;
+      } catch {
+        return true;
+      }
+    })).toBe(true);
+  } finally {
+    await context.setOffline(false);
+  }
 });
 
 test('can type text and use presentation controls', async ({ page }) => {
@@ -228,15 +245,9 @@ test('preview reflects settings without recording pitch history', async ({ page 
   // Preview is playable (no countdown), so play is enabled immediately.
   await expect(page.locator('#btn-playpause')).toBeEnabled();
 
-  // WebKit automation occasionally focuses and blurs this number input without
-  // delivering its input event. Retry the interaction, but still require the
-  // stored value to update before exercising playback.
   const previewFontSize = page.locator('#preview-fontsize');
-  for (let attempt = 0; attempt < 3; attempt++) {
-    await previewFontSize.fill('80');
-    await previewFontSize.press('Tab');
-    if (await page.locator('#prompter-text').evaluate(el => getComputedStyle(el).fontSize) === '80px') break;
-  }
+  await previewFontSize.fill('80');
+  await previewFontSize.press('Tab');
   await expect(previewFontSize).toHaveValue('80');
   await expect(page.locator('#prompter-text')).toHaveCSS('font-size', '80px');
   await page.locator('#btn-playpause').click();
@@ -489,7 +500,7 @@ test('opening the local example requires confirmation and preserves a cancelled 
   await expect(page.locator('#project-text')).toContainText('Photosynthese');
 });
 
-test('export and sanitized presentation work under production CSP', async ({ page }) => {
+test('export and sanitized presentation work under production CSP', async ({ page, browserName }) => {
   const cspErrors: string[] = [];
   page.on('console', message => {
     const text = message.text();
@@ -517,7 +528,11 @@ test('export and sanitized presentation work under production CSP', async ({ pag
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#btn-export').click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('Runtime - Audit- File-.prompter');
+  // Linux WebKit reports spaces as underscores in the suggested download name.
+  const expectedFilename = browserName === 'webkit' && process.platform === 'linux'
+    ? 'Runtime_-_Audit-_File-.prompter'
+    : 'Runtime - Audit- File-.prompter';
+  expect(download.suggestedFilename()).toBe(expectedFilename);
 
   const path = await download.path();
   expect(path).toBeTruthy();
