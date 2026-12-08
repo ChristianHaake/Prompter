@@ -1,8 +1,10 @@
 # Auditkorrekturen — 2026-12-08
 
 Grundlage: [ursprünglicher Audit](audit-2026-12-08.md), elf Befunde.
-Die Änderungen betreffen den lokalen Arbeitsstand. Keine Veröffentlichung auf
-Stage oder Live, keine neue Produktionsfreigabe.
+Dieser Bericht dokumentiert Umsetzung und lokale Verifikation. Aktuelle
+Vier-Engine-CI, Stage-Version, Rollback-Ziel und Stage-Nachtest werden in
+[PR #44](https://github.com/ChristianHaake/Prompter/pull/44) protokolliert.
+Eine Veröffentlichung auf Live und eine Produktionsfreigabe sind nicht enthalten.
 
 ## Umsetzung
 
@@ -72,3 +74,18 @@ Freigabe bleibt ein vollständiger Lauf in Linux-CI erforderlich.
 
 Die bekannte WebKit-Offlinenavigation wird weiterhin übersprungen; reale
 Safari-PWA-Installation und Offline-Neustart bleiben manuelle Release-Prüfungen.
+
+
+## Ergänzungen für Linux-CI und Stage
+
+Der Workflow hat einen optionalen booleschen `stage_smoke`-Schalter. Er setzt
+ausschließlich die feste Stage-URL; normale PR-Läufe prüfen weiter die lokale
+Produktions-Preview. Leere und nur aus Leerzeichen bestehende URL-Werte werden
+in der Playwright-Konfiguration wie ein nicht gesetzter Wert behandelt.
+
+Der erste Linux-Lauf führte auch Firefox aus: 274 Prüfungen bestanden, ein
+bekannter Offline-Skip, ein Fehler im Größenvergleich des neuen Tests. Firefox
+lieferte für eine tatsächliche 44px-Fläche `43.999996185302734`. Die Messwerte
+werden nun vor dem Vergleich auf zwei Dezimalstellen gerundet. Die geforderte
+Bedienfläche bleibt 44px; der vollständige CI-Lauf wird mit der korrigierten
+Messung erneut ausgeführt. Das aktuelle Gesamtergebnis steht im verlinkten PR.

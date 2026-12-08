@@ -11,8 +11,9 @@ async function openSettings(page: Page) {
 async function expectTouchTarget(control: Locator) {
   const box = await control.boundingBox();
   expect(box, `Missing target: ${await control.getAttribute('id')}`).not.toBeNull();
-  expect(box!.width, `Width: ${await control.getAttribute('id')}`).toBeGreaterThanOrEqual(44);
-  expect(box!.height, `Height: ${await control.getAttribute('id')}`).toBeGreaterThanOrEqual(44);
+  // Firefox can report 43.999996 for an exact 44 CSS-pixel target.
+  expect(Number(box!.width.toFixed(2)), `Width: ${await control.getAttribute('id')}`).toBeGreaterThanOrEqual(44);
+  expect(Number(box!.height.toFixed(2)), `Height: ${await control.getAttribute('id')}`).toBeGreaterThanOrEqual(44);
 }
 
 // WCAG relative luminance, measured from the colors the browser actually paints.

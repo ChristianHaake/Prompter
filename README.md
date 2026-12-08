@@ -97,11 +97,12 @@ Die Bilddateien für Blogposts und Social Media liegen in
 
 ## Release-Status
 
-Die elf Befunde des Audits vom 2026-12-08 sind im lokalen Arbeitsstand
-bearbeitet: neutrales Tempo, gemeinsame App-/Inhaltsshell, Kontraste,
+Die elf Befunde des Audits vom 2026-12-08 sind bearbeitet: neutrales Tempo, gemeinsame App-/Inhaltsshell, Kontraste,
 Touch-Ziele, mobile Textfläche und robuste Zahleneingabe. Umfang und erneute
 Prüfung stehen in [docs/audit-remediation-2026-12-08.md](docs/audit-remediation-2026-12-08.md).
-Diese Korrekturen sind noch nicht auf Stage oder Live veröffentlicht.
+Aktuelle CI- und Stage-Nachweise stehen in
+[PR #44](https://github.com/ChristianHaake/Prompter/pull/44). Die Korrekturen
+sind noch nicht auf Live veröffentlicht.
 
 Das Redesign für `1.1.0` ist auf Stage verfügbar. Das automatisierte
 Release-Gate ist `npm run verify`; manuelle Zielgeräte-, Screenreader-,
@@ -193,7 +194,14 @@ Produktions-Audit, Build und Playwright-Tests gegen eine Produktions-Preview aus
 Für den Browser-Test gegen die deployte Stage-Version kann lokal
 `STAGE_BASE_URL=https://stage.prompter.haak3.de npx playwright test --project=chromium --project=mobile-chromium --project=webkit`
 verwendet werden. Dabei startet Playwright keinen lokalen Preview-Server.
-Auf Linux läuft der Befehl ohne Projektfilter auch mit Firefox.
+Auf Linux läuft der Befehl ohne Projektfilter auch mit Firefox. Der manuelle
+CI-Workflow bietet dafür die Option `stage_smoke`: aktiviert prüft das vollständige
+Gate die deployte Stage-Seite in allen vier Browserprojekten; deaktiviert prüft
+es die lokale Produktions-Preview. Zum Starten vom PR-Branch:
+
+```bash
+gh workflow run ci.yml --repo ChristianHaake/Prompter --ref codex/prompter-audit-fixes -f stage_smoke=true
+```
 
 ## Projektstruktur
 
