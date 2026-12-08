@@ -1,5 +1,6 @@
 import type {
   AppState,
+  Language,
   PitchRunRecord,
   PitchRunStatus,
   PrompterFontFamily,
@@ -25,19 +26,23 @@ export const MIN_FONT_SIZE = 16;
 export const MAX_FONT_SIZE = 160;
 export const MIN_MANUAL_SPEED = 0.25;
 export const MAX_MANUAL_SPEED = 10;
-const LEGACY_DEFAULT_MANUAL_SPEEDS = [1.0, 2.0] as const;
+const LEGACY_DEFAULT_MANUAL_SPEEDS = [2.0, 5.0] as const;
 export const MIN_LINE_HEIGHT = 1.1;
 export const MAX_LINE_HEIGHT = 2.4;
 export const MIN_FOCUS_LINE_POSITION = 20;
 export const MAX_FOCUS_LINE_POSITION = 80;
 export const DEFAULT_FOCUS_LINE_POSITION = 50;
 
+function isLanguage(value: string | null): value is Language {
+  return value === 'de' || value === 'en' || value === 'fr' || value === 'es' || value === 'nl';
+}
+
 export const DEFAULT_PROJECT: PrompterProject = {
   version: PROJECT_SCHEMA_VERSION,
   title: 'Beispiel-Pitch',
   text: 'Hallo und herzlich willkommen!\n\nMit Prompter kannst du deine Präsentationen ganz einfach ablesen und perfektionieren.\n\nDer Text scrollt automatisch nach oben. Du kannst die Geschwindigkeit jederzeit anpassen, den Text für Teleprompter-Spiegel umdrehen oder eine Fokus-Linie einschalten, um den Überblick zu behalten.\n\nProbier es einfach aus, indem du auf "Präsentieren" klickst!',
   targetDurationSeconds: 60,
-  manualSpeed: 5.0,
+  manualSpeed: 1.0,
   fontSize: 48,
   lineHeight: 1.5,
   theme: 'light',
@@ -273,6 +278,7 @@ export class Store {
   private state: AppState;
   private subscribers: Set<Subscriber> = new Set();
   private storage: StorageLike | null;
+  private projectSaveStatus: 'idle' | 'saved' | 'temporary' = 'idle';
 
   constructor(storage: StorageLike | null = getBrowserStorage()) {
     this.storage = storage;
@@ -311,8 +317,14 @@ export class Store {
 
   private saveToStorage() {
     try {
+      if (!this.storage) {
+        this.projectSaveStatus = 'temporary';
+        return;
+      }
       this.storage?.setItem(STORAGE_KEY, JSON.stringify(this.state.project));
+      this.projectSaveStatus = 'saved';
     } catch (e) {
+      this.projectSaveStatus = 'temporary';
       console.error('Failed to save project to local storage', e);
     }
   }
@@ -333,6 +345,10 @@ export class Store {
 
   public getState(): AppState {
     return this.state;
+  }
+
+  public getProjectSaveStatus() {
+    return this.projectSaveStatus;
   }
 
   public updateProject(partial: Partial<PrompterProject>) {
@@ -381,18 +397,20 @@ export class Store {
     this.notify();
   }
 
-  private loadLanguageFromStorage(): 'de' | 'en' {
+  private loadLanguageFromStorage(): Language {
     try {
-      const stored = this.storage?.getItem('prompter_language');
-      if (stored === 'de' || stored === 'en') return stored;
+      const stored = this.storage?.getItem('prompter_language') ?? null;
+      if (isLanguage(stored)) return stored;
     } catch {
-      // ignore
+      // The language menu remains usable when browser storage is blocked.
     }
-    // Default based on browser language if needed, but for simplicity default to 'de'
+    const browserLanguage = typeof navigator === 'undefined' ? '' : navigator.language;
+    const preferred = (browserLanguage.split('-')[0] ?? '').toLowerCase();
+    if (isLanguage(preferred)) return preferred;
     return 'de';
   }
 
-  public setLanguage(lang: 'de' | 'en') {
+  public setLanguage(lang: Language) {
     this.state.language = lang;
     try {
       this.storage?.setItem('prompter_language', lang);
@@ -410,7 +428,9 @@ export class Store {
     this.state.project = { ...DEFAULT_PROJECT, updatedAt: new Date().toISOString() };
     try {
       this.storage?.removeItem(STORAGE_KEY);
+      this.projectSaveStatus = 'idle';
     } catch (e) {
+      this.projectSaveStatus = 'temporary';
       console.error('Failed to clear project from local storage', e);
     }
     this.notify();

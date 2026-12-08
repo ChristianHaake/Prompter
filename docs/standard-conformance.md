@@ -3,13 +3,31 @@
 Standard:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
-Standard version: `1.0.0-draft`
+Standard version: `1.1.0-draft`
 
-The link above points to the current private standard (currently 1.1.0-draft); the version recorded here reflects this app’s earlier adoption.
+The link above points to the current private standard; the version recorded here
+identifies this app's reviewed adoption.
 
-Last reviewed: `2026-07-21`
+Last reviewed: `2026-12-08` (shared app/content shell, contrast, touch targets,
+mobile editing and runtime). Stage commit `4017a37` passed the full Linux CI,
+including Firefox, and a fresh live Stage browser run. Manual release checks
+remain open.
+
+Production rollback target, rechecked before this release:
+`ddf2a8a9-f784-4da1-b9ab-010f88410a82` at 100%. The release preserves
+`prompter_project_v1`, `prompter_pitch_history_v1`, and `.prompter` schema `1.0`;
+existing persisted projects and imported files are covered by regression tests.
 
 ## App-Specific Decisions
+
+- Audit corrections on 2026-12-08 unify the app and static content shell using
+  `index.html` as their shared markup source. Both render paths use the same
+  style rules, full-name language menu, required footer links, accessible
+  repository name, and coffee/profile targets. The no-JavaScript content path
+  retains full-name language links as progressive enhancement fallback.
+- Central editor controls use 44px targets. Mobile editing retains at least
+  280px text height and compact action rows. Dark-mode hover, input boundaries
+  and content links use semantic contrast tokens, verified by browser tests.
 
 - Prompter remains a Vanilla TypeScript app. The workflow is small enough that a
   framework would add more surface than value.
@@ -20,6 +38,35 @@ Last reviewed: `2026-07-21`
   default safely so older valid project files still open.
 - Pitch-history CSV export is a local browser download. No history data is sent
   to an app backend.
+- The editor, preview, and presentation use the existing Vanilla TypeScript
+  views. The mobile layout puts text entry before settings, while the desktop
+  layout retains the two-column workspace.
+- The existing logo and stored project theme identifiers remain unchanged.
+  Shell colors use the standard's neutral and orange semantic roles.
+- CSV column names and status values remain stable machine-readable identifiers
+  in every language; only the app's export control and surrounding text are
+  localized. Changing CSV columns would break existing consumers.
+- All five interface languages are complete. The translation data lives in
+  `src/i18n/translations.ts` without runtime dependencies, a unit test enforces
+  completeness, and a missing key falls back to the German text instead of
+  showing the raw key.
+- Advanced editor settings are grouped in native `<details>`/`<summary>`
+  elements. Only title and target duration stay expanded; the disclosure state
+  is not persisted, so the project schema stays unchanged. The closed state is
+  set explicitly on author level because browsers without `::details-content`
+  support would otherwise let the author `display` rule override the
+  user-agent hiding rule and keep the groups expanded.
+- The contact page is an internal route with the assigned Creator forms,
+  `apps@haak3.de` and the Creator profiles. The public school app directory is
+  linked from the footer as informational navigation, separated from support
+  and legal links. The directory was opened as a real target on 2026-12-07:
+  it answers HTTP 200, lists the family apps including TalkCreator, and every
+  listed app target is reachable. The earlier gap noted in the shared standard
+  therefore no longer applies.
+- Non-German terms, privacy and imprint pages carry a visible notice that the
+  text was translated with AI assistance and link directly to the German
+  original. The notice is part of the Markdown source, so it also appears in
+  the static pages and in print.
 
 ## Exceptions and Release Gaps
 
@@ -32,9 +79,33 @@ Review date: Before public production release
 ```
 
 ```text
+Rule: Terms, imprint, privacy notice, and their translations require operator review.
+Reason: The AGB route contains a marked draft; imprint/privacy now use apps@haak3.de, but the operator must review their content and the privacy notice carries an older date.
+Scope: All five language versions of AGB, imprint, and privacy; no production release before approval.
+Temporary or permanent: Temporary
+Review date: Before production release
+```
+
+```text
+Rule: Browser and device validation must separate test harness failures from app behavior.
+Reason: Local Playwright Firefox on this macOS host fails to start its plugin-container with Operation not permitted; Linux CI passed all Firefox tests. Playwright WebKit reports an internal error on offline navigation; that one automated check is skipped for WebKit.
+Scope: Firefox local run and Safari/WebKit offline navigation. Chromium, Firefox, and WebKit online flows pass in Linux CI; real Safari offline behavior still needs confirmation.
+Temporary or permanent: Temporary
+Review date: Before production release
+```
+
+```text
 Rule: PWA installability and offline behavior should be checked on target devices.
 Reason: PWA manifest and service worker are configured, but device install prompts and offline behavior still need manual browser validation.
 Scope: PWA install and offline usage
+Temporary or permanent: Temporary
+Review date: Before public production release
+```
+
+```text
+Rule: Translated interface texts should be checked by a native speaker.
+Reason: The French, Spanish and Dutch interface translations are technically complete and enforced by a unit test, but no documented human review of the interface wording is recorded. The legal pages carry a visible AI-translation notice.
+Scope: Interface texts in French, Spanish and Dutch
 Temporary or permanent: Temporary
 Review date: Before public production release
 ```

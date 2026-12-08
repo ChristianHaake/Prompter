@@ -33,3 +33,9 @@
 
 /favicon.svg
   Cache-Control: public, max-age=0, must-revalidate
+
+https://stage.prompter.haak3.de/*
+  X-Robots-Tag: noindex
+
+https://prompter-stage.:version.workers.dev/*
+  X-Robots-Tag: noindex

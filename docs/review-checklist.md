@@ -1,5 +1,132 @@
 # Release Review
 
+## Auditkorrekturen — 2026-12-08 (lokaler Arbeitsstand)
+
+- [x] Alle elf [Auditbefunde](audit-2026-12-08.md) umgesetzt; Details und
+  verbleibende Freigaben in [Auditkorrekturen](audit-remediation-2026-12-08.md).
+- [x] Zielzeiten, Abschnittsreset, Wake-Lock-Lebenszyklus und Import-Autosave
+  durch gezielte Regressionstests abgesichert.
+- [x] Gemeinsame Shell auf direkten Inhaltspfaden mit und ohne JavaScript,
+  vollständigem Footer und Sprachwahl in fünf Sprachen geprüft.
+- [x] Dark-Mode-Hover, Feldkanten, 44px-Ziele und mobile Arbeitsfläche bei
+  320/390px in den Browsern geprüft; Zahlen per einzelnen Tastendrücken,
+  fokussiertem Reload und sofortigem Escape geprüft.
+- [x] Lint, Typecheck, Build, Dependency-Audit (0 Schwachstellen), 24 Unit-Tests
+  und 206 Browserprüfungen in Chromium/Mobile Chromium/WebKit bestanden.
+- [ ] Bekannter WebKit-Offline-Skip; installierte Safari-PWA manuell prüfen.
+- [ ] Firefox: lokaler Nachtest ohne auswertbaren Lauf nach 90 Sekunden beendet;
+  aktuelle Korrekturen noch in Linux-CI prüfen.
+- [ ] Echte Geräte, Screenreader, 200%-Browserzoom und Betreiberfreigaben bleiben
+  gemäß manueller Checkliste offen. Dieser Arbeitsstand ist nicht deployt.
+
+## SEO implementation — 2026-12-03
+
+- [x] Static HTML content pages have crawlable text, localized metadata,
+  self-canonicals, reciprocal `hreflang`, and canonical Live sitemap entries.
+- [x] Existing hash routes and app editor remain covered by browser tests.
+- [x] Unknown Cloudflare paths return HTTP 404 in local Wrangler verification.
+- [x] Stage-specific `X-Robots-Tag: noindex` rule is parsed by local Wrangler.
+- [x] AGB draft and legal pages remain available but are excluded from indexing.
+- [x] Stage `X-Robots-Tag: noindex` is present on the deployed root and content
+  pages. `/hilfe` redirects to `/hilfe/`, sitemap is XML, and unknown paths are
+  HTTP 404. Worker version `462c8a50-0bbf-4fd3-8d5b-57bdada90be2` passed
+  113 Chromium/mobile Chromium/WebKit browser tests with one known WebKit
+  offline skip. Previous version `17ce622f-5254-4372-9c4c-a8b476c98cf0`
+  is the Stage rollback target.
+- [x] Search Console baseline exported as CSV outside this repository on
+  2026-12-03. See `docs/seo.md` for the observed figures.
+- [x] Mobile Lighthouse identified a footer shift (CLS 0.358). Reserving
+  viewport height for the app reduced local laboratory CLS to 0.001, with
+  LCP at 2.1 s. Search Console still has insufficient field data.
+- [x] Updated Stage Worker version `6b6f9215-d290-432a-96fe-57e85cdb52f1`
+  passed 113 Chromium/mobile Chromium/WebKit browser tests with one known
+  WebKit offline skip on 2026-12-04. Mobile Lighthouse on the Stage home page
+  scored 98 for performance, with LCP 2.0 s and CLS 0. The prior version
+  `462c8a50-0bbf-4fd3-8d5b-57bdada90be2` is the current Stage rollback
+  target.
+- [ ] Submit the sitemap after production release and inspect indexing and
+  mobile Core Web Vitals.
+- [ ] Operator review of legal text and translations and the manual release
+  checks below remain necessary before production publication.
+
+
+## Redesign 1.1.0 — 2026-11-26
+
+- [x] Core editor, local project format, import failure recovery, history, CSV,
+  presentation, and offline Chromium shell remain covered by browser tests.
+- [x] Five language dictionaries have matching typed keys. Browser tests exercise
+  localized core actions, save/error states, project/CSV exports, and every
+  content route in each language while preserving an edited draft.
+- [x] Support links internally; external provider links open safely. The footer
+  exposes help, examples, about, AGB, imprint, privacy, and haak3 attribution.
+- [x] Mobile text entry precedes settings in document order. Shell links wrap
+  instead of forcing horizontal scrolling; central shell controls have 44px
+  targets.
+- [x] `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`,
+  `npm run audit`, Chromium Playwright (desktop/mobile), and WebKit Playwright
+  (online tests) passed locally.
+- [x] Firefox browser tests passed in Linux CI. Local macOS Firefox still fails
+  in its `plugin-container` before the first page loads.
+- [ ] Manual screen-reader, 200% zoom, contrast, reduced-motion, real phone and
+  tablet, PWA install/offline, and export-artifact checks are recorded on Stage.
+- [x] The operator approved `apps@haak3.de` as contact address for imprint and
+  privacy notices.
+- [ ] AGB, privacy, imprint, and translations are reviewed by the operator;
+  the privacy notice date is updated.
+- [x] Stage route and full browser smoke test are recorded. Worker version
+  `17ce622f-5254-4372-9c4c-a8b476c98cf0` served all five language workflows;
+  104 Chromium, mobile Chromium, and WebKit tests passed against the live Stage
+  domain, with one known WebKit offline skip.
+- [x] PR review and Linux CI passed. The current PR head passed 139 browser tests
+  with one known WebKit offline skip in
+  [run 45906186726](https://github.com/ChristianHaake/Prompter/actions/runs/45906186726).
+- [x] Previous Stage Worker version
+  `04d26a77-873b-4977-9016-ab008297e657` is recorded as the Stage rollback
+  target.
+- [x] Cloudflare deployment `4e2b92c7-bbb6-497e-82eb-e82f63b0eb75` served
+  Live Worker version `ddf2a8a9-f784-4da1-b9ab-010f88410a82` at 100% when
+  checked on 2026-12-04. This is the current production rollback reference.
+- [ ] Recheck the active Live deployment immediately before production release
+  and record its version as the final rollback target.
+
+Stage deployment completed on 2026-11-26; device results and operator approval
+remain to be recorded. GitHub Actions was enabled for the repository on
+2026-11-26, restricted to GitHub-owned actions. The first Linux run exposed a
+Firefox manifest-download test issue and a WebKit timing assumption; both test
+cases were corrected and the next CI run passed.
+
+Cloudflare inserts a challenge precursor inline script into the Stage HTML.
+The enforced CSP blocks that script; the app's scripts remain external. The
+live-domain test checks that this is the only inline script, that its execution
+is blocked, and that no other enforced CSP violation occurs. Cloudflare
+report-only messages are not treated as blocked app behavior. A real Cloudflare
+challenge flow has not been validated; if one is enabled for visitors, it needs
+a separate Stage check before production.
+
+Rollback source baseline: `c5b16b3` on `main`, with compatible
+`prompter_project_v1`, `prompter_pitch_history_v1`, and `.prompter` schema 1.0.
+Revalidate the Cloudflare version recorded above at release time.
+
+### Reproduce the automated checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run audit
+npm run build
+npx playwright test --project=chromium --project=mobile-chromium
+npx playwright test --project=webkit
+npx playwright test --project=firefox
+```
+
+The WebKit offline-navigation test is skipped because Playwright WebKit reports
+an internal error at `page.goto` while offline. This is a test-harness limit,
+not evidence that installed Safari works offline. Stage device testing remains
+required.
+
+## Previous release review
+
 Checklist source:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps/docs/review-checklist.md
 

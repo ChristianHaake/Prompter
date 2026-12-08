@@ -113,12 +113,8 @@ export class PresentationView {
       this.updateProgressUI();
     });
     
-    // Focus play button for accessibility
-    setTimeout(() => {
-      if (this.playPauseBtn) {
-        this.playPauseBtn.focus();
-      }
-    }, 50);
+    // Focus immediately so delayed focus cannot interrupt a settings edit.
+    this.playPauseBtn.focus();
     
     // Preview is now playable: it runs the scroll like presentation but skips
     // the countdown and never records a pitch run. Only presentation with the
@@ -132,6 +128,7 @@ export class PresentationView {
   }
 
   public unmount() {
+    this.commitActivePreviewNumber();
     this.isMounted = false;
     if (this.mode === 'presentation') {
       this.recordCancelledRun();
@@ -172,7 +169,7 @@ export class PresentationView {
         <div class="presentation-footer">
           <div class="presentation-footer__status">
            <span class="presentation-stats"><span class="visually-hidden">${t('presentation.elapsed')}</span><span id="time-elapsed">0:00</span></span>
-           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+           <div class="progress-track" role="progressbar" aria-label="${t('presentation.progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
              <div id="progress-bar" class="progress-fill"></div>
            </div>
            <span class="presentation-stats"><span class="visually-hidden">${t('presentation.remaining')}</span><span id="time-remaining">${this.formatTime(this.project.targetDurationSeconds)}</span></span>
@@ -361,6 +358,7 @@ export class PresentationView {
       this.totalScrollDistance > 0 && this.scrollPosition >= this.totalScrollDistance;
     if (timerComplete || scrollComplete) {
       this.scrollPosition = 0;
+      this.currentSectionIndex = 0;
       this.elapsedSeconds = 0;
       this.hasRecordedRun = false;
       this.runCompleted = false;
@@ -378,6 +376,7 @@ export class PresentationView {
 
   private stopScrolling() {
     this.isPlaying = false;
+    void this.releaseWakeLock();
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
@@ -395,6 +394,7 @@ export class PresentationView {
     this.hasRecordedRun = false;
     this.runCompleted = false;
     this.scrollPosition = 0;
+    this.currentSectionIndex = 0;
     this.elapsedSeconds = 0;
     this.updateTextTransform();
     this.updateProgressUI();
@@ -451,6 +451,7 @@ export class PresentationView {
   };
 
   private updateProgressUI() {
+    this.syncSectionWithScroll();
     const progress =
       this.totalScrollDistance <= 0
         ? Math.min(100, (this.elapsedSeconds / Math.max(1, this.project.targetDurationSeconds)) * 100)
@@ -491,13 +492,30 @@ export class PresentationView {
       this.sectionTargets.length - 1,
       Math.max(0, this.currentSectionIndex + delta),
     );
-    const target = this.sectionTargets[this.currentSectionIndex];
-    this.scrollPosition = Math.min(
+    this.scrollPosition = this.sectionScrollPosition(this.sectionTargets[this.currentSectionIndex]);
+    this.updateTextTransform();
+    this.updateProgressUI();
+  }
+
+  private sectionScrollPosition(target: HTMLElement): number {
+    return Math.min(
       this.totalScrollDistance,
       Math.max(0, target.offsetTop - this.viewport.clientHeight * (this.project.focusLinePosition / 100)),
     );
-    this.updateTextTransform();
-    this.updateProgressUI();
+  }
+
+  private syncSectionWithScroll() {
+    const currentTarget = this.sectionTargets[this.currentSectionIndex];
+    // Keep an explicit jump when several headings share a clamped position.
+    // Reset selects the first heading before this synchronization runs.
+    if (!currentTarget || Math.abs(this.sectionScrollPosition(currentTarget) - this.scrollPosition) > 0.5) {
+      this.currentSectionIndex = 0;
+      this.sectionTargets.forEach((target, index) => {
+        if (this.sectionScrollPosition(target) <= this.scrollPosition + 0.5) {
+          this.currentSectionIndex = index;
+        }
+      });
+    }
     this.updateSectionButtons();
   }
 
@@ -610,13 +628,13 @@ export class PresentationView {
   }
 
   private async requestWakeLock() {
-    if (this.wakeLockSentinel) return;
+    if (this.mode !== 'presentation' || !this.isMounted || !this.isPlaying || this.wakeLockSentinel) return;
     const requestId = ++this.wakeLockRequestId;
     try {
       const wakeLock = (navigator as WakeLockNavigator).wakeLock;
       if (!wakeLock) return;
       const sentinel = await wakeLock.request('screen');
-      if (!this.isMounted || requestId !== this.wakeLockRequestId || this.wakeLockSentinel) {
+      if (!this.isMounted || !this.isPlaying || requestId !== this.wakeLockRequestId || this.wakeLockSentinel) {
         await sentinel.release().catch(() => undefined);
         return;
       }
@@ -655,9 +673,24 @@ export class PresentationView {
     }
   };
 
+  private commitPreviewNumber(input: HTMLInputElement, field: 'fontSize' | 'lineHeight') {
+    const value = input.valueAsNumber;
+    if (Number.isFinite(value) && value !== this.project[field]) store.updateProject({ [field]: value });
+    input.value = String(this.project[field]);
+  }
+
+  private commitActivePreviewNumber = () => {
+    if (this.mode !== 'preview') return;
+    const active = document.activeElement;
+    if (!(active instanceof HTMLInputElement) || !this.container.contains(active)) return;
+    if (active.id === 'preview-fontsize') this.commitPreviewNumber(active, 'fontSize');
+    if (active.id === 'preview-lineheight') this.commitPreviewNumber(active, 'lineHeight');
+  };
+
   private attachEventListeners() {
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('resize', this.handleResize);
+    window.addEventListener('pagehide', this.commitActivePreviewNumber);
     this.attachElementEventListeners();
     document.addEventListener('fullscreenchange', this.updateFullscreenButton);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
@@ -674,17 +707,22 @@ export class PresentationView {
     this.container.querySelector('#btn-slower')?.addEventListener('click', () => this.adjustSpeed(-0.5));
     this.container.querySelector('#btn-section-prev')?.addEventListener('click', () => this.jumpToSection(-1));
     this.container.querySelector('#btn-section-next')?.addEventListener('click', () => this.jumpToSection(1));
-    this.container.querySelector('#preview-fontsize')?.addEventListener('input', event => {
-      store.updateProject({ fontSize: Number((event.target as HTMLInputElement).value) || this.project.fontSize });
+    this.container.querySelector('#preview-fontsize')?.addEventListener('change', event => {
+      this.commitPreviewNumber(event.target as HTMLInputElement, 'fontSize');
     });
-    this.container.querySelector('#preview-lineheight')?.addEventListener('input', event => {
-      store.updateProject({ lineHeight: Number((event.target as HTMLInputElement).value) || this.project.lineHeight });
+    this.container.querySelector('#preview-lineheight')?.addEventListener('change', event => {
+      this.commitPreviewNumber(event.target as HTMLInputElement, 'lineHeight');
     });
     this.container.querySelector('#preview-focus-position')?.addEventListener('input', event => {
+      const input = event.target as HTMLInputElement;
+      const position = Number(input.value) || this.project.focusLinePosition;
       store.updateProject({
         focusLine: true,
-        focusLinePosition: Number((event.target as HTMLInputElement).value) || this.project.focusLinePosition,
+        focusLinePosition: position,
       });
+      // The active control is skipped by the form sync, so the accessible
+      // value is updated here as well.
+      input.setAttribute('aria-valuetext', `${position}%`);
     });
     this.container.querySelector('#preview-mirror')?.addEventListener('change', event => {
       store.updateProject({ mirrorMode: (event.target as HTMLSelectElement).value === 'true' });
@@ -694,6 +732,7 @@ export class PresentationView {
   private removeEventListeners() {
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('resize', this.handleResize);
+    window.removeEventListener('pagehide', this.commitActivePreviewNumber);
     document.removeEventListener('fullscreenchange', this.updateFullscreenButton);
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
   }

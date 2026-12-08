@@ -59,9 +59,16 @@ Skript.
   Trend.
 - **Recovery Flow**: Rückgängig-Funktion für destruktive Aktionen wie neues
   Projekt und Verlauf leeren.
-- **Mehrsprachige App-Shell**: Deutsch/Englisch, Hilfe, Über das Projekt,
-  Datenschutz, Impressum, Für Lehrkräfte, lokales Browser-Speichermodell und
-  PWA-Unterstützung.
+- **Mehrsprachige App-Shell**: Deutsch, Englisch, Französisch, Spanisch und
+  Niederländisch mit Hilfe, Beispielprojekt, Unterstützung, Kontakt, AGB-Entwurf,
+  Datenschutz, Impressum und Informationen für Lehrkräfte. Alle fünf Sprachen
+  sind vollständig übersetzt; ein automatischer Test verhindert Rückfälle.
+- **Ausklappbare Einstellungsgruppen**: Darstellung, Fokus-Linie und Wiedergabe
+  sind eingeklappt, Titel und Zieldauer bleiben direkt sichtbar.
+- **Kontaktseite**: Fehler- und Feature-Formulare, `apps@haak3.de` und
+  Creator-Profile in allen fünf Sprachen.
+- **Weitere Apps**: sichtbarer, lokalisierter Footer-Link zur öffentlichen
+  Übersicht der Schul-Apps.
 
 ## Beispielprojekt
 
@@ -90,10 +97,26 @@ Die Bilddateien für Blogposts und Social Media liegen in
 
 ## Release-Status
 
-`1.0.1` ist als Maintenance-Release vorbereitet. Das automatisierte Release-Gate
-ist `npm run verify`; manuelle Zielgeräte-, Screenreader- und PWA-Prüfungen
-stehen in [docs/manual-release-checks.md](docs/manual-release-checks.md), weil
-sie nicht ehrlich automatisiert abgehakt werden können.
+Die elf Befunde des Audits vom 2026-12-08 sind bearbeitet: neutrales Tempo, gemeinsame App-/Inhaltsshell, Kontraste,
+Touch-Ziele, mobile Textfläche und robuste Zahleneingabe. Umfang und erneute
+Prüfung stehen in [docs/audit-remediation-2026-12-08.md](docs/audit-remediation-2026-12-08.md).
+Aktuelle CI- und Stage-Nachweise stehen in
+[PR #44](https://github.com/ChristianHaake/Prompter/pull/44). Die Korrekturen
+sind noch nicht auf Live veröffentlicht.
+
+Das Redesign für `1.1.0` ist auf Stage verfügbar. Das automatisierte
+Release-Gate ist `npm run verify`; manuelle Zielgeräte-, Screenreader-,
+Rechtstext- und PWA-Prüfungen stehen in
+[docs/manual-release-checks.md](docs/manual-release-checks.md). Eine
+Produktionsfreigabe ist damit noch nicht verbunden.
+
+Stand des Redesigns: Shell, Kontaktseite, Footer-Link „Weitere Apps“,
+GitHub-Tooltip, ausklappbare Einstellungsgruppen und der KI-Hinweis in den
+fremdsprachigen Rechtstexten sind umgesetzt. Die Oberfläche ist in allen fünf
+Sprachen vollständig übersetzt und durch einen automatischen Vollständigkeitstest
+abgesichert. Offen bleiben die Betreiberprüfung der Rechtstexte, die manuelle
+Screenreader- und Geräteabnahme sowie die Bestätigung der Web-Analytics-Messung
+im Cloudflare-Dashboard.
 
 ## Tastatursteuerung
 
@@ -114,6 +137,10 @@ Lokale Speicherorte:
 - `prompter_project_v1`: aktuelles Projekt im `localStorage`.
 - `prompter_pitch_history_v1`: lokale Pitch-History im `localStorage`.
 - `prompter_language`: gewählte Sprache.
+
+Eine gespeicherte Sprachwahl hat Vorrang. Ohne gespeicherte Wahl verwendet die
+App eine unterstützte Browsersprache, sonst Deutsch. Skriptinhalt und
+Projekteinstellungen bleiben beim Sprachwechsel erhalten.
 
 Projektdateien sind lokale JSON-Dateien mit der Endung `.prompter` und
 Schema-Version `1.0`. Importierte Projekte werden vor dem Ersetzen des aktuellen
@@ -164,20 +191,47 @@ npm run verify
 
 `npm run verify` ist das Release-Gate. Es führt Linting, Typecheck, Unit-Tests,
 Produktions-Audit, Build und Playwright-Tests gegen eine Produktions-Preview aus.
+Für den Browser-Test gegen die deployte Stage-Version kann lokal
+`STAGE_BASE_URL=https://stage.prompter.haak3.de npx playwright test --project=chromium --project=mobile-chromium --project=webkit`
+verwendet werden. Dabei startet Playwright keinen lokalen Preview-Server.
+Auf Linux läuft der Befehl ohne Projektfilter auch mit Firefox. Der manuelle
+CI-Workflow bietet dafür die Option `stage_smoke`: aktiviert prüft das vollständige
+Gate die deployte Stage-Seite in allen vier Browserprojekten; deaktiviert prüft
+es die lokale Produktions-Preview. Zum Starten vom PR-Branch:
+
+```bash
+gh workflow run ci.yml --repo ChristianHaake/Prompter --ref codex/prompter-audit-fixes -f stage_smoke=true
+```
 
 ## Projektstruktur
 
 - `src/EditorView.ts`: Editor, Einstellungen, Import/Export, Verlauf, Analytics.
+- `src/i18n.ts`: Sprachauswahl und Übersetzungszugriff.
+- `src/i18n/translations.ts`: Übersetzungsdaten für Deutsch, Englisch,
+  Französisch, Spanisch und Niederländisch.
 - `src/PresentationView.ts`: Vorschau und Präsentationsruntime.
 - `src/store.ts`: Projektzustand, Validierung, Persistenz, Undo, Pitch-History.
 - `src/analytics.ts`: Analytics und CSV-Export.
-- `content/`: gebündelte Markdown-Seiten.
+- `content/`: gebündelte Markdown-Seiten, darunter Hilfe, Beispiele, Über,
+  Unterstützung, Kontakt, AGB, Datenschutz und Impressum je Sprache.
+- `scripts/build-seo-pages.mjs`: erzeugt beim Build eigenständige HTML-Seiten,
+  `robots.txt`, `sitemap.xml` und eine 404-Seite aus den Inhalten.
 - `public/_headers`: Produktions-Header für Cloudflare-Auslieferung.
 - `tests/`: Vitest-Unit-Tests und Playwright-Smoke-Tests.
 - `docs/`: Architektur, Review-Checklist, Beispielprojekt, Screenshots und
   manuelle Release-Checks.
 
 Weitere Details stehen in [docs/architecture.md](docs/architecture.md).
+
+## Suchmaschinen
+
+Die App bleibt unter `/` erreichbar. Öffentlich nutzbare Anleitungen und
+Beispiele liegen zusätzlich als vollständige HTML-Seiten unter eigenen Pfaden,
+etwa `/hilfe/`, `/beispiele/` und `/en/hilfe/`. Bestehende `/#/…`-Links bleiben
+für alte Verweise funktionsfähig. Unbekannte Pfade liefern auf Cloudflare HTTP
+404. Die Stage-Domain erhält `X-Robots-Tag: noindex`; die Sitemap enthält nur
+kanonische Live-Adressen. Einzelheiten und die Mess-Checkliste stehen in
+[docs/seo.md](docs/seo.md).
 
 ## Lizenz
 

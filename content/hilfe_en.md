@@ -14,6 +14,13 @@ Prompter is a local browser teleprompter. You write or open a script, adjust the
 6. Use left/right arrow or Page Up/Page Down to jump between headings and section markers.
 7. Use `R` to reset and Escape to return to the editor. Completed and cancelled runs appear in the pitch history.
 
+## Try it in 90 seconds
+
+Open the [photosynthesis example](/en/beispiele/) and load the project in the app.
+Read the opening aloud in Preview, replace a difficult phrase with your own
+words and run it with the 90-second preset. Then compare your target and actual
+times in the local pitch history.
+
 ## Preview and Formatting
 
 Preview uses the same display as presentation mode and can be played back, but it skips the countdown and does not write pitch history. Font size, line height, mirror mode, and focus-line changes update immediately.
@@ -48,3 +55,10 @@ Invalid files, files that are too large, and unsupported project versions are re
 Prompter is built for modern desktop and mobile browsers. The app uses `localStorage`, the browser's Fullscreen API, Web Audio for the end signal, optional Wake Lock during presentation, and a Service Worker for PWA functionality.
 
 Project files are JSON files with the `.prompter` extension. The current import limit is 500 KB. Very long texts are limited to 100,000 characters.
+## Feedback
+
+- [Report a bug](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Suggest a feature](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+- Alternatively, email [apps@haak3.de](mailto:apps@haak3.de).
+
+Please do not share private script content.

@@ -1,5 +1,7 @@
 # Imprint
 
+> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/impressum/). This translation requires operator review.
+
 Information according to § 5 DDG
 
 Christian Haake  
@@ -7,7 +9,7 @@ Alte Ziegelei 7
 26197 Großenkneten  
 Germany
 
-Email: {my first name}{my last name}@gmail.com
+Email: [apps@haak3.de](mailto:apps@haak3.de)
 
 ## Responsible for Content under § 18(2) MStV
 

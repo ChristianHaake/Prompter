@@ -70,6 +70,7 @@ export class EditorView {
   private textColorThemeSelect!: HTMLSelectElement;
   private focusLinePositionInput!: HTMLInputElement;
   private textInput!: HTMLTextAreaElement;
+  private saveStatusEl!: HTMLSpanElement;
   private pitchHistoryList!: HTMLDivElement;
   private analyticsEl!: HTMLDivElement;
   private undoBanner!: HTMLDivElement;
@@ -95,14 +96,17 @@ export class EditorView {
       this.updateStats();
       this.updatePitchHistoryUI();
       this.updateUndoBanner();
+      this.updateSaveStatus();
     });
     this.syncFormWithProject();
     this.updateStats();
     this.updatePitchHistoryUI();
     this.updateUndoBanner();
+    this.updateSaveStatus();
   }
 
   public unmount() {
+    this.commitActiveNumber();
     this.flushPendingTextUpdate();
     if (this.unsubscribe) {
       this.unsubscribe();
@@ -114,6 +118,7 @@ export class EditorView {
 
   private scheduleTextUpdate(value: string) {
     this.pendingText = value;
+    this.updateSaveStatus();
     if (this.textUpdateTimeoutId !== null) {
       window.clearTimeout(this.textUpdateTimeoutId);
     }
@@ -185,92 +190,108 @@ export class EditorView {
                   </div>
                 </div>
 
-                <div class="settings-grid">
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-fontsize">${t('editor.settings.fontSize')}</label>
-                    <input type="number" id="project-fontsize" value="${this.currentProject.fontSize}" min="16" max="160" step="4" />
-                  </div>
+                <details class="settings-disclosure">
+                  <summary>${t('editor.settings.groupDisplay')}</summary>
+                  <div class="settings-disclosure__body">
+                    <div class="settings-grid">
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-fontsize">${t('editor.settings.fontSize')}</label>
+                        <input type="number" id="project-fontsize" value="${this.currentProject.fontSize}" min="16" max="160" step="4" />
+                      </div>
 
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-lineheight">${t('editor.settings.lineHeight')}</label>
-                    <input type="number" id="project-lineheight" value="${this.currentProject.lineHeight}" min="1.1" max="2.4" step="0.1" />
-                  </div>
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-lineheight">${t('editor.settings.lineHeight')}</label>
+                        <input type="number" id="project-lineheight" value="${this.currentProject.lineHeight}" min="1.1" max="2.4" step="0.1" />
+                      </div>
 
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-fontfamily">${t('editor.settings.fontFamily')}</label>
-                    <select id="project-fontfamily">
-                      <option value="system" ${this.currentProject.fontFamily === 'system' ? 'selected' : ''}>${t('editor.font.system')}</option>
-                      <option value="serif" ${this.currentProject.fontFamily === 'serif' ? 'selected' : ''}>${t('editor.font.serif')}</option>
-                      <option value="mono" ${this.currentProject.fontFamily === 'mono' ? 'selected' : ''}>${t('editor.font.mono')}</option>
-                      <option value="dyslexic" ${this.currentProject.fontFamily === 'dyslexic' ? 'selected' : ''}>${t('editor.font.dyslexic')}</option>
-                    </select>
-                  </div>
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-fontfamily">${t('editor.settings.fontFamily')}</label>
+                        <select id="project-fontfamily">
+                          <option value="system" ${this.currentProject.fontFamily === 'system' ? 'selected' : ''}>${t('editor.font.system')}</option>
+                          <option value="serif" ${this.currentProject.fontFamily === 'serif' ? 'selected' : ''}>${t('editor.font.serif')}</option>
+                          <option value="mono" ${this.currentProject.fontFamily === 'mono' ? 'selected' : ''}>${t('editor.font.mono')}</option>
+                          <option value="dyslexic" ${this.currentProject.fontFamily === 'dyslexic' ? 'selected' : ''}>${t('editor.font.dyslexic')}</option>
+                        </select>
+                      </div>
 
-                  <div class="field field--compact">
-                    <label class="field-label" for="project-theme">${t('editor.settings.theme')}</label>
-                    <select id="project-theme">
-                      <option value="light" ${this.currentProject.theme === 'light' ? 'selected' : ''}>${t('editor.settings.themeLight')}</option>
-                      <option value="dark" ${this.currentProject.theme === 'dark' ? 'selected' : ''}>${t('editor.settings.themeDark')}</option>
-                      <option value="highContrast" ${this.currentProject.theme === 'highContrast' ? 'selected' : ''}>${t('editor.settings.themeHighContrast')}</option>
-                    </select>
-                  </div>
+                      <div class="field field--compact">
+                        <label class="field-label" for="project-theme">${t('editor.settings.theme')}</label>
+                        <select id="project-theme">
+                          <option value="light" ${this.currentProject.theme === 'light' ? 'selected' : ''}>${t('editor.settings.themeLight')}</option>
+                          <option value="dark" ${this.currentProject.theme === 'dark' ? 'selected' : ''}>${t('editor.settings.themeDark')}</option>
+                          <option value="highContrast" ${this.currentProject.theme === 'highContrast' ? 'selected' : ''}>${t('editor.settings.themeHighContrast')}</option>
+                        </select>
+                      </div>
 
-                  <div class="field field--compact field--wide">
-                    <label class="field-label" for="project-textcolor">${t('editor.settings.textColorTheme')}</label>
-                    <select id="project-textcolor">
-                      <option value="dark" ${this.currentProject.textColorTheme === 'dark' ? 'selected' : ''}>${t('editor.textColor.dark')}</option>
-                      <option value="light" ${this.currentProject.textColorTheme === 'light' ? 'selected' : ''}>${t('editor.textColor.light')}</option>
-                      <option value="highContrast" ${this.currentProject.textColorTheme === 'highContrast' ? 'selected' : ''}>${t('editor.textColor.highContrast')}</option>
-                    </select>
-                  </div>
-                </div>
+                      <div class="field field--compact field--wide">
+                        <label class="field-label" for="project-textcolor">${t('editor.settings.textColorTheme')}</label>
+                        <select id="project-textcolor">
+                          <option value="dark" ${this.currentProject.textColorTheme === 'dark' ? 'selected' : ''}>${t('editor.textColor.dark')}</option>
+                          <option value="light" ${this.currentProject.textColorTheme === 'light' ? 'selected' : ''}>${t('editor.textColor.light')}</option>
+                          <option value="highContrast" ${this.currentProject.textColorTheme === 'highContrast' ? 'selected' : ''}>${t('editor.textColor.highContrast')}</option>
+                        </select>
+                      </div>
+                    </div>
 
-                <div class="field">
-                  <label class="field-label">${t('editor.settings.mirrorMode')}</label>
-                  <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.mirrorMode')}">
-                    <label>
-	                      <input type="radio" name="mirror" value="false" ${!this.currentProject.mirrorMode ? 'checked' : ''} />
-	                      <span>${t('editor.options.normal')}</span>
-	                    </label>
-	                    <label>
-	                      <input type="radio" name="mirror" value="true" ${this.currentProject.mirrorMode ? 'checked' : ''} />
-	                      <span>${t('editor.options.mirror')}</span>
-	                    </label>
+                    <div class="field">
+                      <label class="field-label">${t('editor.settings.mirrorMode')}</label>
+                      <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.mirrorMode')}">
+                        <label>
+                          <input type="radio" name="mirror" value="false" ${!this.currentProject.mirrorMode ? 'checked' : ''} />
+                          <span>${t('editor.options.normal')}</span>
+                        </label>
+                        <label>
+                          <input type="radio" name="mirror" value="true" ${this.currentProject.mirrorMode ? 'checked' : ''} />
+                          <span>${t('editor.options.mirror')}</span>
+                        </label>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </details>
 
-                <div class="field">
-                  <label class="field-label">${t('editor.settings.focusLine')}</label>
-                  <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.focusLine')}">
-                    <label>
-	                      <input type="radio" name="focusLine" value="true" ${this.currentProject.focusLine ? 'checked' : ''} />
-	                      <span>${t('editor.options.on')}</span>
-	                    </label>
-	                    <label>
-	                      <input type="radio" name="focusLine" value="false" ${!this.currentProject.focusLine ? 'checked' : ''} />
-	                      <span>${t('editor.options.off')}</span>
-	                    </label>
+                <details class="settings-disclosure">
+                  <summary>${t('editor.settings.groupFocus')}</summary>
+                  <div class="settings-disclosure__body">
+                    <div class="field">
+                      <label class="field-label">${t('editor.settings.focusLine')}</label>
+                      <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.focusLine')}">
+                        <label>
+                          <input type="radio" name="focusLine" value="true" ${this.currentProject.focusLine ? 'checked' : ''} />
+                          <span>${t('editor.options.on')}</span>
+                        </label>
+                        <label>
+                          <input type="radio" name="focusLine" value="false" ${!this.currentProject.focusLine ? 'checked' : ''} />
+                          <span>${t('editor.options.off')}</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="project-focus-position">${t('editor.settings.focusLinePosition')}</label>
+                      <input type="range" id="project-focus-position" value="${this.currentProject.focusLinePosition}" min="20" max="80" step="1" aria-valuetext="${this.currentProject.focusLinePosition}%" />
+                    </div>
                   </div>
-                </div>
+                </details>
 
-                <div class="field">
-                  <label class="field-label" for="project-focus-position">${t('editor.settings.focusLinePosition')}</label>
-                  <input type="range" id="project-focus-position" value="${this.currentProject.focusLinePosition}" min="20" max="80" step="1" aria-valuetext="${this.currentProject.focusLinePosition}%" />
-                </div>
-
-                <div class="field">
-                  <label class="field-label">${t('editor.settings.countdown')}</label>
-                  <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.countdown')}">
-                    <label>
-	                      <input type="radio" name="countdown" value="true" ${this.currentProject.countdownEnabled ? 'checked' : ''} />
-	                      <span>${t('editor.options.on')}</span>
-	                    </label>
-	                    <label>
-	                      <input type="radio" name="countdown" value="false" ${!this.currentProject.countdownEnabled ? 'checked' : ''} />
-	                      <span>${t('editor.options.off')}</span>
-	                    </label>
+                <details class="settings-disclosure">
+                  <summary>${t('editor.settings.groupPlayback')}</summary>
+                  <div class="settings-disclosure__body">
+                    <div class="field">
+                      <label class="field-label">${t('editor.settings.countdown')}</label>
+                      <div class="segmented-control" role="radiogroup" aria-label="${t('editor.settings.countdown')}">
+                        <label>
+                          <input type="radio" name="countdown" value="true" ${this.currentProject.countdownEnabled ? 'checked' : ''} />
+                          <span>${t('editor.options.on')}</span>
+                        </label>
+                        <label>
+                          <input type="radio" name="countdown" value="false" ${!this.currentProject.countdownEnabled ? 'checked' : ''} />
+                          <span>${t('editor.options.off')}</span>
+                        </label>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </details>
+
 
                   <details class="shortcuts-panel">
                     <summary>${t('editor.shortcuts.title')}</summary>
@@ -306,7 +327,8 @@ export class EditorView {
 	                <h2 id="text-panel-title">${escapeHtml(this.getTextPanelTitle())}</h2>
 	              </div>
 	              <div class="preview-panel__content">
-	                <label class="visually-hidden" for="project-text">${t('editor.text.label')}</label>
+	                <label class="field-label text-label" for="project-text">${t('editor.text.label')}</label>
+                <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
                 <textarea id="project-text" class="text-input" placeholder="${t('editor.placeholder.text')}">${escapeHtml(this.currentProject.text)}</textarea>
                 <div class="action-bar">
                   <div class="stats">
@@ -337,6 +359,10 @@ export class EditorView {
           </div>
     `;
 
+    const workspace = this.container.querySelector('.workspace');
+    const textPanel = workspace?.querySelector('.preview-panel');
+    if (textPanel) workspace?.prepend(textPanel);
+
     this.presentBtn = this.container.querySelector('#btn-present') as HTMLButtonElement;
     this.previewBtn = this.container.querySelector('#btn-preview') as HTMLButtonElement;
     this.wordCountEl = this.container.querySelector('#word-count') as HTMLSpanElement;
@@ -357,6 +383,7 @@ export class EditorView {
     this.textColorThemeSelect = this.container.querySelector('#project-textcolor') as HTMLSelectElement;
     this.focusLinePositionInput = this.container.querySelector('#project-focus-position') as HTMLInputElement;
     this.textInput = this.container.querySelector('#project-text') as HTMLTextAreaElement;
+    this.saveStatusEl = this.container.querySelector('#save-status') as HTMLSpanElement;
     this.pitchHistoryList = this.container.querySelector('#pitch-history-list') as HTMLDivElement;
     this.analyticsEl = this.container.querySelector('#analytics-panel') as HTMLDivElement;
     this.undoBanner = this.container.querySelector('#undo-banner') as HTMLDivElement;
@@ -372,13 +399,13 @@ export class EditorView {
       this.titleInput.value = this.currentProject.title;
     }
     this.textPanelTitleEl.textContent = this.getTextPanelTitle();
-    if (activeElement !== this.durationInput || this.durationInput.value !== String(this.currentProject.targetDurationSeconds / 60)) {
+    if (activeElement !== this.durationInput) {
       this.durationInput.value = String(this.currentProject.targetDurationSeconds / 60);
     }
-    if (activeElement !== this.fontSizeInput || this.fontSizeInput.value !== String(this.currentProject.fontSize)) {
+    if (activeElement !== this.fontSizeInput) {
       this.fontSizeInput.value = String(this.currentProject.fontSize);
     }
-    if (activeElement !== this.lineHeightInput || this.lineHeightInput.value !== String(this.currentProject.lineHeight)) {
+    if (activeElement !== this.lineHeightInput) {
       this.lineHeightInput.value = String(this.currentProject.lineHeight);
     }
     if (activeElement !== this.fontFamilySelect || this.fontFamilySelect.value !== this.currentProject.fontFamily) {
@@ -425,6 +452,13 @@ export class EditorView {
         const seconds = Number(button.dataset.timerPreset);
         button.classList.toggle('is-active', seconds === this.currentProject.targetDurationSeconds);
       });
+  }
+
+  private updateSaveStatus() {
+    const status = this.pendingText === null ? store.getProjectSaveStatus() : 'pending';
+    const message = status === 'idle' ? '' : t(`editor.save.${status}`);
+    if (this.saveStatusEl.textContent !== message) this.saveStatusEl.textContent = message;
+    this.saveStatusEl.dataset.state = status;
   }
 
   private updateStats() {
@@ -528,15 +562,6 @@ export class EditorView {
       store.updateProject({ title: (target as HTMLInputElement).value });
     } else if (target.id === 'project-text') {
       this.scheduleTextUpdate((target as HTMLTextAreaElement).value);
-    } else if (target.id === 'project-duration') {
-      const mins = parseFloat((target as HTMLInputElement).value) || 1;
-      store.updateProject({ targetDurationSeconds: mins * 60 });
-    } else if (target.id === 'project-fontsize') {
-      const size = parseInt((target as HTMLInputElement).value, 10) || 48;
-      store.updateProject({ fontSize: size });
-    } else if (target.id === 'project-lineheight') {
-      const lineHeight = parseFloat((target as HTMLInputElement).value) || 1.5;
-      store.updateProject({ lineHeight });
     } else if (target.id === 'project-fontfamily') {
       store.updateProject({ fontFamily: (target as HTMLSelectElement).value as PrompterProject['fontFamily'] });
     } else if (target.id === 'project-theme') {
@@ -555,7 +580,34 @@ export class EditorView {
     }
   };
 
+  private handleNumberChange = (event: Event) => {
+    this.commitNumber(event.target as HTMLInputElement);
+  };
+
+  private commitNumber(input: HTMLInputElement) {
+    if (input.type !== 'number') return;
+    const value = Number.parseFloat(input.value);
+    const project = store.getState().project;
+    const finite = Number.isFinite(value);
+    if (input === this.durationInput) {
+      if (finite && value * 60 !== project.targetDurationSeconds) store.updateProject({ targetDurationSeconds: value * 60 });
+      input.value = String(store.getState().project.targetDurationSeconds / 60);
+    } else if (input === this.fontSizeInput) {
+      if (finite && value !== project.fontSize) store.updateProject({ fontSize: value });
+      input.value = String(store.getState().project.fontSize);
+    } else if (input === this.lineHeightInput) {
+      if (finite && value !== project.lineHeight) store.updateProject({ lineHeight: value });
+      input.value = String(store.getState().project.lineHeight);
+    }
+  };
+
+  private commitActiveNumber() {
+    const active = document.activeElement;
+    if (active instanceof HTMLInputElement && this.container.contains(active)) this.commitNumber(active);
+  }
+
   private handlePresent = () => {
+    this.commitActiveNumber();
     this.flushPendingTextUpdate();
     store.setViewMode('presentation');
   };
@@ -664,6 +716,7 @@ export class EditorView {
 
       const result = store.importProject(content);
       if (result.ok) {
+        this.clearPendingTextUpdate();
         this.fileInput.value = '';
       } else {
         alert(importErrorMessage(result));
@@ -689,8 +742,15 @@ export class EditorView {
     window.scrollTo(0, 0);
   };
 
+  private handlePageHide = () => {
+    this.commitActiveNumber();
+    this.flushPendingTextUpdate();
+  };
+
   private attachEventListeners() {
+    window.addEventListener('pagehide', this.handlePageHide);
     this.container.addEventListener('input', this.handleInput);
+    this.container.addEventListener('change', this.handleNumberChange);
     this.container.addEventListener('click', this.handleClick);
     this.previewBtn.addEventListener('click', this.handlePreview);
     this.presentBtn.addEventListener('click', this.handlePresent);
@@ -701,7 +761,9 @@ export class EditorView {
   }
 
   private removeEventListeners() {
+    window.removeEventListener('pagehide', this.handlePageHide);
     this.container.removeEventListener('input', this.handleInput);
+    this.container.removeEventListener('change', this.handleNumberChange);
     this.container.removeEventListener('click', this.handleClick);
     if (this.presentBtn) {
       this.previewBtn.removeEventListener('click', this.handlePreview);

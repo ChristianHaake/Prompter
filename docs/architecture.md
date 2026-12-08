@@ -31,6 +31,9 @@ one presentation view, and a small local store.
 ## Source Structure
 
 - `src/main.ts`: shell routing, Markdown content pages, and view mounting.
+- `src/i18n.ts`: language selection and translation lookup at runtime.
+- `src/i18n/translations.ts`: translation data for the five implemented
+  languages, free of runtime dependencies so completeness can be unit-tested.
 - `src/store.ts`: app state, localStorage persistence, project validation, import
   and reset behavior, undo snapshots, pitch run history.
 - `src/EditorView.ts`: editor UI, text/project import, export/reset controls,
@@ -39,9 +42,12 @@ one presentation view, and a small local store.
   fullscreen, keyboard controls, section navigation, progress, timing, wake lock,
   end signal, run recording.
 - `src/analytics.ts`: pure pitch-history analytics and CSV export mapping.
-- `content/`: bundled Markdown pages for help, about, privacy, and imprint.
+- `content/`: bundled Markdown pages for help, about, privacy, imprint, and
+  contact.
 - `docs/examples/`: importable release/example project files and generated
   screenshots for demonstrating the school-oriented Prompter workflow.
+- `public/icons/`: local decorative icons for the contact page profiles and
+  feedback links; they are rendered as CSS masks so they follow the theme.
 - `tests/`: Vitest unit tests and Playwright browser tests.
 
 ## State
@@ -93,17 +99,40 @@ files and do not bypass the same text-length clamp used by manual editor input.
 Presentation playback uses `requestAnimationFrame` and derives scroll speed from
 the configured target duration and current manual speed multiplier. Timer
 presets in the editor write the same `targetDurationSeconds` project field as
-manual duration input.
+manual duration input. The neutral default is 1×, so a scrolling run takes the
+configured target duration. Restored, unchanged example projects with the old
+2×/5× defaults migrate to 1×; intentional speeds in custom projects and imported
+files are preserved. The bundled example also uses 1×.
 
 Preview mode uses the same sanitized Markdown rendering and typography settings
 as presentation mode, but it does not start playback, request wake lock, enter
 fullscreen, or record pitch history.
+
+Number fields retain intermediate input while typing and commit on change,
+leaving the view, or page hide. This also applies to the playable preview.
+Section navigation follows the scrolling position and resets with playback.
 
 When a presentation reaches the end, Prompter records a completed run and plays a
 short local Web Audio signal. Reset or exit after elapsed playback records a
 cancelled run. The screen Wake Lock API is requested while playback is active
 when the browser supports it; lack of support is ignored. Keyboard shortcuts
 cover play/pause, exit, reset, speed changes, and section jumps.
+Pause releases a wake lock, including one whose request resolves after pause.
+
+## Shared App and Content Shell
+
+`index.html` is the single source for header and footer markup. The SEO build
+extracts that markup from the Vite output and localizes it using the existing
+typed translation dictionary. TypeScript transpilation happens only at build
+time, retaining Node 20 compatibility without a second translation dictionary.
+Static content and the app share `app.css` and its appearance tokens.
+
+Static pages remain readable and linked without JavaScript. Their native
+language menu is enabled by `public/content-shell.js`; full-name language links
+provide the no-JavaScript fallback. The small module preserves the chosen theme
+and locale, navigates to the matching translated path, and synchronizes the
+language menu when browser history restores a page. App project state stays
+local; content navigation never copies script text into URLs.
 
 ## Network and Privacy
 
@@ -126,6 +155,13 @@ The app targets Cloudflare static asset deployment via Wrangler.
 - Output directory: `dist`
 - Wrangler config: `wrangler.jsonc`
 - SPA fallback: Vite PWA uses `navigateFallback: /index.html`
+- SEO content: the build script turns the localized Markdown pages into static
+  HTML under language-specific paths. PWA navigation fallback is limited to `/`;
+  Cloudflare serves unmatched paths with HTTP 404. Legacy hash links still work.
+- Indexing: static pages have unique metadata, self-canonicals, and reciprocal
+  `hreflang`; `robots.txt` and `sitemap.xml` contain only live URLs. The draft
+  terms and legal notices are reachable but carry `noindex`. A host-specific
+  `_headers` rule adds `X-Robots-Tag: noindex` to the Stage domain.
 - Headers: `public/_headers`
 - Cache policy: HTML, service worker, registration script, manifest, and
   favicon revalidate; fingerprinted assets are immutable.

@@ -1,0 +1,8 @@
+.seo-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.seo-page .markdown-body { max-width: 72ch; }
+.seo-page .markdown-body h1 { line-height: 1.15; }
+.seo-page .markdown-body blockquote { border-left: 4px solid var(--primary); padding-left: 1rem; margin-left: 0; }
+.seo-related, .seo-languages { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.seo-related { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-soft); }
+.seo-related a, .seo-languages a { display: inline-flex; min-height: 44px; align-items: center; color: var(--link); }
+.seo-page .markdown-body img { max-width: 100%; height: auto; }

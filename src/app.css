@@ -16,7 +16,7 @@
   min-height: 106px;
   padding: 12px clamp(24px, 4vw, 78px);
   border-bottom: 1px solid var(--border-soft);
-  background: rgb(255 255 255 / 90%);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -60,8 +60,9 @@
   font-size: 0.94rem;
   font-weight: 800;
   cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
 }
 
@@ -95,22 +96,31 @@
   align-items: center;
 }
 
-.language-toggle__button {
+.language-toggle__button,
+#lang-select,
+.language-select {
   display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
   gap: 4px;
   align-items: center;
-  padding: 4px;
-  border: 1px solid #d6dbe4;
-  border-radius: 13px;
-  background: #f8fafc;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  background: var(--surface);
   box-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+}
+
+#lang-select {
+  height: 44px;
 }
 
 .language-toggle__active,
 .language-toggle__inactive {
   display: inline-grid;
   min-width: 44px;
-  min-height: 32px;
+  min-height: 44px;
   place-items: center;
   border-radius: 9px;
   font-size: 0.78rem;
@@ -118,9 +128,9 @@
 }
 
 .language-toggle__active {
-  color: #ffffff;
-  background: var(--accent);
-  box-shadow: 0 2px 5px rgb(36 93 204 / 24%);
+  color: var(--on-brand);
+  background: var(--brand);
+  box-shadow: 0 2px 5px rgb(36 33 30 / 14%);
 }
 
 .language-toggle__inactive {
@@ -132,6 +142,10 @@ main {
   width: min(1440px, 100%);
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 64px) calc(var(--fixed-footer-space) + 24px);
+}
+
+#app {
+  min-height: 100dvh;
 }
 
 .intro {
@@ -147,7 +161,7 @@ main {
 
 .eyebrow,
 .panel-kicker {
-  color: var(--accent);
+  color: var(--link);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -179,9 +193,25 @@ main {
   margin-top: 24px;
 }
 
+.editor-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.preview-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 @media (max-width: 800px) {
   .workspace {
     grid-template-columns: 1fr;
+  }
+
+  .editor-panel,
+  .preview-panel {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
@@ -234,17 +264,36 @@ main {
   min-height: 600px;
 }
 
+.text-label {
+  padding: 16px 24px 0;
+}
+
+.save-status:not(:empty) {
+  padding: 6px 24px 0;
+  color: var(--success);
+  font-size: 0.875rem;
+}
+
+.save-status[data-state="temporary"] {
+  color: var(--danger);
+}
+
+.save-status[data-state="pending"] {
+  color: var(--text-muted);
+}
+
 .text-input {
   flex: 1;
   width: 100%;
-  resize: none;
+  min-height: 320px;
+  resize: vertical;
   font-size: 1.1rem;
   line-height: 1.6;
   padding: 24px;
   border: none;
   background-color: transparent;
   color: var(--text-main);
-  outline: none;
+  outline-offset: -3px;
 }
 
 .action-bar {
@@ -283,7 +332,7 @@ main {
   min-height: 44px;
   min-width: 168px;
   padding: 0 22px;
-  border: 1px solid #cfd5dd;
+  border: 1px solid var(--control-border);
   border-radius: 16px;
   color: var(--text-main);
   background: var(--panel-bg);
@@ -293,8 +342,8 @@ main {
 }
 
 .floating-pill:hover {
-  border-color: #9da7b5;
-  background: #f8fafc;
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
 }
 
 .floating-pill--primary {
@@ -310,11 +359,6 @@ main {
   background: var(--accent-dark);
 }
 
-.floating-pill--danger {
-  color: var(--text-main);
-  border-color: #d0d5dd;
-}
-
 .stats {
   color: var(--text-muted);
   font-size: 0.88rem;
@@ -327,8 +371,8 @@ main {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   font-size: 0.95rem;
   font-weight: 650;
@@ -353,14 +397,14 @@ main {
 
 .button--secondary {
   color: var(--text-main);
-  background: white;
-  border-color: #cfd5dd;
+  background: var(--surface);
+  border-color: var(--control-border);
   box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
 }
 
 .button--secondary:hover {
-  border-color: #9da7b5;
-  background: #f8fafc;
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
 }
 
 .button--full {
@@ -368,7 +412,6 @@ main {
 }
 
 .button--compact {
-  height: 36px;
   font-size: 0.85rem;
 }
 
@@ -378,14 +421,14 @@ main {
   width: 44px;
   height: 44px;
   place-items: center;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--control-border);
   border-radius: 11px;
-  background: white;
+  background: var(--surface);
 }
 
 .icon-button:hover {
-  border-color: #aeb6c2;
-  background: #f8fafc;
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
 }
 
 /* Form Fields */
@@ -419,7 +462,7 @@ main {
 }
 
 .field-label {
-  color: #344054;
+  color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 750;
 }
@@ -427,12 +470,12 @@ main {
 .field input,
 .field select {
   width: 100%;
-  border: 1px solid #cfd5dd;
+  border: 1px solid var(--control-border);
   border-radius: 10px;
   color: var(--text-main);
   background: var(--panel-bg);
   transition: border-color 140ms ease, box-shadow 140ms ease;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
 }
 
@@ -442,7 +485,6 @@ main {
 
 .field--compact input,
 .field--compact select {
-  min-height: 38px;
   padding: 0 10px;
   font-size: 0.9rem;
 }
@@ -453,11 +495,18 @@ main {
 
 .field input:hover,
 .field select:hover {
-  border-color: #9da7b5;
+  border-color: var(--control-border);
 }
 
 .field input[type="range"] {
+  height: 44px;
   padding: 0;
+}
+
+/* WebKit's native select ignores min-height; keep its actual hit area 44px. */
+.field select,
+.preview-settings select {
+  height: 44px;
 }
 
 .duration-control {
@@ -479,7 +528,6 @@ main {
 
 .timer-preset-button {
   min-width: 0;
-  height: 38px;
   padding: 0 8px;
   border-radius: 12px;
   font-variant-numeric: tabular-nums;
@@ -503,7 +551,6 @@ main {
 }
 
 .duration-custom input {
-  min-height: 38px;
   padding: 0 10px;
   font-size: 0.9rem;
 }
@@ -540,7 +587,7 @@ main {
   padding: 10px 12px;
   border: 1px solid var(--border-soft);
   border-radius: 8px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
 }
 
 .undo-banner {
@@ -562,11 +609,11 @@ main {
   min-height: 44px;
   padding: 0 10px 0 16px;
   border-radius: 16px;
-  max-width: min(100%, 360px);
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 
 .undo-banner--floating .button {
-  height: 34px;
   border-radius: 12px;
 }
 
@@ -581,6 +628,7 @@ main {
 }
 
 .shortcuts-panel summary {
+  min-height: 44px;
   padding: 10px 12px;
   color: var(--text-main);
   font-size: 0.86rem;
@@ -593,6 +641,10 @@ main {
   gap: 8px;
   margin: 0;
   padding: 0 12px 12px;
+}
+
+.shortcuts-panel:not([open]) > dl {
+  display: none;
 }
 
 .shortcuts-panel dl > div {
@@ -678,7 +730,7 @@ main {
 
 .segmented-field legend {
   margin-bottom: 7px;
-  color: #344054;
+  color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 750;
 }
@@ -688,9 +740,9 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
-  border: 1px solid #cfd5dd;
+  border: 1px solid var(--control-border);
   border-radius: 11px;
-  background: #eef1f5;
+  background: var(--surface-subtle);
 }
 
 .segmented-control label {
@@ -705,7 +757,7 @@ main {
 
 .segmented-control span {
   display: grid;
-  min-height: 40px;
+  min-height: 44px;
   place-items: center;
   border-radius: 8px;
   color: var(--text-muted);
@@ -715,13 +767,13 @@ main {
 }
 
 .segmented-control input:checked + span {
-  color: var(--accent);
-  background: white;
+  color: var(--link);
+  background: var(--surface);
   box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
 }
 
 .segmented-control input:focus-visible + span {
-  outline: 3px solid rgb(36 93 204 / 28%);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -767,7 +819,7 @@ main {
 
 .preview-settings input,
 .preview-settings select {
-  min-height: 34px;
+  min-height: 44px;
   border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 6px;
   color: white;
@@ -875,6 +927,7 @@ main {
 
 .prompter-theme--light .presentation-header .button--secondary,
 .prompter-theme--light .presentation-controls .icon-button,
+.prompter-theme--light .section-controls .icon-button,
 .prompter-theme--light .presentation-footer__actions > .icon-button {
   color: #111827;
   background: rgb(255 255 255 / 78%);
@@ -1044,7 +1097,7 @@ main {
 
 /* --- Footer & Legal Pages --- */
 .app-footer {
-  position: fixed;
+  position: static;
   right: 0;
   bottom: 0;
   left: 0;
@@ -1054,11 +1107,11 @@ main {
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  padding: 22px clamp(24px, 4vw, 64px);
+  padding: 12px clamp(16px, 4vw, 64px);
   border-top: 1px solid var(--border-soft);
   color: var(--text-muted);
   font-size: 0.875rem;
-  background: rgb(243 245 248 / 94%);
+  background: color-mix(in srgb, var(--app-bg) 96%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 -8px 24px rgb(15 23 42 / 6%);
@@ -1070,9 +1123,16 @@ main {
   line-height: 1.35;
 }
 
+.footer-attribution {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--text-muted);
+}
+
 .footer-nav {
   display: flex;
-  gap: 22px;
+  gap: 4px 8px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
@@ -1080,6 +1140,11 @@ main {
 }
 
 .footer-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 750;
   color: var(--text-muted);
@@ -1094,11 +1159,14 @@ main {
 .github-link,
 .support-link {
   display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   text-decoration: none;
   font-weight: 750;
-  padding: 7px 12px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 999px;
   color: var(--text-main);
@@ -1107,15 +1175,15 @@ main {
 }
 
 .support-link {
-  border: 2px solid #111827;
-  color: #111827;
-  background: #ffd400;
-  box-shadow: 0 1px 0 rgb(17 24 39 / 18%);
+  color: var(--on-brand);
+  background: var(--brand);
+  box-shadow: 0 1px 0 rgb(36 33 30 / 18%);
 }
 
-.github-link:hover,
 .support-link:hover {
-  background: #fff3a3;
+  color: var(--on-brand);
+  background: var(--brand);
+  text-decoration: underline;
 }
 
 .github-link:hover {
@@ -1123,17 +1191,17 @@ main {
 }
 
 :root[data-theme="dark"] .app-header,
-:root[data-theme="dark"] .button--secondary,
+:root[data-theme="dark"] .app-footer,
 :root[data-theme="dark"] .icon-button,
 :root[data-theme="dark"] .github-link,
 :root[data-theme="dark"] .pitch-history__item {
   color: var(--text-main);
-  background: #182230;
+  background: var(--surface);
 }
 
 :root[data-theme="dark"] .support-link {
-  color: #111827;
-  background: #ffd400;
+  color: var(--on-brand);
+  background: var(--brand);
 }
 
 :root[data-theme="dark"] .field-label,
@@ -1174,7 +1242,7 @@ main {
   align-items: center;
   gap: 8px;
   margin-bottom: 24px;
-  color: var(--accent);
+  color: var(--link);
   text-decoration: none;
   font-weight: 600;
 }
@@ -1202,7 +1270,7 @@ main {
 }
 
 .markdown-body a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
 }
 
@@ -1268,10 +1336,12 @@ main {
 @media (max-width: 640px) {
   .app-header {
     align-items: flex-start;
+    gap: 12px;
     padding: 12px 16px;
   }
 
   .header-meta {
+    width: 100%;
     gap: 10px;
     align-items: flex-start;
     justify-content: flex-start;
@@ -1279,13 +1349,14 @@ main {
   }
 
   .header-actions {
+    width: 100%;
     gap: 10px;
     justify-content: flex-start;
   }
 
   .brand__logo {
-    width: 142px;
-    height: 56px;
+    width: 120px;
+    height: 44px;
   }
 
   .brand {
@@ -1307,15 +1378,50 @@ main {
   }
 
   .intro {
-    padding: 34px 0 22px;
+    padding: 16px 0 8px;
+  }
+
+  .intro .eyebrow {
+    display: none;
   }
 
   .intro h1 {
-    letter-spacing: 0;
+    margin: 0 0 8px;
+    font-size: 1.65rem;
+    line-height: 1.1;
+  }
+
+  .intro p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .workspace {
+    margin-top: 16px;
+    gap: 20px;
   }
 
   .preview-panel__content {
-    min-height: min(62dvh, 560px);
+    min-height: 0;
+  }
+
+  .text-input {
+    flex: none;
+    min-height: 280px;
+    height: 40dvh;
+    padding: 16px;
+  }
+
+  .field input,
+  .field select,
+  .preview-settings input,
+  .preview-settings select {
+    font-size: 1rem;
+  }
+
+  .action-bar {
+    gap: 8px 16px;
+    padding: 12px 14px;
   }
 
   .editor-floating-actions {
@@ -1324,12 +1430,31 @@ main {
 
   .editor-floating-actions__row {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     width: 100%;
+  }
+
+  .editor-floating-actions__row:first-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .floating-pill {
+    min-width: 0;
+    height: auto;
+    padding: 8px 6px;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
   }
 
   .floating-pill,
   .undo-banner--floating {
     width: 100%;
+  }
+
+  .undo-banner--floating {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
   }
 
   .settings-grid {
@@ -1371,21 +1496,16 @@ main {
     justify-content: center;
     align-items: flex-start;
     gap: 10px;
-    padding: 14px 16px;
+    padding: 12px 16px;
   }
 
   .footer-nav {
     width: 100%;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 14px;
+    gap: 2px 6px;
     margin-left: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .footer-nav::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
   }
 }
 
@@ -1403,4 +1523,188 @@ main {
     font-size: 0.88rem;
   }
 
+}
+
+/* --- Footer: Weitere Apps, Linkgruppen, GitHub-Tooltip --- */
+.more-apps-link {
+  color: var(--text-main);
+  font-weight: 750;
+}
+
+.footer-nav__separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: var(--border-soft);
+}
+
+.github-link {
+  position: relative;
+}
+
+.github-link__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: 30;
+  max-width: min(220px, 70vw);
+  padding: 6px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.github-link:hover .github-link__tooltip,
+.github-link:focus-visible .github-link__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* --- Einstellungen: ausklappbare Gruppen --- */
+.settings-disclosure {
+  margin-top: 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+
+.settings-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+
+.settings-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-disclosure > summary::after {
+  content: '\25be';
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.settings-disclosure[open] > summary::after {
+  content: '\25b4';
+}
+
+.settings-disclosure > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.settings-disclosure__body {
+  display: grid;
+  gap: 14px;
+  padding: 4px 14px 16px;
+}
+
+/* Browser ohne ::details-content (Chrome < 131, Firefox < 143, Safari < 18.4)
+   blenden den geschlossenen Bereich per User-Agent-Regel mit display: none aus.
+   Eine Autor-Regel auf display: grid haette Vorrang und wuerde die Gruppen
+   dauerhaft aufgeklappt zeigen, deshalb wird der geschlossene Zustand hier
+   ausdruecklich auf Autor-Ebene gesetzt. */
+.settings-disclosure:not([open]) > .settings-disclosure__body {
+  display: none;
+}
+
+/* Shared content actions for app routes and generated pages. */
+.markdown-body .support-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  color: var(--on-brand);
+  background: var(--brand);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.markdown-body .support-cta:hover {
+  text-decoration: underline;
+}
+
+.markdown-body .support-cta svg {
+  flex: 0 0 20px;
+}
+
+.markdown-body a[href^="https://www.linkedin.com/"],
+.markdown-body a[href^="https://www.instagram.com/"],
+.markdown-body a[href^="https://www.threads.com/"],
+.markdown-body a[href^="https://haak3.atlassian.net/"] {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+}
+
+/* --- Kontaktseite: dekorative Plattform-Icons --- */
+.markdown-body a[href*="linkedin.com"]::before,
+.markdown-body a[href*="instagram.com"]::before,
+.markdown-body a[href*="threads.com"]::before,
+.markdown-body a[href*="atlassian.net"]::before {
+  content: '';
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.markdown-body a[href*="linkedin.com"]::before {
+  -webkit-mask-image: url('/icons/linkedin.svg');
+  mask-image: url('/icons/linkedin.svg');
+}
+
+.markdown-body a[href*="instagram.com"]::before {
+  -webkit-mask-image: url('/icons/instagram.svg');
+  mask-image: url('/icons/instagram.svg');
+}
+
+.markdown-body a[href*="threads.com"]::before {
+  -webkit-mask-image: url('/icons/threads.svg');
+  mask-image: url('/icons/threads.svg');
+}
+
+.markdown-body a[href*="atlassian.net"]::before {
+  -webkit-mask-image: url('/icons/feedback.svg');
+  mask-image: url('/icons/feedback.svg');
 }
