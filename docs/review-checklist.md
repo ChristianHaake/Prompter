@@ -1,5 +1,24 @@
 # Release Review
 
+## Auditkorrekturen — 2026-12-08 (lokaler Arbeitsstand)
+
+- [x] Alle elf [Auditbefunde](audit-2026-12-08.md) umgesetzt; Details und
+  verbleibende Freigaben in [Auditkorrekturen](audit-remediation-2026-12-08.md).
+- [x] Zielzeiten, Abschnittsreset, Wake-Lock-Lebenszyklus und Import-Autosave
+  durch gezielte Regressionstests abgesichert.
+- [x] Gemeinsame Shell auf direkten Inhaltspfaden mit und ohne JavaScript,
+  vollständigem Footer und Sprachwahl in fünf Sprachen geprüft.
+- [x] Dark-Mode-Hover, Feldkanten, 44px-Ziele und mobile Arbeitsfläche bei
+  320/390px in den Browsern geprüft; Zahlen per einzelnen Tastendrücken,
+  fokussiertem Reload und sofortigem Escape geprüft.
+- [x] Lint, Typecheck, Build, Dependency-Audit (0 Schwachstellen), 24 Unit-Tests
+  und 206 Browserprüfungen in Chromium/Mobile Chromium/WebKit bestanden.
+- [ ] Bekannter WebKit-Offline-Skip; installierte Safari-PWA manuell prüfen.
+- [ ] Firefox: lokaler Nachtest ohne auswertbaren Lauf nach 90 Sekunden beendet;
+  aktuelle Korrekturen noch in Linux-CI prüfen.
+- [ ] Echte Geräte, Screenreader, 200%-Browserzoom und Betreiberfreigaben bleiben
+  gemäß manueller Checkliste offen. Dieser Arbeitsstand ist nicht deployt.
+
 ## SEO implementation — 2026-12-03
 
 - [x] Static HTML content pages have crawlable text, localized metadata,

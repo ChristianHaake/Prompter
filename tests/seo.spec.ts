@@ -2,6 +2,32 @@ import { test, expect } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
 
+test('static routes retain the shared localized shell without JavaScript', async ({ page }) => {
+  for (const locale of ['de', 'en', 'fr', 'es', 'nl']) {
+    const prefix = locale === 'de' ? '' : `/${locale}`;
+    for (const route of ['hilfe', 'kontakt', 'unterstuetzung']) {
+      await page.goto(`${prefix}/${route}/`);
+      await expect(page.locator('.app-header .brand')).toHaveAttribute('href', '/');
+      await expect(page.locator('#lang-select')).toHaveValue(locale);
+      await expect(page.locator('#lang-select option')).toHaveText([
+        'Deutsch', 'English', 'Français', 'Español', 'Nederlands',
+      ]);
+      for (const target of ['hilfe', 'beispiele', 'ueber', 'agb', 'impressum', 'datenschutz', 'kontakt', 'unterstuetzung']) {
+        await expect(page.locator(`.footer-nav a[href="${prefix}/${target}/"]`)).toHaveCount(1);
+      }
+      await expect(page.locator('.more-apps-link')).toHaveAttribute('target', '_blank');
+      await expect(page.locator('.support-link svg')).toHaveAttribute('aria-hidden', 'true');
+      await expect(page.locator('.github-link')).toHaveAttribute('aria-label', /Prompter.*GitHub/);
+      await expect(page.locator('.footer-attribution')).toHaveAttribute('href', 'https://haak3.de/');
+      await expect(page.locator('.seo-languages a')).toHaveCount(5);
+      if (route === 'unterstuetzung') {
+        await expect(page.locator('article .support-cta svg')).toHaveAttribute('aria-hidden', 'true');
+        await expect(page.locator('article .support-cta')).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+    }
+  }
+});
+
 test('public content is complete HTML without JavaScript', async ({ page, request }) => {
   for (const [path, lang, heading] of [
     ['/hilfe/', 'de', 'Hilfe'],

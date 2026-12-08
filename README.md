@@ -97,6 +97,12 @@ Die Bilddateien für Blogposts und Social Media liegen in
 
 ## Release-Status
 
+Die elf Befunde des Audits vom 2026-12-08 sind im lokalen Arbeitsstand
+bearbeitet: neutrales Tempo, gemeinsame App-/Inhaltsshell, Kontraste,
+Touch-Ziele, mobile Textfläche und robuste Zahleneingabe. Umfang und erneute
+Prüfung stehen in [docs/audit-remediation-2026-12-08.md](docs/audit-remediation-2026-12-08.md).
+Diese Korrekturen sind noch nicht auf Stage oder Live veröffentlicht.
+
 Das Redesign für `1.1.0` ist auf Stage verfügbar. Das automatisierte
 Release-Gate ist `npm run verify`; manuelle Zielgeräte-, Screenreader-,
 Rechtstext- und PWA-Prüfungen stehen in

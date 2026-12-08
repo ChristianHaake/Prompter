@@ -36,7 +36,7 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   const viewport = page.viewportSize();
   await expect(page.locator('.brand__logo')).toHaveCSS(
     'width',
-    viewport && viewport.width >= 640 ? '184px' : '142px',
+    viewport && viewport.width >= 640 ? '184px' : '120px',
   );
   await expect(page.locator('.privacy-badge')).toContainText('Lokale Verarbeitung im Browser');
   await expect(page.locator('.education-notice')).toHaveCount(0);
@@ -54,7 +54,7 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   const githubLink = page.locator('.github-link');
   await expect(githubLink).toBeVisible();
   await expect(githubLink).toHaveAttribute('href', 'https://github.com/ChristianHaake/Prompter');
-  await expect(githubLink).toHaveAttribute('aria-label', 'Repository auf GitHub');
+  await expect(githubLink).toHaveAttribute('aria-label', 'Prompter auf GitHub');
 
   const supportLink = page.locator('.support-link');
   await expect(supportLink).toBeVisible();
@@ -99,9 +99,10 @@ test('editor workflow actions are floating pills below the text editor', async (
     expect(Math.abs(importBox!.y - exportBox!.y)).toBeLessThan(4);
     expect(importBox!.y).toBeGreaterThan(previewBox!.y);
   } else {
-    expect(presentBox!.y).toBeGreaterThan(previewBox!.y);
-    expect(resetBox!.y).toBeGreaterThan(presentBox!.y);
-    expect(exportBox!.y).toBeGreaterThan(importBox!.y);
+    expect(Math.abs(previewBox!.y - presentBox!.y)).toBeLessThan(4);
+    expect(Math.abs(presentBox!.y - resetBox!.y)).toBeLessThan(4);
+    expect(Math.abs(importBox!.y - exportBox!.y)).toBeLessThan(4);
+    expect(importBox!.y).toBeGreaterThan(previewBox!.y);
     await expect
       .poll(async () => page.evaluate(() => document.body.scrollWidth <= window.innerWidth))
       .toBe(true);
@@ -184,6 +185,7 @@ test('can type text and use presentation controls', async ({ page }) => {
 
   await disableCountdown(page);
   await page.locator('#project-duration').fill('0.5');
+  await page.locator('#project-duration').press('Tab');
   await page.locator('#project-text').fill('Willkommen zum Teleprompter Test!\n\n'.repeat(30));
   await expect(page.locator('#word-count')).toHaveText('120');
   await expect(page.locator('#read-time')).toHaveText('0:55');
@@ -200,7 +202,7 @@ test('can type text and use presentation controls', async ({ page }) => {
   await expect(page.locator('#btn-playpause')).toHaveText('Weiter');
 
   await page.keyboard.press('ArrowUp');
-  await expect(page.locator('.speed-indicator')).toHaveText('5.5x');
+  await expect(page.locator('.speed-indicator')).toHaveText('1.5x');
 
   await page.keyboard.press('KeyR');
   await expect(page.locator('#time-elapsed')).toHaveText('0:00');
@@ -224,6 +226,7 @@ test('preview reflects settings without recording pitch history', async ({ page 
   const previewFontSize = page.locator('#preview-fontsize');
   for (let attempt = 0; attempt < 3; attempt++) {
     await previewFontSize.fill('80');
+    await previewFontSize.press('Tab');
     if (await page.locator('#prompter-text').evaluate(el => getComputedStyle(el).fontSize) === '80px') break;
   }
   await expect(previewFontSize).toHaveValue('80');
@@ -248,6 +251,7 @@ test('short presentations keep timer progress even when no scrolling is needed',
 
   await disableCountdown(page);
   await page.locator('#project-duration').fill('0.5');
+  await page.locator('#project-duration').press('Tab');
   await page.locator('#project-text').fill('Kurz.');
   await page.locator('#btn-present').click();
 
@@ -263,6 +267,7 @@ test('completed presentation runs are recorded once', async ({ page }) => {
 
   await disableCountdown(page);
   await page.locator('#project-duration').fill('0.1');
+  await page.locator('#project-duration').press('Tab');
   await page.locator('#project-text').fill('Automatischer Abschluss\n\n'.repeat(220));
   await page.locator('#btn-present').click();
 
@@ -494,7 +499,9 @@ test('export and sanitized presentation work under production CSP', async ({ pag
   await openSettingsGroups(page);
   await page.locator('#project-title').fill('Runtime / Audit: File?');
   await page.locator('#project-fontsize').fill('72');
+  await page.locator('#project-fontsize').press('Tab');
   await page.locator('#project-lineheight').fill('1.8');
+  await page.locator('#project-lineheight').press('Tab');
   await page.locator('#project-fontfamily').selectOption('serif');
   await page.locator('#project-textcolor').selectOption('highContrast');
   await page.locator('#project-text').fill('# Heading\n\n<img src=x onerror="window.__xss=1">[bad](javascript:alert(1))\n\n<span style="color:red">styled</span>\n\n**safe**');
@@ -722,7 +729,9 @@ test('large fonts and high contrast keep keyboard and layout paths usable', asyn
   await page.locator('#project-theme').selectOption('highContrast');
   await page.locator('#project-textcolor').selectOption('highContrast');
   await page.locator('#project-fontsize').fill('160');
+  await page.locator('#project-fontsize').press('Tab');
   await page.locator('#project-lineheight').fill('2.4');
+  await page.locator('#project-lineheight').press('Tab');
   await page.locator('#project-text').fill('# Abschnitt\n\nGroßer Text\n\n---\n\nWeiterer Abschnitt');
   await expect
     .poll(async () => page.evaluate(() => document.body.scrollWidth <= window.innerWidth))
@@ -801,7 +810,7 @@ test('repository link shows a tooltip on hover and keyboard focus', async ({ pag
   const tooltip = page.locator('.github-link__tooltip');
   await expect(tooltip).toHaveCount(1);
   await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
-  await expect(tooltip).toHaveText('Repository auf GitHub');
+  await expect(tooltip).toHaveText('Prompter auf GitHub');
   await expect(tooltip).toBeHidden();
 
   await page.locator('.github-link').hover();
@@ -836,6 +845,7 @@ test('advanced settings are collapsed by default and operable with the keyboard'
   await expect(closedBody).toHaveCSS('display', 'grid');
 
   await page.locator('#project-fontsize').fill('72');
+  await page.locator('#project-fontsize').press('Tab');
   await expect(page.locator('#project-fontsize')).toHaveValue('72');
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
 });
@@ -850,6 +860,6 @@ test('contact page is reachable from the footer and keeps the current draft', as
   await expect(page.locator('article')).toContainText('apps@haak3.de');
   await expect(page.locator('article a[href^="https://haak3.atlassian.net/"]').first()).toHaveAttribute('target', '_blank');
 
-  await page.locator('.seo-header a[aria-label="Prompter"]').click();
+  await page.locator('.app-header .brand').click();
   await expect(page.locator('#project-text')).toHaveValue('Entwurf vor dem Kontakt');
 });

@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { URL } from 'node:url';
+import { Buffer } from 'node:buffer';
 import { marked, Renderer } from 'marked';
+import ts from 'typescript';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
@@ -63,9 +65,35 @@ markdownRenderer.image = ({ href, text }) => {
   };
 const urlFor = (page, locale) => `${origin}/${locale === 'de' ? '' : `${locale}/`}${page}/`;
 const paths = [];
+// Compile the existing typed dictionary at build time; keep Node 20 support
+// without maintaining a second set of shell translations.
+const translationSource = readFileSync(resolve(root, 'src/i18n/translations.ts'), 'utf8');
+const translationJs = ts.transpileModule(translationSource, {
+  compilerOptions: { module: ts.ModuleKind.ESNext },
+}).outputText;
+const { translations, LANGUAGES } = await import(`data:text/javascript;base64,${Buffer.from(translationJs).toString('base64')}`);
 const index = readFileSync(resolve(dist, 'index.html'), 'utf8');
 const cssLinks = [...index.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map(match => match[0]).join('\n');
 if (!cssLinks) throw new Error('Vite stylesheet missing from dist/index.html');
+// index.html is the single source of markup for both app and content shells.
+const header = index.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0];
+const footer = index.match(/<footer class="app-footer">[\s\S]*?<\/footer>/)?.[0];
+if (!header || !footer) throw new Error('App shell missing from dist/index.html');
+const coffeeIcon = footer.match(/<a class="support-link"[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)?.[1];
+if (!coffeeIcon) throw new Error('Support icon missing from app shell');
+
+function localizedShell(markup, locale) {
+  const dictionary = translations[locale];
+  return markup
+    .replace('id="lang-select"', 'id="lang-select" disabled')
+    .replace(/(<([a-z]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)[\s\S]*?(<\/\2>)/g,
+      (_match, opening, _tag, key, closing) => `${opening}${escapeHtml(dictionary[key])}${closing}`)
+    .replace(/<[^>]+data-i18n-aria-label="([^"]+)"[^>]*>/g,
+      (tag, key) => tag.replace(/aria-label="[^"]*"/, `aria-label="${escapeHtml(dictionary[key])}"`))
+    .replace(/href="\/(hilfe|beispiele|ueber|agb|impressum|datenschutz|kontakt|unterstuetzung|fuer-lehrkraefte)\/"/g,
+      (_match, page) => `href="${new URL(urlFor(page, locale)).pathname}"`)
+    .replace(new RegExp(`(<option value="${locale}")`), '$1 selected');
+}
 
 function renderPage(page, locale) {
   const suffix = locale === 'de' ? '' : `_${locale}`;
@@ -80,9 +108,6 @@ function renderPage(page, locale) {
   const path = new URL(canonical).pathname;
   const hreflang = translatedPages.includes(page) && !noindexPages.has(page)
     ? locales.map(language => `<link rel="alternate" hreflang="${language}" href="${urlFor(page, language)}" />`).join('\n')
-    : '';
-  const languageLinks = translatedPages.includes(page)
-    ? `<nav class="seo-languages" aria-label="${labels[locale].language}">${locales.map(language => `<a href="${new URL(urlFor(page, language)).pathname}" lang="${language}"${language === locale ? ' aria-current="page"' : ''}>${language.toUpperCase()}</a>`).join('')}</nav>`
     : '';
   const label = labels[locale];
   const prefix = locale === 'de' ? '/' : `/${locale}/`;
@@ -103,13 +128,21 @@ ${hreflang}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 ${cssLinks}
 <link rel="stylesheet" href="/seo.css" />
+<script type="module" src="/content-shell.js"></script>
 <title>${escapeHtml(title)}</title>
 </head>
 <body>
 <a class="skip-link" href="#content">${label.skip}</a>
-<header class="seo-header"><a href="/" aria-label="Prompter"><img src="/logo.png" alt="Prompter" width="44" height="44" /></a><nav aria-label="${label.navigation}"><a href="/">${label.app}</a><a href="${prefix}hilfe/">${label.help}</a><a href="${prefix}beispiele/">${label.examples}</a><a href="${prefix}fuer-lehrkraefte/">${label.teachers}</a></nav></header>
-<main id="content" class="seo-page">${languageLinks}<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer })}</article><nav class="seo-related" aria-label="${label.related}"><a href="${prefix}online-teleprompter/">${label.teleprompter}</a><a href="${prefix}referat-ueben/">${label.practice}</a><a href="${prefix}beispiele/">${label.examples}</a></nav></main>
-<footer class="seo-footer"><nav aria-label="${label.legal}"><a href="${prefix}kontakt/">${label.contact}</a><a href="${prefix}datenschutz/">${label.privacy}</a><a href="${prefix}impressum/">${label.imprint}</a><a href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
+<div class="app-shell">
+${localizedShell(header, locale)}
+<main id="content" class="seo-page">
+<a class="back-link" href="/">&larr; ${escapeHtml(label.app)}</a>
+<noscript><nav class="seo-languages" aria-label="${escapeHtml(label.language)}">${locales.map(language => `<a href="${new URL(urlFor(page, language)).pathname}" lang="${language}"${language === locale ? ' aria-current="page"' : ''}>${LANGUAGES.find(item => item.code === language).label}</a>`).join('')}</nav></noscript>
+<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer }).replace(/<a href="https:\/\/buymeacoffee\.com\/Haake"([^>]*)>/, `<a class="support-cta" href="https://buymeacoffee.com/Haake"$1>${coffeeIcon}`)}</article>
+<nav class="seo-related" aria-label="${label.related}"><a href="${prefix}online-teleprompter/">${label.teleprompter}</a><a href="${prefix}referat-ueben/">${label.practice}</a><a href="${prefix}beispiele/">${label.examples}</a></nav>
+</main>
+${localizedShell(footer, locale)}
+</div>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0315bf4d3c443be8958d9a34c948b79"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>`;
