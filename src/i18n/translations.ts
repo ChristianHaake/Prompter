@@ -13,6 +13,7 @@ export type TranslationKey =
   | 'nav.terms'
   | 'nav.examples'
   | 'nav.repository'
+  | 'presentation.progress'
   | 'nav.privacy'
   | 'nav.imprint'
   | 'nav.github'
@@ -162,7 +163,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     'nav.support': 'Unterstützen',
     'nav.terms': 'AGB',
     'nav.examples': 'Beispiele',
-    'nav.repository': 'Repository auf GitHub',
+    'nav.repository': 'Prompter auf GitHub', 'presentation.progress': 'Fortschritt der Präsentation',
     'nav.privacy': 'Datenschutz',
     'nav.imprint': 'Impressum',
     'nav.github': 'GitHub',
@@ -298,7 +299,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     'nav.support': 'Support',
     'nav.terms': 'Terms and conditions',
     'nav.examples': 'Examples',
-    'nav.repository': 'GitHub repository',
+    'nav.repository': 'Prompter on GitHub', 'presentation.progress': 'Presentation progress',
     'nav.privacy': 'Privacy',
     'nav.imprint': 'Imprint',
     'nav.github': 'GitHub',
@@ -429,7 +430,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     'app.skipLink': 'Aller au contenu',
     'app.footerNavLabel': 'Informations légales et aide',
     'app.footerAttribution': 'Un projet de haak3',
-    'nav.help': 'Aide', 'nav.about': 'À propos du projet', 'nav.support': 'Soutenir', 'nav.terms': 'Conditions générales', 'nav.examples': 'Exemples', 'nav.repository': 'Dépôt GitHub',
+    'nav.help': 'Aide', 'nav.about': 'À propos du projet', 'nav.support': 'Soutenir', 'nav.terms': 'Conditions générales', 'nav.examples': 'Exemples', 'nav.repository': 'Prompter sur GitHub', 'presentation.progress': 'Progression de la présentation',
     'nav.privacy': 'Confidentialité', 'nav.imprint': 'Mentions légales', 'nav.github': 'GitHub', 'nav.teachers': 'Pour les enseignants',
     'lang.switch': 'DE', 'lang.switchLabel': 'Choisir la langue', 'lang.label': 'Langue',
     'editor.intro.eyebrow': 'LOCAL. EXPORTABLE. DANS LE NAVIGATEUR.',
@@ -489,7 +490,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     'app.skipLink': 'Saltar al contenido',
     'app.footerNavLabel': 'Información legal y ayuda',
     'app.footerAttribution': 'Un proyecto de haak3',
-    'nav.help': 'Ayuda', 'nav.about': 'Sobre el proyecto', 'nav.support': 'Apoyar', 'nav.terms': 'Términos y condiciones', 'nav.examples': 'Ejemplos', 'nav.repository': 'Repositorio de GitHub',
+    'nav.help': 'Ayuda', 'nav.about': 'Sobre el proyecto', 'nav.support': 'Apoyar', 'nav.terms': 'Términos y condiciones', 'nav.examples': 'Ejemplos', 'nav.repository': 'Prompter en GitHub', 'presentation.progress': 'Progreso de la presentación',
     'nav.privacy': 'Privacidad', 'nav.imprint': 'Aviso legal', 'nav.github': 'GitHub', 'nav.teachers': 'Para docentes',
     'lang.switch': 'DE', 'lang.switchLabel': 'Seleccionar idioma', 'lang.label': 'Idioma',
     'editor.intro.eyebrow': 'LOCAL. EXPORTABLE. EN EL NAVEGADOR.', 'editor.intro.title': 'Perfecciona tus presentaciones.',
@@ -547,7 +548,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     'app.skipLink': 'Naar de inhoud springen',
     'app.footerNavLabel': 'Juridische informatie en hulp',
     'app.footerAttribution': 'Een project van haak3',
-    'nav.help': 'Help', 'nav.about': 'Over het project', 'nav.support': 'Steunen', 'nav.terms': 'Algemene voorwaarden', 'nav.examples': 'Voorbeelden', 'nav.repository': 'GitHub-repository',
+    'nav.help': 'Help', 'nav.about': 'Over het project', 'nav.support': 'Steunen', 'nav.terms': 'Algemene voorwaarden', 'nav.examples': 'Voorbeelden', 'nav.repository': 'Prompter op GitHub', 'presentation.progress': 'Voortgang van de presentatie',
     'nav.privacy': 'Privacy', 'nav.imprint': 'Colofon', 'nav.github': 'GitHub', 'nav.teachers': 'Voor docenten',
     'lang.switch': 'DE', 'lang.switchLabel': 'Taal kiezen', 'lang.label': 'Taal',
     'editor.intro.eyebrow': 'LOKAAL. EXPORTEERBAAR. IN DE BROWSER.', 'editor.intro.title': 'Maak je presentaties nog beter.',

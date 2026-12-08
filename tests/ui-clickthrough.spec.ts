@@ -1,3 +1,4 @@
+import { reloadEditor } from './reloadEditor';
 import { readFile } from 'node:fs/promises';
 import { test, expect, type Page } from '@playwright/test';
 
@@ -59,6 +60,7 @@ test('click path: shell, editor and every settings control', async ({ page }) =>
   await page.locator('[data-timer-preset="120"]').click();
   await expect(page.locator('#project-duration')).toHaveValue('2');
   await page.locator('#project-duration').fill('1.5');
+  await page.locator('#project-duration').press('Tab');
 
   // Collapsed groups open by click.
   const groups = page.locator('details.settings-disclosure');
@@ -70,7 +72,9 @@ test('click path: shell, editor and every settings control', async ({ page }) =>
 
   // Appearance controls.
   await page.locator('#project-fontsize').fill('64');
+  await page.locator('#project-fontsize').press('Tab');
   await page.locator('#project-lineheight').fill('1.7');
+  await page.locator('#project-lineheight').press('Tab');
   await page.locator('#project-fontfamily').selectOption('serif');
   await page.locator('#project-theme').selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -85,7 +89,7 @@ test('click path: shell, editor and every settings control', async ({ page }) =>
   await chooseSegment(page, 'countdown', 'false');
 
   // Settings survive a reload.
-  await page.reload();
+  await reloadEditor(page);
   await expect(page.locator('#project-title')).toHaveValue('Klick-Test Referat');
   await expect(page.locator('#project-duration')).toHaveValue('1.5');
   await expect(page.locator('#project-fontsize')).toHaveValue('64');
@@ -103,8 +107,10 @@ test('click path: preview and presentation runtime', async ({ page }) => {
   await page.locator('#btn-preview').click();
   await expect(page.locator('#prompter-text h1')).toHaveText('Abschnitt');
   await page.locator('#preview-fontsize').fill('80');
+  await page.locator('#preview-fontsize').press('Tab');
   await expect(page.locator('#prompter-text')).toHaveCSS('font-size', '80px');
   await page.locator('#preview-lineheight').fill('1.9');
+  await page.locator('#preview-lineheight').press('Tab');
   await expect
     .poll(async () => page.locator('#prompter-text').evaluate(el => parseFloat(getComputedStyle(el).lineHeight)))
     .toBeGreaterThan(100);
@@ -235,7 +241,7 @@ test('click path: content pages, footer links and language switch', async ({ pag
     await page.goto('/');
     await page.locator(`.footer-nav a[href="/${route}/"]`).click();
     await expect(page.locator('h1').first()).toContainText(heading);
-    await page.locator('.seo-header a[aria-label="Prompter"]').click();
+    await page.locator('.app-header .brand').click();
     await expect(page.locator('#project-text')).toHaveValue('Entwurf bleibt erhalten');
   }
 

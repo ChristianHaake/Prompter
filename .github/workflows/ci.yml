@@ -2,6 +2,12 @@ name: CI
 
 on:
   workflow_dispatch:
+    inputs:
+      stage_smoke:
+        description: Run browser tests against the deployed Stage site
+        required: false
+        type: boolean
+        default: false
   push:
     branches: [ "main", "stage" ]
   pull_request:
@@ -9,7 +15,7 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     
     steps:
     - uses: actions/checkout@v4
@@ -24,9 +30,12 @@ jobs:
       run: npm ci
       
     - name: Install Playwright browsers
+      timeout-minutes: 10
       run: npx playwright install --with-deps chromium firefox webkit
 
     - name: Run verification gate
+      env:
+        STAGE_BASE_URL: ${{ inputs.stage_smoke && 'https://stage.prompter.haak3.de' || '' }}
       run: npm run verify
       
     - name: Upload Playwright report

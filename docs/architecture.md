@@ -99,17 +99,40 @@ files and do not bypass the same text-length clamp used by manual editor input.
 Presentation playback uses `requestAnimationFrame` and derives scroll speed from
 the configured target duration and current manual speed multiplier. Timer
 presets in the editor write the same `targetDurationSeconds` project field as
-manual duration input.
+manual duration input. The neutral default is 1×, so a scrolling run takes the
+configured target duration. Restored, unchanged example projects with the old
+2×/5× defaults migrate to 1×; intentional speeds in custom projects and imported
+files are preserved. The bundled example also uses 1×.
 
 Preview mode uses the same sanitized Markdown rendering and typography settings
 as presentation mode, but it does not start playback, request wake lock, enter
 fullscreen, or record pitch history.
+
+Number fields retain intermediate input while typing and commit on change,
+leaving the view, or page hide. This also applies to the playable preview.
+Section navigation follows the scrolling position and resets with playback.
 
 When a presentation reaches the end, Prompter records a completed run and plays a
 short local Web Audio signal. Reset or exit after elapsed playback records a
 cancelled run. The screen Wake Lock API is requested while playback is active
 when the browser supports it; lack of support is ignored. Keyboard shortcuts
 cover play/pause, exit, reset, speed changes, and section jumps.
+Pause releases a wake lock, including one whose request resolves after pause.
+
+## Shared App and Content Shell
+
+`index.html` is the single source for header and footer markup. The SEO build
+extracts that markup from the Vite output and localizes it using the existing
+typed translation dictionary. TypeScript transpilation happens only at build
+time, retaining Node 20 compatibility without a second translation dictionary.
+Static content and the app share `app.css` and its appearance tokens.
+
+Static pages remain readable and linked without JavaScript. Their native
+language menu is enabled by `public/content-shell.js`; full-name language links
+provide the no-JavaScript fallback. The small module preserves the chosen theme
+and locale, navigates to the matching translated path, and synchronizes the
+language menu when browser history restores a page. App project state stays
+local; content navigation never copies script text into URLs.
 
 ## Network and Privacy
 

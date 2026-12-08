@@ -105,11 +105,11 @@ function renderApp() {
   if (window.location.hash.startsWith('#/')) return;
   
   if (state.viewMode !== currentViewMode || !currentViewInstance || langChanged) {
+    // Unmount may flush edits and notify the store again.
+    currentViewMode = state.viewMode;
     if (currentViewInstance) {
       currentViewInstance.unmount();
     }
-    
-    currentViewMode = state.viewMode;
     
     if (currentViewMode === 'presentation' || currentViewMode === 'preview') {
       // Hide shell header/footer during presentation
@@ -182,7 +182,10 @@ function renderContentPage(page: string, moveFocus = true) {
       link.rel = 'noopener noreferrer';
     });
     if (page === 'unterstuetzung') {
-      appDiv.querySelector('.markdown-body a[href^="https://buymeacoffee.com/"]')?.classList.add('support-cta');
+      const coffeeLink = appDiv.querySelector('.markdown-body a[href="https://buymeacoffee.com/Haake"]');
+      coffeeLink?.classList.add('support-cta');
+      const coffeeIcon = shellFooter?.querySelector('.support-link svg');
+      if (coffeeIcon) coffeeLink?.prepend(coffeeIcon.cloneNode(true));
     }
   } else {
     appDiv.innerHTML = `

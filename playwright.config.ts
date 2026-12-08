@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const stageBaseURL = process.env.STAGE_BASE_URL;
+const stageBaseURL = process.env.STAGE_BASE_URL?.trim() || undefined;
 
 export default defineConfig({
   testDir: './tests',

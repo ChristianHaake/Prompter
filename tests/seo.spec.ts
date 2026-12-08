@@ -2,7 +2,33 @@ import { test, expect } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
 
-test('public content is complete HTML without JavaScript', async ({ page, request }) => {
+test('static routes retain the shared localized shell without JavaScript', async ({ page }) => {
+  for (const locale of ['de', 'en', 'fr', 'es', 'nl']) {
+    const prefix = locale === 'de' ? '' : `/${locale}`;
+    for (const route of ['hilfe', 'kontakt', 'unterstuetzung']) {
+      await page.goto(`${prefix}/${route}/`);
+      await expect(page.locator('.app-header .brand')).toHaveAttribute('href', '/');
+      await expect(page.locator('#lang-select')).toHaveValue(locale);
+      await expect(page.locator('#lang-select option')).toHaveText([
+        'Deutsch', 'English', 'Français', 'Español', 'Nederlands',
+      ]);
+      for (const target of ['hilfe', 'beispiele', 'ueber', 'agb', 'impressum', 'datenschutz', 'kontakt', 'unterstuetzung']) {
+        await expect(page.locator(`.footer-nav a[href="${prefix}/${target}/"]`)).toHaveCount(1);
+      }
+      await expect(page.locator('.more-apps-link')).toHaveAttribute('target', '_blank');
+      await expect(page.locator('.support-link svg')).toHaveAttribute('aria-hidden', 'true');
+      await expect(page.locator('.github-link')).toHaveAttribute('aria-label', /Prompter.*GitHub/);
+      await expect(page.locator('.footer-attribution')).toHaveAttribute('href', 'https://haak3.de/');
+      await expect(page.locator('.seo-languages a')).toHaveCount(5);
+      if (route === 'unterstuetzung') {
+        await expect(page.locator('article .support-cta svg')).toHaveAttribute('aria-hidden', 'true');
+        await expect(page.locator('article .support-cta')).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+    }
+  }
+});
+
+test('public content is complete HTML without JavaScript', async ({ page }) => {
   for (const [path, lang, heading] of [
     ['/hilfe/', 'de', 'Hilfe'],
     ['/en/hilfe/', 'en', 'Help'],
@@ -34,12 +60,12 @@ test('public content is complete HTML without JavaScript', async ({ page, reques
     }
   }
 
-  const robots = await request.get('/robots.txt');
-  expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Sitemap: https://prompter.haak3.de/sitemap.xml');
-  const sitemap = await request.get('/sitemap.xml');
-  expect(sitemap.status()).toBe(200);
-  const xml = await sitemap.text();
+  const robots = await page.goto('/robots.txt');
+  expect(robots!.status()).toBe(200);
+  expect(await robots!.text()).toContain('Sitemap: https://prompter.haak3.de/sitemap.xml');
+  const sitemap = await page.goto('/sitemap.xml');
+  expect(sitemap!.status()).toBe(200);
+  const xml = await sitemap!.text();
   expect(xml).toContain('https://prompter.haak3.de/hilfe/');
   expect(xml).toContain('https://prompter.haak3.de/en/hilfe/');
   expect(xml).not.toContain('https://prompter.haak3.de/agb/');
@@ -64,7 +90,7 @@ test('unapproved terms remain accessible but are not indexable', async ({ page }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
 
-test('contact pages are published per language and legal translations stay linked to the German original', async ({ page, request }) => {
+test('contact pages are published per language and legal translations stay linked to the German original', async ({ page }) => {
   for (const [path, lang, heading] of [
     ['/kontakt/', 'de', 'Kontakt'],
     ['/en/kontakt/', 'en', 'Contact'],
@@ -89,7 +115,9 @@ test('contact pages are published per language and legal translations stay linke
       .toHaveAttribute('href', `https://prompter.haak3.de${path}`);
   }
 
-  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const sitemapResponse = await page.goto('/sitemap.xml');
+  expect(sitemapResponse?.status()).toBe(200);
+  const sitemap = await sitemapResponse!.text();
   expect(sitemap).toContain('https://prompter.haak3.de/kontakt/');
   expect(sitemap).toContain('https://prompter.haak3.de/nl/kontakt/');
 

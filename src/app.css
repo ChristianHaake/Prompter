@@ -161,7 +161,7 @@ main {
 
 .eyebrow,
 .panel-kicker {
-  color: var(--accent);
+  color: var(--link);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -285,14 +285,15 @@ main {
 .text-input {
   flex: 1;
   width: 100%;
-  resize: none;
+  min-height: 320px;
+  resize: vertical;
   font-size: 1.1rem;
   line-height: 1.6;
   padding: 24px;
   border: none;
   background-color: transparent;
   color: var(--text-main);
-  outline: none;
+  outline-offset: -3px;
 }
 
 .action-bar {
@@ -331,7 +332,7 @@ main {
   min-height: 44px;
   min-width: 168px;
   padding: 0 22px;
-  border: 1px solid #cfd5dd;
+  border: 1px solid var(--control-border);
   border-radius: 16px;
   color: var(--text-main);
   background: var(--panel-bg);
@@ -341,8 +342,8 @@ main {
 }
 
 .floating-pill:hover {
-  border-color: #9da7b5;
-  background: #f8fafc;
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
 }
 
 .floating-pill--primary {
@@ -358,11 +359,6 @@ main {
   background: var(--accent-dark);
 }
 
-.floating-pill--danger {
-  color: var(--text-main);
-  border-color: #d0d5dd;
-}
-
 .stats {
   color: var(--text-muted);
   font-size: 0.88rem;
@@ -375,8 +371,8 @@ main {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   font-size: 0.95rem;
   font-weight: 650;
@@ -401,14 +397,14 @@ main {
 
 .button--secondary {
   color: var(--text-main);
-  background: white;
-  border-color: #cfd5dd;
+  background: var(--surface);
+  border-color: var(--control-border);
   box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
 }
 
 .button--secondary:hover {
-  border-color: #9da7b5;
-  background: #f8fafc;
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
 }
 
 .button--full {
@@ -416,7 +412,6 @@ main {
 }
 
 .button--compact {
-  height: 36px;
   font-size: 0.85rem;
 }
 
@@ -426,14 +421,14 @@ main {
   width: 44px;
   height: 44px;
   place-items: center;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--control-border);
   border-radius: 11px;
-  background: white;
+  background: var(--surface);
 }
 
 .icon-button:hover {
-  border-color: #aeb6c2;
-  background: #f8fafc;
+  border-color: var(--control-border);
+  background: var(--surface-subtle);
 }
 
 /* Form Fields */
@@ -467,7 +462,7 @@ main {
 }
 
 .field-label {
-  color: #344054;
+  color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 750;
 }
@@ -475,12 +470,12 @@ main {
 .field input,
 .field select {
   width: 100%;
-  border: 1px solid #cfd5dd;
+  border: 1px solid var(--control-border);
   border-radius: 10px;
   color: var(--text-main);
   background: var(--panel-bg);
   transition: border-color 140ms ease, box-shadow 140ms ease;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
 }
 
@@ -490,7 +485,6 @@ main {
 
 .field--compact input,
 .field--compact select {
-  min-height: 38px;
   padding: 0 10px;
   font-size: 0.9rem;
 }
@@ -501,11 +495,18 @@ main {
 
 .field input:hover,
 .field select:hover {
-  border-color: #9da7b5;
+  border-color: var(--control-border);
 }
 
 .field input[type="range"] {
+  height: 44px;
   padding: 0;
+}
+
+/* WebKit's native select ignores min-height; keep its actual hit area 44px. */
+.field select,
+.preview-settings select {
+  height: 44px;
 }
 
 .duration-control {
@@ -527,7 +528,6 @@ main {
 
 .timer-preset-button {
   min-width: 0;
-  height: 38px;
   padding: 0 8px;
   border-radius: 12px;
   font-variant-numeric: tabular-nums;
@@ -551,7 +551,6 @@ main {
 }
 
 .duration-custom input {
-  min-height: 38px;
   padding: 0 10px;
   font-size: 0.9rem;
 }
@@ -588,7 +587,7 @@ main {
   padding: 10px 12px;
   border: 1px solid var(--border-soft);
   border-radius: 8px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
 }
 
 .undo-banner {
@@ -610,11 +609,11 @@ main {
   min-height: 44px;
   padding: 0 10px 0 16px;
   border-radius: 16px;
-  max-width: min(100%, 360px);
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 
 .undo-banner--floating .button {
-  height: 34px;
   border-radius: 12px;
 }
 
@@ -629,6 +628,7 @@ main {
 }
 
 .shortcuts-panel summary {
+  min-height: 44px;
   padding: 10px 12px;
   color: var(--text-main);
   font-size: 0.86rem;
@@ -730,7 +730,7 @@ main {
 
 .segmented-field legend {
   margin-bottom: 7px;
-  color: #344054;
+  color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 750;
 }
@@ -740,9 +740,9 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
-  border: 1px solid #cfd5dd;
+  border: 1px solid var(--control-border);
   border-radius: 11px;
-  background: #eef1f5;
+  background: var(--surface-subtle);
 }
 
 .segmented-control label {
@@ -757,7 +757,7 @@ main {
 
 .segmented-control span {
   display: grid;
-  min-height: 40px;
+  min-height: 44px;
   place-items: center;
   border-radius: 8px;
   color: var(--text-muted);
@@ -767,13 +767,13 @@ main {
 }
 
 .segmented-control input:checked + span {
-  color: var(--accent);
-  background: white;
+  color: var(--link);
+  background: var(--surface);
   box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
 }
 
 .segmented-control input:focus-visible + span {
-  outline: 3px solid rgb(36 93 204 / 28%);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -819,7 +819,7 @@ main {
 
 .preview-settings input,
 .preview-settings select {
-  min-height: 34px;
+  min-height: 44px;
   border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 6px;
   color: white;
@@ -927,6 +927,7 @@ main {
 
 .prompter-theme--light .presentation-header .button--secondary,
 .prompter-theme--light .presentation-controls .icon-button,
+.prompter-theme--light .section-controls .icon-button,
 .prompter-theme--light .presentation-footer__actions > .icon-button {
   color: #111827;
   background: rgb(255 255 255 / 78%);
@@ -1179,9 +1180,10 @@ main {
   box-shadow: 0 1px 0 rgb(36 33 30 / 18%);
 }
 
-.github-link:hover,
 .support-link:hover {
-  background: var(--primary-soft);
+  color: var(--on-brand);
+  background: var(--brand);
+  text-decoration: underline;
 }
 
 .github-link:hover {
@@ -1190,7 +1192,6 @@ main {
 
 :root[data-theme="dark"] .app-header,
 :root[data-theme="dark"] .app-footer,
-:root[data-theme="dark"] .button--secondary,
 :root[data-theme="dark"] .icon-button,
 :root[data-theme="dark"] .github-link,
 :root[data-theme="dark"] .pitch-history__item {
@@ -1241,7 +1242,7 @@ main {
   align-items: center;
   gap: 8px;
   margin-bottom: 24px;
-  color: var(--accent);
+  color: var(--link);
   text-decoration: none;
   font-weight: 600;
 }
@@ -1269,7 +1270,7 @@ main {
 }
 
 .markdown-body a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
 }
 
@@ -1354,8 +1355,8 @@ main {
   }
 
   .brand__logo {
-    width: 142px;
-    height: 56px;
+    width: 120px;
+    height: 44px;
   }
 
   .brand {
@@ -1377,15 +1378,50 @@ main {
   }
 
   .intro {
-    padding: 20px 0 12px;
+    padding: 16px 0 8px;
+  }
+
+  .intro .eyebrow {
+    display: none;
   }
 
   .intro h1 {
-    letter-spacing: 0;
+    margin: 0 0 8px;
+    font-size: 1.65rem;
+    line-height: 1.1;
+  }
+
+  .intro p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .workspace {
+    margin-top: 16px;
+    gap: 20px;
   }
 
   .preview-panel__content {
-    min-height: min(48dvh, 440px);
+    min-height: 0;
+  }
+
+  .text-input {
+    flex: none;
+    min-height: 280px;
+    height: 40dvh;
+    padding: 16px;
+  }
+
+  .field input,
+  .field select,
+  .preview-settings input,
+  .preview-settings select {
+    font-size: 1rem;
+  }
+
+  .action-bar {
+    gap: 8px 16px;
+    padding: 12px 14px;
   }
 
   .editor-floating-actions {
@@ -1394,12 +1430,31 @@ main {
 
   .editor-floating-actions__row {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     width: 100%;
+  }
+
+  .editor-floating-actions__row:first-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .floating-pill {
+    min-width: 0;
+    height: auto;
+    padding: 8px 6px;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
   }
 
   .floating-pill,
   .undo-banner--floating {
     width: 100%;
+  }
+
+  .undo-banner--floating {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
   }
 
   .settings-grid {
@@ -1574,6 +1629,45 @@ main {
   display: none;
 }
 
+/* Shared content actions for app routes and generated pages. */
+.markdown-body .support-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  color: var(--on-brand);
+  background: var(--brand);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.markdown-body .support-cta:hover {
+  text-decoration: underline;
+}
+
+.markdown-body .support-cta svg {
+  flex: 0 0 20px;
+}
+
+.markdown-body a[href^="https://www.linkedin.com/"],
+.markdown-body a[href^="https://www.instagram.com/"],
+.markdown-body a[href^="https://www.threads.com/"],
+.markdown-body a[href^="https://haak3.atlassian.net/"] {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+}
+
 /* --- Kontaktseite: dekorative Plattform-Icons --- */
 .markdown-body a[href*="linkedin.com"]::before,
 .markdown-body a[href*="instagram.com"]::before,
@@ -1581,6 +1675,7 @@ main {
 .markdown-body a[href*="atlassian.net"]::before {
   content: '';
   display: inline-block;
+  flex: 0 0 18px;
   width: 18px;
   height: 18px;
   margin-right: 8px;

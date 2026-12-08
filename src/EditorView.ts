@@ -106,6 +106,7 @@ export class EditorView {
   }
 
   public unmount() {
+    this.commitActiveNumber();
     this.flushPendingTextUpdate();
     if (this.unsubscribe) {
       this.unsubscribe();
@@ -398,13 +399,13 @@ export class EditorView {
       this.titleInput.value = this.currentProject.title;
     }
     this.textPanelTitleEl.textContent = this.getTextPanelTitle();
-    if (activeElement !== this.durationInput || this.durationInput.value !== String(this.currentProject.targetDurationSeconds / 60)) {
+    if (activeElement !== this.durationInput) {
       this.durationInput.value = String(this.currentProject.targetDurationSeconds / 60);
     }
-    if (activeElement !== this.fontSizeInput || this.fontSizeInput.value !== String(this.currentProject.fontSize)) {
+    if (activeElement !== this.fontSizeInput) {
       this.fontSizeInput.value = String(this.currentProject.fontSize);
     }
-    if (activeElement !== this.lineHeightInput || this.lineHeightInput.value !== String(this.currentProject.lineHeight)) {
+    if (activeElement !== this.lineHeightInput) {
       this.lineHeightInput.value = String(this.currentProject.lineHeight);
     }
     if (activeElement !== this.fontFamilySelect || this.fontFamilySelect.value !== this.currentProject.fontFamily) {
@@ -561,15 +562,6 @@ export class EditorView {
       store.updateProject({ title: (target as HTMLInputElement).value });
     } else if (target.id === 'project-text') {
       this.scheduleTextUpdate((target as HTMLTextAreaElement).value);
-    } else if (target.id === 'project-duration') {
-      const mins = parseFloat((target as HTMLInputElement).value) || 1;
-      store.updateProject({ targetDurationSeconds: mins * 60 });
-    } else if (target.id === 'project-fontsize') {
-      const size = parseInt((target as HTMLInputElement).value, 10) || 48;
-      store.updateProject({ fontSize: size });
-    } else if (target.id === 'project-lineheight') {
-      const lineHeight = parseFloat((target as HTMLInputElement).value) || 1.5;
-      store.updateProject({ lineHeight });
     } else if (target.id === 'project-fontfamily') {
       store.updateProject({ fontFamily: (target as HTMLSelectElement).value as PrompterProject['fontFamily'] });
     } else if (target.id === 'project-theme') {
@@ -588,7 +580,34 @@ export class EditorView {
     }
   };
 
+  private handleNumberChange = (event: Event) => {
+    this.commitNumber(event.target as HTMLInputElement);
+  };
+
+  private commitNumber(input: HTMLInputElement) {
+    if (input.type !== 'number') return;
+    const value = Number.parseFloat(input.value);
+    const project = store.getState().project;
+    const finite = Number.isFinite(value);
+    if (input === this.durationInput) {
+      if (finite && value * 60 !== project.targetDurationSeconds) store.updateProject({ targetDurationSeconds: value * 60 });
+      input.value = String(store.getState().project.targetDurationSeconds / 60);
+    } else if (input === this.fontSizeInput) {
+      if (finite && value !== project.fontSize) store.updateProject({ fontSize: value });
+      input.value = String(store.getState().project.fontSize);
+    } else if (input === this.lineHeightInput) {
+      if (finite && value !== project.lineHeight) store.updateProject({ lineHeight: value });
+      input.value = String(store.getState().project.lineHeight);
+    }
+  };
+
+  private commitActiveNumber() {
+    const active = document.activeElement;
+    if (active instanceof HTMLInputElement && this.container.contains(active)) this.commitNumber(active);
+  }
+
   private handlePresent = () => {
+    this.commitActiveNumber();
     this.flushPendingTextUpdate();
     store.setViewMode('presentation');
   };
@@ -697,6 +716,7 @@ export class EditorView {
 
       const result = store.importProject(content);
       if (result.ok) {
+        this.clearPendingTextUpdate();
         this.fileInput.value = '';
       } else {
         alert(importErrorMessage(result));
@@ -722,11 +742,15 @@ export class EditorView {
     window.scrollTo(0, 0);
   };
 
-  private handlePageHide = () => this.flushPendingTextUpdate();
+  private handlePageHide = () => {
+    this.commitActiveNumber();
+    this.flushPendingTextUpdate();
+  };
 
   private attachEventListeners() {
     window.addEventListener('pagehide', this.handlePageHide);
     this.container.addEventListener('input', this.handleInput);
+    this.container.addEventListener('change', this.handleNumberChange);
     this.container.addEventListener('click', this.handleClick);
     this.previewBtn.addEventListener('click', this.handlePreview);
     this.presentBtn.addEventListener('click', this.handlePresent);
@@ -739,6 +763,7 @@ export class EditorView {
   private removeEventListeners() {
     window.removeEventListener('pagehide', this.handlePageHide);
     this.container.removeEventListener('input', this.handleInput);
+    this.container.removeEventListener('change', this.handleNumberChange);
     this.container.removeEventListener('click', this.handleClick);
     if (this.presentBtn) {
       this.previewBtn.removeEventListener('click', this.handlePreview);

@@ -1,36 +1,8 @@
 .seo-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-.seo-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid #d5d8df; }
-.seo-header img { width: 44px; height: 44px; object-fit: contain; }
-.seo-header nav, .seo-footer nav, .seo-languages { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
-.seo-header a, .seo-footer a, .seo-languages a, .seo-related a { color: #17418f; }
-.seo-languages { margin: 0 0 1.5rem; font-size: .9rem; }
-.seo-languages [aria-current="page"] { font-weight: 700; text-decoration: none; color: inherit; }
 .seo-page .markdown-body { max-width: 72ch; }
 .seo-page .markdown-body h1 { line-height: 1.15; }
-.seo-page .markdown-body blockquote { border-left: 4px solid #245dcc; padding-left: 1rem; margin-left: 0; }
-.seo-related { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #d5d8df; }
-.seo-footer { padding: 1.5rem 1.25rem; border-top: 1px solid #d5d8df; }
-@media (max-width: 600px) { .seo-header { align-items: flex-start; flex-direction: column; } }
-.seo-page .markdown-body a[href*="linkedin.com"]::before,
-.seo-page .markdown-body a[href*="instagram.com"]::before,
-.seo-page .markdown-body a[href*="threads.com"]::before,
-.seo-page .markdown-body a[href*="atlassian.net"]::before {
-  content: '';
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  margin-right: 8px;
-  vertical-align: -3px;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-}
-.seo-page .markdown-body a[href*="linkedin.com"]::before { -webkit-mask-image: url('/icons/linkedin.svg'); mask-image: url('/icons/linkedin.svg'); }
-.seo-page .markdown-body a[href*="instagram.com"]::before { -webkit-mask-image: url('/icons/instagram.svg'); mask-image: url('/icons/instagram.svg'); }
-.seo-page .markdown-body a[href*="threads.com"]::before { -webkit-mask-image: url('/icons/threads.svg'); mask-image: url('/icons/threads.svg'); }
-.seo-page .markdown-body a[href*="atlassian.net"]::before { -webkit-mask-image: url('/icons/feedback.svg'); mask-image: url('/icons/feedback.svg'); }
+.seo-page .markdown-body blockquote { border-left: 4px solid var(--primary); padding-left: 1rem; margin-left: 0; }
+.seo-related, .seo-languages { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.seo-related { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-soft); }
+.seo-related a, .seo-languages a { display: inline-flex; min-height: 44px; align-items: center; color: var(--link); }
 .seo-page .markdown-body img { max-width: 100%; height: auto; }

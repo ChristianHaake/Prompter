@@ -70,7 +70,7 @@ describe('Store persistence and imports', () => {
       title: DEFAULT_PROJECT.title,
       text: DEFAULT_PROJECT.text,
       targetDurationSeconds: DEFAULT_PROJECT.targetDurationSeconds,
-      manualSpeed: 1,
+      manualSpeed: 5,
     }));
 
     const restored = new Store(storage);
@@ -90,6 +90,15 @@ describe('Store persistence and imports', () => {
     const restored = new Store(storage);
 
     expect(restored.getState().project.manualSpeed).toBe(DEFAULT_PROJECT.manualSpeed);
+  });
+
+  test('keeps intentional speed settings in restored and imported projects', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(STORAGE_KEY, validProject({ manualSpeed: 5 }));
+    expect(new Store(storage).getState().project.manualSpeed).toBe(5);
+    expect(DEFAULT_PROJECT.manualSpeed).toBe(1);
+    const result = validateProjectImport(validProject({ manualSpeed: 2 }));
+    expect(result.ok && result.project.manualSpeed).toBe(2);
   });
 
   test('rejects invalid imports without replacing current work', () => {

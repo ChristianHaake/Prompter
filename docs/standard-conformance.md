@@ -5,11 +5,20 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-12-07` (redesign completed for Stage: contact page,
-public app directory link, AI translation notice, collapsible settings groups;
-release checks remain open)
+Last reviewed: `2026-12-08` (local audit corrections: shared app/content shell,
+contrast, touch targets, mobile editing and runtime; Stage is unchanged and
+manual release checks remain open)
 
 ## App-Specific Decisions
+
+- Audit corrections on 2026-12-08 unify the app and static content shell using
+  `index.html` as their shared markup source. Both render paths use the same
+  style rules, full-name language menu, required footer links, accessible
+  repository name, and coffee/profile targets. The no-JavaScript content path
+  retains full-name language links as progressive enhancement fallback.
+- Central editor controls use 44px targets. Mobile editing retains at least
+  280px text height and compact action rows. Dark-mode hover, input boundaries
+  and content links use semantic contrast tokens, verified by browser tests.
 
 - Prompter remains a Vanilla TypeScript app. The workflow is small enough that a
   framework would add more surface than value.
