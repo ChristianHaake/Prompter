@@ -89,3 +89,11 @@ lieferte für eine tatsächliche 44px-Fläche `43.999996185302734`. Die Messwert
 werden nun vor dem Vergleich auf zwei Dezimalstellen gerundet. Die geforderte
 Bedienfläche bleibt 44px; der vollständige CI-Lauf wird mit der korrigierten
 Messung erneut ausgeführt. Das aktuelle Gesamtergebnis steht im verlinkten PR.
+
+Die Linux-Stage-Installation hing auf Ubuntu 26 an einem regionalen
+Ubuntu-Paketspiegel, bevor Anwendungstests beginnen konnten. Der CI-Runner ist
+deshalb auf Ubuntu 24.04 festgelegt; die Browser-Installation hat ein Limit von
+zehn Minuten. Systemabhängigkeiten und alle vier Browserprojekte bleiben Teil
+des vollständigen Gates. Diese Infrastrukturänderung verändert keine
+deployten App-Dateien. Die Ergebnisse der erneuten PR- und Stage-Läufe stehen
+ebenfalls im PR.

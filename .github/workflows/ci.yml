@@ -15,7 +15,7 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     
     steps:
     - uses: actions/checkout@v4
@@ -30,6 +30,7 @@ jobs:
       run: npm ci
       
     - name: Install Playwright browsers
+      timeout-minutes: 10
       run: npx playwright install --with-deps chromium firefox webkit
 
     - name: Run verification gate
