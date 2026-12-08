@@ -500,7 +500,7 @@ test('opening the local example requires confirmation and preserves a cancelled 
   await expect(page.locator('#project-text')).toContainText('Photosynthese');
 });
 
-test('export and sanitized presentation work under production CSP', async ({ page }) => {
+test('export and sanitized presentation work under production CSP', async ({ page, browserName }) => {
   const cspErrors: string[] = [];
   page.on('console', message => {
     const text = message.text();
@@ -528,7 +528,11 @@ test('export and sanitized presentation work under production CSP', async ({ pag
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#btn-export').click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('Runtime - Audit- File-.prompter');
+  // Linux WebKit reports spaces as underscores in the suggested download name.
+  const expectedFilename = browserName === 'webkit' && process.platform === 'linux'
+    ? 'Runtime_-_Audit-_File-.prompter'
+    : 'Runtime - Audit- File-.prompter';
+  expect(download.suggestedFilename()).toBe(expectedFilename);
 
   const path = await download.path();
   expect(path).toBeTruthy();
