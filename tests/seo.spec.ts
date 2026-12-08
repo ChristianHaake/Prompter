@@ -28,7 +28,7 @@ test('static routes retain the shared localized shell without JavaScript', async
   }
 });
 
-test('public content is complete HTML without JavaScript', async ({ page, request }) => {
+test('public content is complete HTML without JavaScript', async ({ page }) => {
   for (const [path, lang, heading] of [
     ['/hilfe/', 'de', 'Hilfe'],
     ['/en/hilfe/', 'en', 'Help'],
@@ -60,12 +60,12 @@ test('public content is complete HTML without JavaScript', async ({ page, reques
     }
   }
 
-  const robots = await request.get('/robots.txt');
-  expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Sitemap: https://prompter.haak3.de/sitemap.xml');
-  const sitemap = await request.get('/sitemap.xml');
-  expect(sitemap.status()).toBe(200);
-  const xml = await sitemap.text();
+  const robots = await page.goto('/robots.txt');
+  expect(robots!.status()).toBe(200);
+  expect(await robots!.text()).toContain('Sitemap: https://prompter.haak3.de/sitemap.xml');
+  const sitemap = await page.goto('/sitemap.xml');
+  expect(sitemap!.status()).toBe(200);
+  const xml = await sitemap!.text();
   expect(xml).toContain('https://prompter.haak3.de/hilfe/');
   expect(xml).toContain('https://prompter.haak3.de/en/hilfe/');
   expect(xml).not.toContain('https://prompter.haak3.de/agb/');
@@ -90,7 +90,7 @@ test('unapproved terms remain accessible but are not indexable', async ({ page }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
 
-test('contact pages are published per language and legal translations stay linked to the German original', async ({ page, request }) => {
+test('contact pages are published per language and legal translations stay linked to the German original', async ({ page }) => {
   for (const [path, lang, heading] of [
     ['/kontakt/', 'de', 'Kontakt'],
     ['/en/kontakt/', 'en', 'Contact'],
@@ -115,7 +115,9 @@ test('contact pages are published per language and legal translations stay linke
       .toHaveAttribute('href', `https://prompter.haak3.de${path}`);
   }
 
-  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const sitemapResponse = await page.goto('/sitemap.xml');
+  expect(sitemapResponse?.status()).toBe(200);
+  const sitemap = await sitemapResponse!.text();
   expect(sitemap).toContain('https://prompter.haak3.de/kontakt/');
   expect(sitemap).toContain('https://prompter.haak3.de/nl/kontakt/');
 

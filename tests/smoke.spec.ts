@@ -144,21 +144,29 @@ test('pending editor text is saved on immediate navigation', async ({ page }) =>
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
   await page.locator('#project-text').fill('Latest words before leaving');
   await expect(page.locator('#save-status')).toContainText('Noch nicht gespeichert');
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('#project-text')).toBeVisible();
   await expect(page.locator('#project-text')).toHaveValue('Latest words before leaving');
 });
 
-test('PWA manifest and service worker are available in production preview', async ({ request }) => {
-  const manifestResponse = await request.get('/manifest.webmanifest');
-  expect(manifestResponse.ok()).toBe(true);
-  const manifest = await manifestResponse.json();
+test('PWA manifest and service worker are available in production preview', async ({ page }) => {
+  await page.goto('/');
+  // Use the browser's network stack: the separate Node HTTP fixture can be
+  // challenged by the Stage host even when browser visitors have access.
+  const [manifestResponse, swResponse] = await page.evaluate(async () =>
+    Promise.all(['/manifest.webmanifest', '/sw.js'].map(async path => {
+      const response = await fetch(path);
+      return { status: response.status, text: await response.text() };
+    })),
+  );
+  expect(manifestResponse.status).toBe(200);
+  const manifest = JSON.parse(manifestResponse.text);
   expect(manifest.name).toBe('Prompter');
   expect(manifest.display).toBe('standalone');
   expect(manifest.icons.some((icon: { purpose?: string }) => icon.purpose === 'maskable')).toBe(true);
 
-  const swResponse = await request.get('/sw.js');
-  expect(swResponse.ok()).toBe(true);
-  const serviceWorkerText = await swResponse.text();
+  expect(swResponse.status).toBe(200);
+  const serviceWorkerText = swResponse.text;
   expect(serviceWorkerText).toContain('precacheAndRoute');
   expect(serviceWorkerText).toContain('logo.png');
   expect(serviceWorkerText).not.toContain('icons.svg');
@@ -402,7 +410,8 @@ test('undo restores reset draft and cleared pitch history', async ({ page }) => 
       }),
     );
   });
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('#project-text')).toBeVisible();
   await page.locator('#btn-clear-pitch-history').click();
   await page.locator('#btn-undo-last-action').click();
   await expect(page.locator('.pitch-history')).toContainText('Abgeschlossen');
@@ -429,7 +438,8 @@ test('language switch updates visible and accessible shell text', async ({ page 
   await expect(page.locator('#lang-select')).toHaveAccessibleName('Language');
   await expect(page.locator('#lang-select')).toHaveValue('en');
   await expect(page.locator('#btn-present')).toContainText('Present');
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('#project-text')).toBeVisible();
   if (test.info().project.name === 'webkit') await page.locator('.skip-link').focus();
   else await page.keyboard.press('Tab');
   await expect(page.locator('.skip-link')).toBeFocused();
@@ -488,8 +498,8 @@ test('export and sanitized presentation work under production CSP', async ({ pag
     // Cloudflare can add a report-only policy to the Stage response. Those
     // messages are only logged and do not block a script, so they are not
     // violations of the enforced policy.
-    const isReportOnly = text.startsWith('[Report Only]') || /policy is report-only/i.test(text);
-    if (!isReportOnly && /Content Security Policy|violates|Refused/.test(text)) {
+    const isReportOnly = text.startsWith('[Report Only]') || /policy is report-only|Content-Security-Policy \(Report-Only\)/i.test(text);
+    if (!isReportOnly && /Content[- ]Security[- ]Policy|violates|Refused/.test(text)) {
       cspErrors.push(text);
     }
   });
@@ -544,7 +554,7 @@ test('export and sanitized presentation work under production CSP', async ({ pag
     const challengeScripts = inlineScripts.filter(script => script.startsWith('window.__CF$cv$params='));
     expect(inlineScripts).toEqual(challengeScripts);
     const blockedChallengeErrors = cspErrors.filter(error =>
-      /Executing inline script violates.*Content Security Policy|Refused to execute a script because its hash/.test(error));
+      /Executing inline script violates.*Content Security Policy|Refused to execute a script because its hash|Content-Security-Policy:.*blocked an inline script \(script-src(?:-elem)?\)/.test(error));
     expect(cspErrors).toEqual(blockedChallengeErrors);
     expect(blockedChallengeErrors).toHaveLength(challengeScripts.length);
   } else {

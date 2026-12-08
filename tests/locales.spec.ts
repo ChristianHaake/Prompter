@@ -74,7 +74,10 @@ for (const [language, expected] of Object.entries(locales)) {
     await page.locator('#project-title').fill(`Locale ${language}`);
     await page.locator('#project-text').fill(`# Locale ${language}\n\nA persistent draft.`);
     await expect(page.locator('#save-status')).toHaveText(expected.saved);
-    await page.reload();
+    // Firefox can leave Playwright waiting for load after the editor is ready.
+    // Persisted field assertions below establish actual editor readiness.
+    await page.reload({ waitUntil: 'commit' });
+    await expect(page.locator('#project-text')).toBeVisible();
     await expect(page.locator('#lang-select')).toHaveValue(language);
     await expect(page.locator('#project-text')).toHaveValue(`# Locale ${language}\n\nA persistent draft.`);
 

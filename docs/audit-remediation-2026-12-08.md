@@ -97,3 +97,19 @@ zehn Minuten. Systemabhängigkeiten und alle vier Browserprojekte bleiben Teil
 des vollständigen Gates. Diese Infrastrukturänderung verändert keine
 deployten App-Dateien. Die Ergebnisse der erneuten PR- und Stage-Läufe stehen
 ebenfalls im PR.
+
+
+Der erste ausgeführte Linux-Stage-Lauf zeigte zusätzlich Unterschiede des
+Testclients: separate Node-HTTP-Abfragen wurden vom Hoster mit HTTP 403
+beantwortet, während Browsernavigationen funktionierten. Ressourcenprüfungen
+verwenden deshalb nun die Browser-Navigation beziehungsweise Browser-Fetch und
+verlangen weiter HTTP 200 und alle bisherigen Inhalte. Die CSP-Prüfung erkennt
+auch die beobachtete Firefox-Meldung für blockierte Inline-Skripte; unbekannte
+Skripte und zusätzliche CSP-Verletzungen bleiben Fehler.
+
+Firefox-Traces zeigten bei Reload vollständig geladene App-Ressourcen und
+korrekt wiederhergestellte Editoren, während Playwright weiter auf `load`
+wartete. Reload-Prüfungen warten nun auf den Navigations-Commit und prüfen dann
+die tatsächliche Editor-Bereitschaft sowie dieselben gespeicherten Werte und
+Sprachen. Es werden keine Sicherheitsregeln gelockert und keine zusätzlichen
+Tests übersprungen.

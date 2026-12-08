@@ -123,7 +123,8 @@ test('number editing preserves intermediate keystrokes and commits on leaving th
   await duration.pressSequentially('0.5');
   await duration.press('Tab');
   await expect(duration).toHaveValue('0.5');
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('#project-text')).toBeVisible();
   await expect(page.locator('#project-fontsize')).toHaveValue('80');
   await expect(page.locator('#project-lineheight')).toHaveValue('1.8');
   await expect(page.locator('#project-duration')).toHaveValue('0.5');
@@ -186,7 +187,8 @@ test('reload preserves a valid number even while the field is still focused', as
   await page.goto('/');
   await openSettings(page);
   await page.locator('#project-fontsize').fill('96');
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('#project-text')).toBeVisible();
   await expect(page.locator('#project-fontsize')).toHaveValue('96');
 });
 

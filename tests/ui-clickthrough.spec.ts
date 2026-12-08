@@ -88,7 +88,8 @@ test('click path: shell, editor and every settings control', async ({ page }) =>
   await chooseSegment(page, 'countdown', 'false');
 
   // Settings survive a reload.
-  await page.reload();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('#project-text')).toBeVisible();
   await expect(page.locator('#project-title')).toHaveValue('Klick-Test Referat');
   await expect(page.locator('#project-duration')).toHaveValue('1.5');
   await expect(page.locator('#project-fontsize')).toHaveValue('64');
