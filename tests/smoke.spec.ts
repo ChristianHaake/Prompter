@@ -1,3 +1,4 @@
+import { reloadEditor } from './reloadEditor';
 import { readFile } from 'node:fs/promises';
 import { test, expect, type Page } from '@playwright/test';
 
@@ -144,8 +145,7 @@ test('pending editor text is saved on immediate navigation', async ({ page }) =>
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
   await page.locator('#project-text').fill('Latest words before leaving');
   await expect(page.locator('#save-status')).toContainText('Noch nicht gespeichert');
-  await page.reload({ waitUntil: 'commit' });
-  await expect(page.locator('#project-text')).toBeVisible();
+  await reloadEditor(page);
   await expect(page.locator('#project-text')).toHaveValue('Latest words before leaving');
 });
 
@@ -410,8 +410,7 @@ test('undo restores reset draft and cleared pitch history', async ({ page }) => 
       }),
     );
   });
-  await page.reload({ waitUntil: 'commit' });
-  await expect(page.locator('#project-text')).toBeVisible();
+  await reloadEditor(page);
   await page.locator('#btn-clear-pitch-history').click();
   await page.locator('#btn-undo-last-action').click();
   await expect(page.locator('.pitch-history')).toContainText('Abgeschlossen');
@@ -438,8 +437,7 @@ test('language switch updates visible and accessible shell text', async ({ page 
   await expect(page.locator('#lang-select')).toHaveAccessibleName('Language');
   await expect(page.locator('#lang-select')).toHaveValue('en');
   await expect(page.locator('#btn-present')).toContainText('Present');
-  await page.reload({ waitUntil: 'commit' });
-  await expect(page.locator('#project-text')).toBeVisible();
+  await reloadEditor(page);
   if (test.info().project.name === 'webkit') await page.locator('.skip-link').focus();
   else await page.keyboard.press('Tab');
   await expect(page.locator('.skip-link')).toBeFocused();

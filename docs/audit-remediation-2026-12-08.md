@@ -113,3 +113,12 @@ wartete. Reload-Prüfungen warten nun auf den Navigations-Commit und prüfen dan
 die tatsächliche Editor-Bereitschaft sowie dieselben gespeicherten Werte und
 Sprachen. Es werden keine Sicherheitsregeln gelockert und keine zusätzlichen
 Tests übersprungen.
+
+Weitere Firefox-Traces passten zum bekannten Playwright-Problem
+[#42183](https://github.com/microsoft/playwright/issues/42183): Ein fertiges
+Dokument kann nach Reload für Locator-Abfragen blockiert bleiben. Der gemeinsame
+Reload-Testhelfer prüft deshalb bei Firefox zunächst den echten Dokumentwechsel,
+`readyState=complete`, den Editor und sämtliche Feldwerte per direkter
+Browserabfrage. Erst danach löst eine Navigation zur selben URL den blockierten
+Treiberzustand. Die normalen Feld-, Sprach- und Sicherheitsprüfungen folgen
+unverändert; unerwartete Navigationsfehler werden weiterhin weitergegeben.

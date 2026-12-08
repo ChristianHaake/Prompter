@@ -1,3 +1,4 @@
+import { reloadEditor } from './reloadEditor';
 import { readFile } from 'node:fs/promises';
 import { test, expect, type Page } from '@playwright/test';
 
@@ -88,8 +89,7 @@ test('click path: shell, editor and every settings control', async ({ page }) =>
   await chooseSegment(page, 'countdown', 'false');
 
   // Settings survive a reload.
-  await page.reload({ waitUntil: 'commit' });
-  await expect(page.locator('#project-text')).toBeVisible();
+  await reloadEditor(page);
   await expect(page.locator('#project-title')).toHaveValue('Klick-Test Referat');
   await expect(page.locator('#project-duration')).toHaveValue('1.5');
   await expect(page.locator('#project-fontsize')).toHaveValue('64');
