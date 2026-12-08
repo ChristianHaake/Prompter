@@ -192,6 +192,10 @@ npm run verify
 `npm run verify` ist das Release-Gate. Es führt Linting, Typecheck, Unit-Tests,
 vollständigen Dependency-Audit, Build und Playwright-Tests gegen eine
 Produktions-Preview aus.
+Browser-Tests verwenden Playwright ab `1.65.2`, laufen ohne automatische
+Wiederholungen und behalten bei Fehlern einen Trace. Der Offline-Test prüft
+in allen vier Browserprojekten den tatsächlich abgeschalteten Netzwerkzugang,
+die Service-Worker-Navigation und den erhaltenen Entwurf.
 Für den Browser-Test gegen die deployte Stage-Version kann lokal
 `STAGE_BASE_URL=https://stage.prompter.haak3.de npx playwright test --project=chromium --project=mobile-chromium --project=webkit`
 verwendet werden. Dabei startet Playwright keinen lokalen Preview-Server.
