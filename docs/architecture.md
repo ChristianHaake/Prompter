@@ -133,6 +133,10 @@ provide the no-JavaScript fallback. The small module preserves the chosen theme
 and locale, navigates to the matching translated path, and synchronizes the
 language menu when browser history restores a page. App project state stays
 local; content navigation never copies script text into URLs.
+Language changes are persisted before navigation, so returning before the next
+page's module loads preserves the chosen locale. Pending animation-frame updates
+retain that choice; a BFCache restoration resets it to the restored document's
+language.
 
 ## Network and Privacy
 

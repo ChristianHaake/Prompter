@@ -844,8 +844,9 @@ test('repository link shows a tooltip on hover and keyboard focus', async ({ pag
 
   const box = await page.locator('.github-link').boundingBox();
   expect(box).toBeTruthy();
-  expect(box!.height).toBeGreaterThanOrEqual(44);
-  expect(box!.width).toBeGreaterThanOrEqual(44);
+  // Firefox may report 43.999938 for an exact 44 CSS-pixel target.
+  expect(Number(box!.height.toFixed(2))).toBeGreaterThanOrEqual(44);
+  expect(Number(box!.width.toFixed(2))).toBeGreaterThanOrEqual(44);
 });
 
 test('advanced settings are collapsed by default and operable with the keyboard', async ({ page }) => {

@@ -1,5 +1,17 @@
 # Release Review
 
+## Firefox-Live-Korrekturen — 2026-12-09
+
+- [x] Gewählte Inhaltssprache wird vor der Navigation gespeichert; verzögerte
+  Frame-Callbacks überschreiben sie nicht. BFCache-Rückkehr bleibt URL-getreu.
+- [x] Regressionstest ohne Service-Worker-Cache und mit blockiertem Zielmodul:
+  alter Code scheitert, Korrektur erhält Sprache und Entwurf.
+- [x] GitHub-Touchziel-Prüfung rundet wie die bestehenden Target-Prüfungen auf
+  zwei Dezimalstellen; das CSS-Mindestmaß bleibt 44 Pixel.
+- [x] 20 gezielte Prüfungen über alle vier Browserprojekte sowie Lint,
+  Typecheck, 24 Unit-Tests, Build und vollständiger Audit (0 Befunde) bestanden.
+- Vollständige CI- und Produktionsnachweise werden im zugehörigen PR erfasst.
+
 ## Browser-Teststabilität — 2026-12-09
 
 - [x] Playwright auf `1.65.2` mit Firefox 159 und WebKit 27.2 aktualisiert.
