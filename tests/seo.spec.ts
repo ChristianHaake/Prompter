@@ -23,8 +23,20 @@ test('static routes retain the shared localized shell without JavaScript', async
       await expect(page.locator('.footer-attribution')).toHaveAttribute('href', 'https://haak3.de/');
       await expect(page.locator('.seo-languages a')).toHaveCount(5);
       if (route === 'unterstuetzung') {
-        await expect(page.locator('article .support-cta svg')).toHaveAttribute('aria-hidden', 'true');
-        await expect(page.locator('article .support-cta')).toHaveAttribute('rel', 'noopener noreferrer');
+        const supportCta = page.locator('article .support-cta');
+        await expect(supportCta).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(supportCta.locator('svg')).toHaveCount(2);
+        for (const icon of await supportCta.locator('svg').all()) {
+          await expect(icon).toHaveAttribute('aria-hidden', 'true');
+        }
+        await expect(page.locator('article .support-page__hero')).toHaveCount(1);
+        await expect(page.locator('article .support-page__links a')).toHaveCount(2);
+        await expect(page.locator('article .support-page__contact a[href="mailto:apps@haak3.de"]')).toHaveCount(1);
+      }
+      if (route === 'kontakt') {
+        await expect(page.locator('article.contact-page a[href="mailto:apps@haak3.de"]')).toHaveCount(1);
+        await expect(page.locator('article.contact-page .contact-page__links a')).toHaveCount(2);
+        await expect(page.locator('article.contact-page .contact-page__profiles a')).toHaveCount(3);
       }
     }
   }

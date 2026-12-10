@@ -180,14 +180,28 @@ test('support and contact actions work as touch targets on static and legacy pag
       await page.goto(path);
       const coffee = page.locator('.markdown-body .support-cta');
       await expectTouchTarget(coffee);
-      await expect(coffee.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+      await expect(coffee.locator('svg')).toHaveCount(2);
+      for (const icon of await coffee.locator('svg').all()) {
+        await expect(icon).toHaveAttribute('aria-hidden', 'true');
+      }
       await expect(coffee).toHaveAttribute('target', '_blank');
       await expect(coffee).toHaveAttribute('rel', /noopener/);
+      await expect(page.locator('.support-page__hero')).toHaveCount(1);
+      for (const pill of await page.locator('.support-page__links a').all()) {
+        await expectTouchTarget(pill);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
     for (const path of [`${prefix}/kontakt/`, '/#/kontakt']) {
       await page.goto(path);
-      const profiles = page.locator('.markdown-body a').filter({ hasText: /LinkedIn|Instagram|Threads/ });
+      const feedback = page.locator('.contact-page__links a');
+      await expect(feedback).toHaveCount(2);
+      for (const link of await feedback.all()) {
+        await expectTouchTarget(link);
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', /noopener/);
+      }
+      const profiles = page.locator('.contact-page__profiles a').filter({ hasText: /LinkedIn|Instagram|Threads/ });
       await expect(profiles).toHaveCount(3);
       for (const profile of await profiles.all()) {
         await expectTouchTarget(profile);

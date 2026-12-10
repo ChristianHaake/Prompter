@@ -77,6 +77,11 @@ const shellJs = ts.transpileModule(shellSource, {
   compilerOptions: { module: ts.ModuleKind.ESNext },
 }).outputText;
 const { renderHeader, renderFooter } = await import(`data:text/javascript;base64,${Buffer.from(shellJs).toString('base64')}`);
+const contentPagesSource = readFileSync(resolve(root, 'src/contentPages.ts'), 'utf8');
+const contentPagesJs = ts.transpileModule(contentPagesSource, {
+  compilerOptions: { module: ts.ModuleKind.ESNext },
+}).outputText;
+const { renderSupportPage, renderContactPage } = await import(`data:text/javascript;base64,${Buffer.from(contentPagesJs).toString('base64')}`);
 const index = readFileSync(resolve(dist, 'index.html'), 'utf8');
 const cssLinks = [...index.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map(match => match[0]).join('\n');
 if (!cssLinks) throw new Error('Vite stylesheet missing from dist/index.html');
@@ -102,9 +107,6 @@ function shellLabelsFor(locale) {
   };
 }
 
-const sampleFooter = renderFooter({ locale: 'de', labels: shellLabelsFor('de') });
-const coffeeIcon = sampleFooter.match(/<a class="support-link"[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)?.[1];
-if (!coffeeIcon) throw new Error('Support icon missing from creator shell');
 
 function renderPage(page, locale) {
   const suffix = locale === 'de' ? '' : `_${locale}`;
@@ -122,6 +124,11 @@ function renderPage(page, locale) {
     : '';
   const label = labels[locale];
   const prefix = locale === 'de' ? '/' : `/${locale}/`;
+  const articleHtml = page === 'unterstuetzung'
+    ? renderSupportPage(locale)
+    : page === 'kontakt'
+      ? renderContactPage(locale)
+      : `<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer })}</article>`;
   const html = `<!doctype html>
 <html lang="${locale}">
 <head>
@@ -149,7 +156,7 @@ ${renderHeader({ locale, labels: shellLabelsFor(locale), languageDisabled: true 
 <main id="content" class="seo-page">
 <a class="back-link" href="/">&larr; ${escapeHtml(label.app)}</a>
 <noscript><nav class="seo-languages" aria-label="${escapeHtml(label.language)}">${locales.map(language => `<a href="${new URL(urlFor(page, language)).pathname}" lang="${language}"${language === locale ? ' aria-current="page"' : ''}>${LANGUAGES.find(item => item.code === language).label}</a>`).join('')}</nav></noscript>
-<article class="markdown-body">${marked.parse(source, { renderer: markdownRenderer }).replace(/<a href="https:\/\/buymeacoffee\.com\/Haake"([^>]*)>/, `<a class="support-cta" href="https://buymeacoffee.com/Haake"$1>${coffeeIcon}`)}</article>
+${articleHtml}
 <nav class="seo-related" aria-label="${label.related}"><a href="${prefix}online-teleprompter/">${label.teleprompter}</a><a href="${prefix}referat-ueben/">${label.practice}</a><a href="${prefix}beispiele/">${label.examples}</a></nav>
 </main>
 ${renderFooter({ locale, labels: shellLabelsFor(locale) })}

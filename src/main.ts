@@ -7,6 +7,7 @@ import { PresentationView } from './PresentationView';
 import { renderSafeMarkdown } from './sanitizeHtml';
 import { t } from './i18n';
 import { initCreatorMenus, renderFooterInner, renderHeaderInner, type ShellLabels } from './creator/shell';
+import { renderContactPage, renderSupportPage } from './contentPages';
 import type { Language } from './types';
 import exampleProject from '../docs/examples/photosynthese-90s.prompter?raw';
 
@@ -15,6 +16,8 @@ const contentFiles = import.meta.glob([
   '!../content/beispiele*.md',
   '!../content/online-teleprompter*.md',
   '!../content/referat-ueben*.md',
+  '!../content/unterstuetzung*.md',
+  '!../content/kontakt*.md',
 ], {
   query: '?raw',
   import: 'default',
@@ -175,6 +178,20 @@ function renderContentPage(page: string, moveFocus = true) {
       const result = store.importProject(exampleProject);
       if (result.ok) window.location.hash = '#';
     });
+  } else if (page === 'unterstuetzung') {
+    appDiv.innerHTML = `
+      <div class="legal-page">
+        <a href="#" class="back-link">&larr; ${t('content.back')}</a>
+        ${renderSupportPage(lang)}
+      </div>
+    `;
+  } else if (page === 'kontakt') {
+    appDiv.innerHTML = `
+      <div class="legal-page">
+        <a href="#" class="back-link">&larr; ${t('content.back')}</a>
+        ${renderContactPage(lang)}
+      </div>
+    `;
   } else if (mdContent) {
     const htmlContent = renderSafeMarkdown(mdContent);
     appDiv.innerHTML = `
@@ -189,12 +206,6 @@ function renderContentPage(page: string, moveFocus = true) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     });
-    if (page === 'unterstuetzung') {
-      const coffeeLink = appDiv.querySelector('.markdown-body a[href="https://buymeacoffee.com/Haake"]');
-      coffeeLink?.classList.add('support-cta');
-      const coffeeIcon = shellFooter?.querySelector('.support-link svg');
-      if (coffeeIcon) coffeeLink?.prepend(coffeeIcon.cloneNode(true));
-    }
   } else {
     appDiv.innerHTML = `
       <div class="legal-page">
