@@ -31,6 +31,20 @@ existing persisted projects and imported files are covered by regression tests.
   style rules, full-name language menu, required footer links, accessible
   repository name, and coffee/profile targets. The no-JavaScript content path
   retains full-name language links as progressive enhancement fallback.
+- Creator shell alignment (2026-12-10): Header, footer, language menu (flags
+  with `lang` and `aria-label`), info menu (`Für Lehrkräfte`, `Hilfe`,
+  `Beispiele`, `Über das Projekt`), and editor action bar (`Projekt` menu,
+  `Vorschau`, `Präsentieren`, primary orange `Exportieren` button, no undo/redo
+  buttons; existing reset undo banner preserved) match the Creator reference in
+  the shared standard. Because Prompter uses Vanilla TypeScript without React,
+  `src/creator/shell.ts` reproduces the Creator markup, `data-creator-*`
+  attributes, and menu behavior (toggle, outside click, Escape with focus
+  return, focusout) as pure string renderers and a delegated listener, reusing
+  `src/creator/creator.css` unchanged. `scripts/build-seo-pages.mjs` transpiles
+  `src/creator/shell.ts` at build time so static SEO pages share the exact same
+  header and footer, and `public/content-shell.js` provides the info-menu
+  behavior on static pages. This is a documented deviation from the React/TSX
+  sync manifest.
 - Central editor controls use 44px targets. Mobile editing retains at least
   280px text height and compact action rows. Dark-mode hover, input boundaries
   and content links use semantic contrast tokens, verified by browser tests.

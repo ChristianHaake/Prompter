@@ -1,21 +1,17 @@
 # Unterstützen
 
-Prompter ist kostenlos nutzbar. Beiträge sind freiwillig und verändern nicht, welche Funktionen verfügbar sind.
+Prompter bleibt kostenlos, auch ohne Beitrag. Ich pflege die App, behebe Fehler und teste sie auf verschiedenen Geräten. Ein Kaffee unterstützt diese Arbeit freiwillig.
 
-## Wofür Beiträge helfen
+## Wenn dir die App hilft, spendier mir einen Kaffee
 
-Beiträge unterstützen die Pflege und Weiterentwicklung von Prompter. Dazu gehören Fehlerbehebung, Tests und barrierearme Bedienung. Die Anwendung wird als statische Website auf Cloudflare bereitgestellt.
+[Kaffee spendieren](https://www.buymeacoffee.com/Haake)
 
-## Unterstützung
+Der Link öffnet Buy Me a Coffee in einem neuen Tab. Erst dort wird eine Verbindung zum Anbieter hergestellt; diese Seite lädt kein Spenden-Widget.
 
-[Prompter über Buy Me a Coffee unterstützen](https://buymeacoffee.com/Haake)
+## Auch ohne Geld helfen
 
-Der Link öffnet einen externen Anbieter. Vor dem Öffnen lädt Prompter keine Inhalte, Skripte oder Tracking-Pixel des Anbieters. Nach dem Öffnen gelten dessen [Datenschutzhinweise](https://www.buymeacoffee.com/privacy-policy).
-
-## Ohne Geld helfen
+Ein Fehlerbericht oder eine Idee hilft mir ebenfalls, Prompter zu verbessern.
 
 - [Fehler melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
 - [Funktion vorschlagen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
-- Alternativ per E-Mail an [apps@haak3.de](mailto:apps@haak3.de).
-
-Beschreibe Browser und Schritte zur Reproduktion, aber teile keine privaten Skriptinhalte.
+- Für andere Fragen: [apps@haak3.de](mailto:apps@haak3.de)

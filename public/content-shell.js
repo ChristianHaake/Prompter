@@ -38,3 +38,57 @@ languageSelect?.addEventListener('change', () => {
   const page = location.pathname.split('/').filter(Boolean).at(-1);
   location.assign(`${locale === 'de' ? '' : `/${locale}`}/${page}/`);
 });
+
+function setMenuOpen(root, open, restoreFocus) {
+  const trigger = root.querySelector('[data-creator-menu-trigger]');
+  const panel = root.querySelector('[data-creator-menu-panel]');
+  if (!trigger || !panel) return;
+  panel.hidden = !open;
+  trigger.setAttribute('aria-expanded', String(open));
+  if (restoreFocus) trigger.focus({ preventScroll: true });
+}
+
+function isMenuOpen(root) {
+  return root.querySelector('[data-creator-menu-trigger]')?.getAttribute('aria-expanded') === 'true';
+}
+
+document.addEventListener('click', event => {
+  if (!(event.target instanceof globalThis.Element)) return;
+  const trigger = event.target.closest('[data-creator-menu-trigger]');
+  if (trigger) {
+    const root = trigger.closest('[data-creator-menu]');
+    if (!root) return;
+    setMenuOpen(root, !isMenuOpen(root), false);
+    return;
+  }
+  const panel = event.target.closest('[data-creator-menu-panel]');
+  const root = panel?.closest('[data-creator-menu]');
+  if (panel && root && event.target.closest('a')) setMenuOpen(root, false, false);
+});
+
+document.addEventListener('pointerdown', event => {
+  if (!(event.target instanceof globalThis.Node)) return;
+  document.querySelectorAll('[data-creator-menu]').forEach(root => {
+    if (isMenuOpen(root) && !root.contains(event.target)) setMenuOpen(root, false, false);
+  });
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('[data-creator-menu]').forEach(root => {
+    if (isMenuOpen(root)) {
+      event.preventDefault();
+      setMenuOpen(root, false, true);
+    }
+  });
+});
+
+document.addEventListener('focusout', event => {
+  const next = event.relatedTarget;
+  if (!(next instanceof globalThis.Node)) return;
+  document.querySelectorAll('[data-creator-menu]').forEach(root => {
+    if (isMenuOpen(root) && root.contains(event.target) && !root.contains(next)) {
+      setMenuOpen(root, false, false);
+    }
+  });
+});

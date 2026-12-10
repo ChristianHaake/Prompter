@@ -17,30 +17,21 @@
   <body>
     <a class="skip-link" href="#app" data-i18n="app.skipLink">Zum Inhalt springen</a>
     <div class="app-shell">
-      <header class="app-header">
-        <a class="brand" href="/">
-          <img src="/logo.png" alt="Prompter Logo" class="brand__logo" />
-        </a>
-        <div class="header-meta">
-          <span class="privacy-badge">
-            <span class="privacy-badge__dot" aria-hidden="true"></span>
-            <span data-i18n="app.privacyBadge">Lokale Verarbeitung im Browser</span>
-          </span>
-          <div class="header-actions">
-            <div class="language-toggle">
-              <label for="lang-select" data-i18n="lang.label">Sprache</label>
-              <select id="lang-select" class="language-toggle__select">
-                <option value="de">Deutsch</option>
-                <option value="en">English</option>
-                <option value="fr">Français</option>
-                <option value="es">Español</option>
-                <option value="nl">Nederlands</option>
-              </select>
+      <header class="app-header" data-creator-header="">
+        <div data-creator-identity=""><a class="brand" href="/"><img src="/logo.png" alt="Prompter Logo" class="brand__logo" /></a></div>
+        <div data-creator-controls="">
+          <span class="privacy-badge"><span class="privacy-badge__dot" aria-hidden="true"></span><span>Lokale Verarbeitung im Browser</span></span>
+          <label data-creator-language="" class="language-toggle"><span data-creator-sr-only="">Sprache</span><select id="lang-select" class="language-toggle__select" aria-label="Sprache"><option value="de" lang="de" aria-label="Deutsch" selected>🇩🇪</option><option value="en" lang="en" aria-label="English">🇬🇧</option><option value="fr" lang="fr" aria-label="Français">🇫🇷</option><option value="es" lang="es" aria-label="Español">🇪🇸</option><option value="nl" lang="nl" aria-label="Nederlands">🇳🇱</option></select></label>
+          <div data-creator-menu="" class="info-menu">
+            <button type="button" data-creator-menu-trigger="" aria-label="Menü" aria-expanded="false" aria-controls="creator-info-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg></button>
+            <div id="creator-info-panel" data-creator-menu-panel="" hidden>
+              <nav aria-label="Informationen und Einstellungen">
+                <a href="/fuer-lehrkraefte/">Für Lehrkräfte</a>
+                <a href="/hilfe/">Hilfe</a>
+                <a href="/beispiele/">Beispiele</a>
+                <a href="/ueber/">Über das Projekt</a>
+              </nav>
             </div>
-            <a href="/fuer-lehrkraefte/" class="header-button">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap"><path d="M21.42 10.922a2 2 0 0 1-.019 3.022l-7.1 7.1a2 2 0 0 1-2.827 0l-7.1-7.1a2 2 0 0 1-.018-3.022L12 2.8z"></path><path d="m22 10-2.5 2.5"></path><path d="m2 10 2.5 2.5"></path><path d="m14 14.5-2 2-2-2"></path></svg>
-              <span data-i18n="nav.teachers">Für Lehrkräfte</span>
-            </a>
           </div>
         </div>
       </header>
@@ -49,37 +40,23 @@
         <!-- Main application / content mounts here -->
       </main>
 
-      <footer class="app-footer">
-        <p class="footer-local" data-i18n="app.footerPrivacy">Skripte bleiben im Browser; der Hoster verarbeitet technische Verbindungsdaten.</p>
-        <nav class="footer-nav" aria-label="Rechtliches und Hilfe" data-i18n-aria-label="app.footerNavLabel">
-          <a href="/hilfe/" data-i18n="nav.help">Hilfe</a>
-          <a href="/beispiele/" data-i18n="nav.examples">Beispiele</a>
-          <a href="/ueber/" data-i18n="nav.about">Über</a>
-          <a class="more-apps-link" href="https://haak3.de/apps-fur-die-schule/" target="_blank" rel="noopener noreferrer" data-i18n="nav.moreApps">Weitere Apps</a>
-          <span class="footer-nav__separator" aria-hidden="true"></span>
-          <a href="/agb/" data-i18n="nav.terms">AGB</a>
-          <a href="/impressum/" data-i18n="nav.imprint">Impressum</a>
-          <a href="/datenschutz/" data-i18n="nav.privacy">Datenschutz</a>
-          <a href="/kontakt/" data-i18n="nav.contact">Kontakt</a>
-          <span class="footer-nav__separator" aria-hidden="true"></span>
-          <a class="support-link" href="/unterstuetzung/">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 2v2"></path>
-              <path d="M14 2v2"></path>
-              <path d="M6 8h12v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6Z"></path>
-              <path d="M18 9h1a3 3 0 0 1 0 6h-1"></path>
-              <path d="M4 22h16"></path>
-            </svg>
-            <span data-i18n="nav.support">Unterstützen</span>
-          </a>
-          <a class="github-link" data-i18n-aria-label="nav.repository" href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer" aria-label="Prompter auf GitHub">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
-              <path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.9 4.8 19 5.1 19 5.1c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.7c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" />
-            </svg>
-            <span class="github-link__tooltip" aria-hidden="true" data-i18n="nav.repository">Prompter auf GitHub</span>
-          </a>
-        </nav>
-        <a class="footer-attribution" href="https://haak3.de/" target="_blank" rel="noopener noreferrer" data-i18n="app.footerAttribution">Eine haak3-App</a>
+      <footer class="app-footer" data-creator-footer="">
+        <div class="app-footer__inner" data-creator-footer-inner="">
+          <div class="footer-identity">
+            <p class="footer-local">Dein Skript bleibt in diesem Browser. Cloudflare verarbeitet technische Verbindungsdaten.</p>
+            <a class="footer-attribution" href="https://haak3.de/" target="_blank" rel="noopener noreferrer">Ein Projekt von haak3</a>
+          </div>
+          <nav aria-label="Rechtliches und Hilfe" class="footer-nav">
+            <a href="/agb/">AGB</a>
+            <a href="/impressum/">Impressum</a>
+            <a href="/datenschutz/">Datenschutz</a>
+            <a href="/kontakt/">Kontakt</a>
+            <a class="support-link" href="/unterstuetzung/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M6 8h12v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6Z"></path><path d="M18 9h1a3 3 0 0 1 0 6h-1"></path><path d="M4 22h16"></path></svg><span>Unterstützen</span></a>
+            <a class="github-link" href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer" aria-label="Prompter auf GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.9 4.8 19 5.1 19 5.1c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.7c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"></path></svg><span class="github-link__tooltip" aria-hidden="true">Prompter auf GitHub</span></a>
+            <a class="creator-more-apps more-apps-link" aria-describedby="creator-more-apps-hint" href="https://haak3.de/apps-fur-die-schule/" target="_blank" rel="noopener noreferrer">Weitere Apps</a>
+            <span id="creator-more-apps-hint" data-creator-sr-only="">Öffnet in einem neuen Tab.</span>
+          </nav>
+        </div>
       </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
