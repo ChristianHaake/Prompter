@@ -99,10 +99,10 @@ test('localized pages link to all reciprocal language versions', async ({ page }
   }
 });
 
-test('unapproved terms remain accessible but are not indexable', async ({ page }) => {
+test('operator-approved terms remain accessible and retain their noindex policy', async ({ page }) => {
   const response = await page.goto('/agb/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('article')).toContainText('Entwurf zur Betreiberprüfung');
+  await expect(page.locator('article')).toContainText('Vom Betreiber am 10. Dezember 2026 freigegeben');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
 

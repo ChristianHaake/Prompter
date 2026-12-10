@@ -1,6 +1,6 @@
 # Política de privacidad
 
-> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/datenschutz/). Esta traducción está pendiente de revisión por parte del operador.
+> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/datenschutz/). Aprobado por el operador el 10 de diciembre de 2026.
 
 ## 1. Responsable
 
@@ -101,4 +101,4 @@ Además, tiene derecho a presentar una reclamación ante una autoridad de contro
 
 Esta política de privacidad puede modificarse cuando lo requieran cambios técnicos o legales. En cada caso se aplica la versión vigente publicada en este sitio web.
 
-Última actualización: junio de 2026
+Última actualización: 10 de diciembre de 2026

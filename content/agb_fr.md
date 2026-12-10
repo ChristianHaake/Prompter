@@ -1,8 +1,8 @@
 # Conditions d’utilisation (AGB)
 
-> **Note :** Cette page a été traduite avec l’aide d’une IA. La version allemande fait foi et reste la version de référence : voir la [version allemande](/agb/). Cette traduction doit être vérifiée par l’exploitant.
+> **Note :** Cette page a été traduite avec l’aide d’une IA. La version allemande fait foi et reste la version de référence : voir la [version allemande](/agb/). Approuvé par l’exploitant le 10 décembre 2026.
 
-**Projet soumis à l’examen de l’exploitant. Cette version n’a pas encore été approuvée.**
+**Approuvé par l’exploitant le 10 décembre 2026.**
 
 ## Offre
 

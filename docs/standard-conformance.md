@@ -148,3 +148,17 @@ processing, Support, More apps, then the existing public-repository link.
 
 These are local implementation and browser-verification changes, not a
 production deployment or a claim of full accessibility conformance.
+
+## Nutzerabnahme vom 10. Dezember 2026
+
+Christian Haake hat Geräte-, Screenreader-, Zoom- und PWA-Abnahme sowie das
+Öffnen der Exportdateien als funktionierend bestätigt. Die Sprach- und
+Rechtsfreigaben, der Datenschutzhinweis und die Analytics-Dashboard-Bestätigung
+sind ausdrücklich erteilt. Dies ist eine Nutzerabnahme; Geräte- und
+Browserversionen wurden nicht genannt und der Agent hat diese manuellen
+Prüfungen nicht selbst ausgeführt. Die bisherigen Freigabevorbehalte sind
+insoweit historisch, Issue #25 ist abgeschlossen.
+
+Die sichtbaren Entwurfsvermerke sind durch den datierten Freigabestatus ersetzt;
+KI-Herkunft und Links zum maßgeblichen deutschen Original bleiben erhalten.
+Das Datum des Datenschutzhinweises ist in allen fünf Fassungen aktualisiert.

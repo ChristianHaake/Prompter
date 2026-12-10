@@ -1,6 +1,6 @@
 # Aviso legal
 
-> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/impressum/). Esta traducción está pendiente de revisión por parte del operador.
+> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/impressum/). Aprobado por el operador el 10 de diciembre de 2026.
 
 Información conforme al § 5 DDG
 
