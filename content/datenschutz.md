@@ -131,4 +131,4 @@ Diese Datenschutzerklärung kann angepasst werden, wenn technische oder
 rechtliche Änderungen dies erforderlich machen. Es gilt jeweils die auf dieser
 Website veröffentlichte aktuelle Fassung.
 
-Stand: Juni 2026
+Stand: 10. Dezember 2026

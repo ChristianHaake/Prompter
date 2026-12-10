@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-> **Opmerking:** Deze pagina is met hulp van een KI vertaald. De Duitse versie is leidend: zie de [Duitse versie](/datenschutz/). Deze vertaling moet door de beheerder worden gecontroleerd.
+> **Opmerking:** Deze pagina is met hulp van een KI vertaald. De Duitse versie is leidend: zie de [Duitse versie](/datenschutz/). Goedgekeurd door de exploitant op 10 december 2026.
 
 ## 1. Verwerkingsverantwoordelijke
 
@@ -132,4 +132,4 @@ Deze privacyverklaring kan worden aangepast wanneer technische of juridische
 wijzigingen dit noodzakelijk maken. De actuele versie die op deze website is
 gepubliceerd, is steeds van toepassing.
 
-Versie: juni 2026
+Versie: 10 december 2026

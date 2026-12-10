@@ -135,3 +135,11 @@ against the Stage build.
 
 Record each failure in a linked issue. Legal approval requires the operator's
 explicit review; the current AGB text is marked as a draft.
+
+## Operator acceptance — 10 December 2026
+
+Christian Haake confirmed the device, screen-reader, zoom, installed PWA/offline
+and exported-file checks as working in the Codex chat, and explicitly approved
+translations, legal pages, privacy-notice date and analytics dashboard. The
+pending table above is historical. Device/browser versions were not supplied;
+these are user confirmations, not tests performed by the agent.
