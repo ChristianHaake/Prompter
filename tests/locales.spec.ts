@@ -18,7 +18,7 @@ const locales = {
     history: 'Pitch history',
     previewBack: 'Close preview', back: 'Back', fullscreen: 'Fullscreen', faster: 'Increase speed',
     helpBody: 'local browser teleprompter',
-    headings: ['Help', 'About Prompter', 'For Teachers', 'Support Prompter', 'Terms and conditions', 'Privacy Policy', 'Imprint', 'Contact'],
+    headings: ['Help', 'About Prompter', 'For Teachers', 'Support', 'Terms and conditions', 'Privacy Policy', 'Imprint', 'Contact'],
     example: 'Example project', exampleAction: 'Open example project', exampleBody: 'local photosynthesis example project',
   },
   fr: {
@@ -27,7 +27,7 @@ const locales = {
     history: 'Historique des présentations',
     previewBack: 'Fermer l’aperçu', back: 'Retour', fullscreen: 'Plein écran', faster: 'Accélérer',
     helpBody: 'téléprompteur local dans le navigateur',
-    headings: ['Aide', 'À propos de Prompter', 'Pour les enseignants', 'Soutenir Prompter', 'Conditions d’utilisation (AGB)', 'Politique de confidentialité', 'Mentions légales', 'Contact'],
+    headings: ['Aide', 'À propos de Prompter', 'Pour les enseignants', 'Soutenir', 'Conditions d’utilisation (AGB)', 'Politique de confidentialité', 'Mentions légales', 'Contact'],
     example: 'Projet exemple', exampleAction: 'Ouvrir le projet exemple', exampleBody: 'projet local exemple sur la photosynthèse',
   },
   es: {
