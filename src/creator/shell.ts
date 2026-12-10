@@ -113,7 +113,11 @@ function infoMenu(locale: string, labels: ShellLabels): string {
   return `<div data-creator-menu="" class="info-menu">`
     + `<button type="button" data-creator-menu-trigger="" aria-label="${escapeAttr(copy.menu)}" aria-expanded="false" aria-controls="${INFO_PANEL_ID}">${HAMBURGER}</button>`
     + `<div id="${INFO_PANEL_ID}" data-creator-menu-panel="" hidden><nav aria-label="${escapeAttr(copy.infoNavigation)}">`
-    + [link('fuer-lehrkraefte', labels.teachers), link('hilfe', labels.help), link('beispiele', labels.examples), link('ueber', labels.about)].join('')
+    + [link('hilfe', labels.help), link('beispiele', labels.examples), link('ueber', labels.about), link('fuer-lehrkraefte', labels.teachers), link('kontakt', labels.contact)].join('')
+    + `<a href="${prefix}/unterstuetzung/">${COFFEE}<span>${escapeAttr(labels.support)}</span></a>`
+    + `<div class="info-menu__legal">`
+    + [link('agb', labels.terms), link('datenschutz', labels.privacy), link('impressum', labels.imprint)].join('')
+    + `</div>`
     + `</nav></div></div>`;
 }
 
@@ -135,17 +139,21 @@ export function renderHeader(options: ShellOptions): string {
 export function renderFooterInner({ locale, labels }: ShellOptions): string {
   const copy = copyFor(locale);
   const prefix = localePrefix(locale);
-  const link = (page: string, text: string) => `<a href="${prefix}/${page}/">${escapeAttr(text)}</a>`;
+  const fallbackLinks = [
+    ['hilfe', labels.help], ['beispiele', labels.examples], ['ueber', labels.about],
+    ['fuer-lehrkraefte', labels.teachers], ['kontakt', labels.contact],
+    ['agb', labels.terms], ['datenschutz', labels.privacy], ['impressum', labels.imprint],
+  ].map(([page, label]) => `<a href="${prefix}/${page}/">${escapeAttr(label)}</a>`).join('');
   return `<div class="app-footer__inner" data-creator-footer-inner="">`
-    + `<div class="footer-identity"><p class="footer-local">${escapeAttr(labels.footerPrivacy)}</p>`
-    + `<a class="footer-attribution" href="https://haak3.de/" target="_blank" rel="noopener noreferrer">${escapeAttr(labels.footerAttribution)}</a></div>`
+    + `<div class="footer-identity"><a class="footer-attribution" href="https://haak3.de/" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(labels.footerAttribution)}">haak3</a>`
+    + `<p class="footer-local">${escapeAttr(labels.footerPrivacy)}</p></div>`
     + `<nav aria-label="${escapeAttr(labels.footerNavLabel)}" class="footer-nav">`
-    + [link('agb', labels.terms), link('impressum', labels.imprint), link('datenschutz', labels.privacy), link('kontakt', labels.contact)].join('')
     + `<a class="support-link" href="${prefix}/unterstuetzung/">${COFFEE}<span>${escapeAttr(labels.support)}</span></a>`
-    + `<a class="github-link" href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(labels.repository)}">${GITHUB}<span class="github-link__tooltip" aria-hidden="true">${escapeAttr(labels.repository)}</span></a>`
     + `<a class="creator-more-apps more-apps-link" aria-describedby="${MORE_APPS_HINT_ID}" href="${appsDirectory}" target="_blank" rel="noopener noreferrer">${escapeAttr(copy.moreApps)}</a>`
     + `<span id="${MORE_APPS_HINT_ID}" data-creator-sr-only="">${escapeAttr(copy.newTab)}</span>`
-    + `</nav></div>`;
+    + `</nav>`
+    + `<a class="github-link" href="https://github.com/ChristianHaake/Prompter" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(labels.repository)}">${GITHUB}<span class="github-link__tooltip" aria-hidden="true">${escapeAttr(labels.repository)}</span></a>`
+    + `</div><noscript><nav class="footer-noscript" aria-label="${escapeAttr(labels.footerNavLabel)}">${fallbackLinks}</nav></noscript>`;
 }
 
 export function renderFooter(options: ShellOptions): string {

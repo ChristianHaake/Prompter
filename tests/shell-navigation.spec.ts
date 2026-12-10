@@ -5,7 +5,8 @@ test('content language menu keeps route, theme and the latest draft on return', 
   await page.locator('summary').filter({ hasText: 'Darstellung' }).click();
   await page.locator('#project-theme').selectOption('dark');
   await page.locator('#project-text').fill('Der letzte Tastendruck bleibt erhalten.');
-  await page.locator('.footer-nav a[href="/kontakt/"]').click();
+  await page.locator('[data-creator-menu-trigger]').click();
+  await page.locator('[data-creator-menu-panel] a[href="/kontakt/"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   for (const locale of ['en', 'fr', 'es', 'nl', 'de']) {
     await page.locator('#lang-select').selectOption(locale);
@@ -75,6 +76,10 @@ test('creator info and project menus toggle, close on Escape with focus return, 
   await infoTrigger.click();
   await expect(infoTrigger).toHaveAttribute('aria-expanded', 'true');
   await expect(infoPanel).toBeVisible();
+  await expect(infoPanel.locator('a')).toHaveText([
+    'Hilfe', 'Beispiele', 'Über das Projekt', 'Für Lehrkräfte', 'Kontakt',
+    'Unterstützen', 'AGB', 'Datenschutz', 'Impressum',
+  ]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await page.keyboard.press('Escape');
@@ -99,4 +104,33 @@ test('creator info and project menus toggle, close on Escape with focus return, 
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-creator-menu-panel]')).toBeHidden();
   await expect(page.locator('[data-creator-menu-trigger]')).toBeFocused();
+});
+
+test('direct reading pages and in-app routes keep the same support and contact geometry', async ({ page }) => {
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/unterstuetzung/', '/#/unterstuetzung', '/kontakt/', '/#/kontakt']) {
+      await page.goto(route);
+      const article = page.locator('article.markdown-page');
+      await expect(article).toBeVisible();
+      const card = await article.boundingBox();
+      const header = await page.locator('.app-header').boundingBox();
+      const back = await page.locator('.back-link').boundingBox();
+      expect(card!.width).toBe(width === 320 ? 288 : 800);
+      expect(header!.height).toBe(width === 320 ? 65 : 92);
+      expect(back!.y - header!.height).toBe(width === 320 ? 24 : 40);
+      expect(back!.height).toBe(44);
+      expect(card!.y - (back!.y + back!.height)).toBe(20);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await expect(article.locator('h1')).toHaveCSS('font-size', '32px');
+      const lineHeight = await article.locator('h1').evaluate(element => parseFloat(getComputedStyle(element).lineHeight));
+      expect(lineHeight).toBeCloseTo(38.4, 1);
+      if (route.includes('unterstuetzung')) {
+        await expect(article.locator('.support-page__action')).toHaveCSS('gap', '12px');
+      } else {
+        await expect(article.locator('h2').first()).toHaveCSS('font-size', '20px');
+        await expect(article).toHaveCSS('padding-top', width === 320 ? '24px' : '52px');
+      }
+    }
+  }
 });

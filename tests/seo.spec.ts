@@ -11,12 +11,14 @@ test('static routes retain the shared localized shell without JavaScript', async
       await expect(page.locator('#lang-select')).toHaveValue(locale);
       await expect(page.locator('#lang-select option')).toHaveText(['🇩🇪', '🇬🇧', '🇫🇷', '🇪🇸', '🇳🇱']);
       await expect(page.locator('#lang-select option').nth(0)).toHaveAttribute('aria-label', 'Deutsch');
-      for (const target of ['fuer-lehrkraefte', 'hilfe', 'beispiele', 'ueber']) {
+      for (const target of ['hilfe', 'beispiele', 'ueber', 'fuer-lehrkraefte', 'kontakt', 'unterstuetzung', 'agb', 'datenschutz', 'impressum']) {
         await expect(page.locator(`[data-creator-menu-panel] a[href="${prefix}/${target}/"]`)).toHaveCount(1);
       }
-      for (const target of ['agb', 'impressum', 'datenschutz', 'kontakt', 'unterstuetzung']) {
-        await expect(page.locator(`.footer-nav a[href="${prefix}/${target}/"]`)).toHaveCount(1);
+      for (const target of ['hilfe', 'beispiele', 'ueber', 'fuer-lehrkraefte', 'kontakt', 'agb', 'datenschutz', 'impressum']) {
+        await expect(page.locator(`.footer-noscript a[href="${prefix}/${target}/"]`)).toBeVisible();
       }
+      await expect(page.locator('.footer-nav .support-link')).toHaveAttribute('href', `${prefix}/unterstuetzung/`);
+      await expect(page.locator('.footer-nav a')).toHaveCount(2);
       await expect(page.locator('.more-apps-link')).toHaveAttribute('target', '_blank');
       await expect(page.locator('.support-link svg')).toHaveAttribute('aria-hidden', 'true');
       await expect(page.locator('.github-link')).toHaveAttribute('aria-label', /Prompter.*GitHub/);

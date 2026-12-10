@@ -224,7 +224,7 @@ test('click path: import, export, reset, undo, history and example', async ({ pa
   await expect(page.locator('#project-text')).toContainText('Photosynthese');
 });
 
-test('click path: content pages, footer links and language switch', async ({ page }) => {
+test('click path: content pages, shell links and language switch', async ({ page }) => {
   await page.goto('/');
   await page.locator('#project-text').fill('Entwurf bleibt erhalten');
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
@@ -244,7 +244,7 @@ test('click path: content pages, footer links and language switch', async ({ pag
     await expect(page.locator('#project-text')).toHaveValue('Entwurf bleibt erhalten');
   }
 
-  const footerPages = [
+  const menuPages = [
     ['agb', 'Nutzungsbedingungen'],
     ['impressum', 'Impressum'],
     ['datenschutz', 'Datenschutzerklärung'],
@@ -252,9 +252,10 @@ test('click path: content pages, footer links and language switch', async ({ pag
     ['unterstuetzung', 'Unterstützen'],
   ];
 
-  for (const [route, heading] of footerPages) {
+  for (const [route, heading] of menuPages) {
     await page.goto('/');
-    await page.locator(`.footer-nav a[href="/${route}/"]`).click();
+    await page.locator('[data-creator-menu-trigger]').click();
+    await page.locator(`[data-creator-menu-panel] a[href="/${route}/"]`).click();
     await expect(page.locator('h1').first()).toContainText(heading);
     await page.locator('.app-header .brand').click();
     await expect(page.locator('#project-text')).toHaveValue('Entwurf bleibt erhalten');
@@ -296,7 +297,7 @@ test('click path: content pages, footer links and language switch', async ({ pag
   ] as const) {
     await page.locator('#lang-select').selectOption(language);
     await expect(page.locator('html')).toHaveAttribute('lang', language);
-    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveText(contactLabel);
+    await expect(page.locator('[data-creator-menu-panel] a[href*="/kontakt/"]')).toHaveText(contactLabel);
     await expect(page.locator('#project-text')).toHaveValue('Entwurf bleibt erhalten');
   }
 });
@@ -333,9 +334,14 @@ test('click path: mobile layout at 320 CSS pixels', async ({ page }) => {
   await groups.nth(0).locator('summary').click();
   await expect(page.locator('#project-fontsize')).toBeVisible();
 
-  for (const label of ['Weitere Apps', 'Kontakt', 'AGB', 'Impressum', 'Datenschutz']) {
+  for (const label of ['Unterstützen', 'Weitere Apps']) {
     await expect(page.locator('.footer-nav').getByText(label, { exact: true })).toBeVisible();
   }
+  await page.locator('[data-creator-menu-trigger]').click();
+  for (const label of ['Kontakt', 'AGB', 'Datenschutz', 'Impressum']) {
+    await expect(page.locator('[data-creator-menu-panel]').getByText(label, { exact: true })).toBeVisible();
+  }
+  await page.keyboard.press('Escape');
   await expect
     .poll(async () => page.evaluate(() => document.body.scrollWidth <= window.innerWidth))
     .toBe(true);

@@ -37,7 +37,7 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   const viewport = page.viewportSize();
   await expect(page.locator('.brand__logo')).toHaveCSS(
     'width',
-    viewport && viewport.width >= 640 ? '184px' : '120px',
+    viewport && viewport.width >= 640 ? '164px' : '120px',
   );
   await expect(page.locator('.privacy-badge')).toContainText('Lokale Verarbeitung im Browser');
   await expect(page.locator('.education-notice')).toHaveCount(0);
@@ -47,7 +47,8 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   const privacyBox = await page.locator('.privacy-badge').boundingBox();
   const languageBox = await page.locator('.language-toggle').boundingBox();
   const menuTriggerBox = await page.locator('[data-creator-menu-trigger]').boundingBox();
-  expect(privacyBox).toBeTruthy();
+  if (viewport && viewport.width > 900) expect(privacyBox).toBeTruthy();
+  else await expect(page.locator('.privacy-badge')).toBeHidden();
   expect(languageBox).toBeTruthy();
   expect(menuTriggerBox).toBeTruthy();
   expect(menuTriggerBox!.height).toBeGreaterThanOrEqual(44);
@@ -66,12 +67,7 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   await expect(page.locator('.footer-local')).toContainText('Dein Skript bleibt in diesem Browser');
   await expect(page.locator('.app-footer')).toHaveCSS('position', 'static');
   const footerLinks = page.locator('.footer-nav a');
-  await expect(footerLinks.nth(0)).toHaveText('AGB');
-  await expect(footerLinks.nth(1)).toHaveText('Impressum');
-  await expect(footerLinks.nth(2)).toHaveText('Datenschutz');
-  await expect(footerLinks.nth(3)).toHaveText('Kontakt');
-  await expect(footerLinks.nth(4)).toContainText('Unterstützen');
-  await expect(footerLinks.nth(6)).toHaveText('Weitere Apps');
+  await expect(footerLinks).toHaveText(['Unterstützen', 'Weitere Apps']);
 });
 
 test('editor workflow actions use the Creator action bar below the text editor', async ({ page }) => {
@@ -718,12 +714,13 @@ test('responsive shell and footer remain reachable without overflow', async ({ p
     const support = await page.locator('.support-link').boundingBox();
     expect(language?.height).toBeGreaterThanOrEqual(44);
     expect(support?.height).toBeGreaterThanOrEqual(44);
-    for (const route of ['agb', 'impressum', 'datenschutz', 'unterstuetzung']) {
-      await expect(page.locator(`.footer-nav a[href="/${route}/"]`)).toBeVisible();
+    await expect(page.locator('.footer-nav .support-link')).toBeVisible();
+    await expect(page.locator('.footer-nav .more-apps-link')).toBeVisible();
+    await page.locator('[data-creator-menu-trigger]').click();
+    for (const route of ['fuer-lehrkraefte', 'hilfe', 'beispiele', 'ueber', 'kontakt', 'unterstuetzung', 'agb', 'datenschutz', 'impressum']) {
+      await expect(page.locator(`[data-creator-menu-panel] a[href="/${route}/"]`)).toBeVisible();
     }
-    for (const route of ['fuer-lehrkraefte', 'hilfe', 'beispiele', 'ueber']) {
-      await expect(page.locator(`[data-creator-menu-panel] a[href="/${route}/"]`)).toHaveCount(1);
-    }
+    await page.keyboard.press('Escape');
     if (viewport.width <= 800) {
       const text = await page.locator('.preview-panel').boundingBox();
       const settings = await page.locator('.editor-panel').boundingBox();
@@ -871,12 +868,13 @@ test('advanced settings are collapsed by default and operable with the keyboard'
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
 });
 
-test('contact page is reachable from the footer and keeps the current draft', async ({ page }) => {
+test('contact page is reachable from the information menu and keeps the current draft', async ({ page }) => {
   await page.goto('/');
   await page.locator('#project-text').fill('Entwurf vor dem Kontakt');
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
 
-  await page.locator('.footer-nav a[href="/kontakt/"]').click();
+  await page.locator('[data-creator-menu-trigger]').click();
+  await page.locator('[data-creator-menu-panel] a[href="/kontakt/"]').click();
   await expect(page.locator('article h1')).toHaveText('Kontakt');
   await expect(page.locator('article')).toContainText('apps@haak3.de');
   await expect(page.locator('article a[href^="https://haak3.atlassian.net/"]').first()).toHaveAttribute('target', '_blank');

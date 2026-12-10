@@ -132,7 +132,7 @@ for (const [language, expected] of Object.entries(locales)) {
   });
 }
 
-test('every language renders without raw translation keys and localizes the footer links', async ({ page }) => {
+test('every language renders without raw translation keys and localizes the shell links', async ({ page }) => {
   await page.goto('/');
   for (const language of ['de', 'en', 'fr', 'es', 'nl']) {
     await page.locator('#lang-select').selectOption(language);
@@ -157,9 +157,9 @@ test('every language renders without raw translation keys and localizes the foot
     expect(leakedKeys, `language ${language} leaks translation keys`).toEqual([]);
 
     await expect(page.locator('.more-apps-link')).not.toHaveText('');
-    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveCount(1);
+    await expect(page.locator('[data-creator-menu-panel] a[href*="/kontakt/"]')).toHaveCount(1);
     const expectedContactPath = language === 'de' ? '/kontakt/' : `/${language}/kontakt/`;
-    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveAttribute('href', expectedContactPath);
+    await expect(page.locator('[data-creator-menu-panel] a[href*="/kontakt/"]')).toHaveAttribute('href', expectedContactPath);
   }
 });
 
