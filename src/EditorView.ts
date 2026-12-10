@@ -2,6 +2,7 @@ import { countScriptWords, DEFAULT_PROJECT, MAX_PROJECT_FILE_BYTES, TIMER_PRESET
 import type { PitchRunRecord, ProjectImportResult, PrompterProject } from './types';
 import { t, type TranslationKey } from './i18n';
 import { calculatePitchAnalytics, exportPitchHistoryCsv, formatSignedSeconds } from './analytics';
+import { copyFor, renderActionBar, renderActionMenu } from './creator/shell';
 
 const READING_SPEED_WPM = 130;
 
@@ -58,6 +59,7 @@ export class EditorView {
   private readTimeEl!: HTMLSpanElement;
   private textPanelTitleEl!: HTMLHeadingElement;
   private exportBtn!: HTMLButtonElement;
+  private saveBtn!: HTMLButtonElement;
   private importBtn!: HTMLButtonElement;
   private resetBtn!: HTMLButtonElement;
   private fileInput!: HTMLInputElement;
@@ -152,6 +154,22 @@ export class EditorView {
   }
 
   private render() {
+    const copy = copyFor(store.getState().language);
+    const projectMenu = renderActionMenu(
+      { id: 'creator-project-menu', label: copy.project, direction: 'up', className: 'action-menu project-menu' },
+      `<button id="btn-import" type="button">${escapeHtml(copy.load)}</button>`
+      + `<button id="btn-save-project" type="button">${escapeHtml(copy.save)}</button>`
+      + `<hr class="creator-menu-separator" />`
+      + `<button id="btn-reset-project" class="creator-menu-item--danger" type="button">${escapeHtml(copy.reset)}</button>`,
+    );
+    const actionBar = renderActionBar(
+      copy.actions,
+      `<div class="creator-action-group">${projectMenu}`
+      + `<button id="btn-preview" type="button" data-creator-action-trigger="secondary">${escapeHtml(t('editor.actions.preview'))}</button>`
+      + `<button id="btn-present" type="button" data-creator-action-trigger="secondary">${escapeHtml(t('editor.actions.present'))}</button></div>`
+      + `<div class="creator-action-group"><button id="btn-export" type="button" data-creator-action-trigger="primary">${escapeHtml(copy.export)}</button></div>`,
+      'editor-action-bar',
+    );
     this.container.innerHTML = `
       <section class="intro">
         <div>
@@ -330,7 +348,7 @@ export class EditorView {
 	                <label class="field-label text-label" for="project-text">${t('editor.text.label')}</label>
                 <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
                 <textarea id="project-text" class="text-input" placeholder="${t('editor.placeholder.text')}">${escapeHtml(this.currentProject.text)}</textarea>
-                <div class="action-bar">
+                <div class="editor-stats">
                   <div class="stats">
                     <span id="word-count">0</span> ${t('editor.stats.words')}
                   </div>
@@ -341,19 +359,9 @@ export class EditorView {
                     ${t('editor.stats.readTime')} <span id="read-time">0:00</span>
                   </div>
                 </div>
-                <div class="editor-floating-actions" aria-label="${t('editor.text.title')}">
-                  <div class="editor-floating-actions__row">
-                    <button id="btn-preview" class="floating-pill" type="button">${t('editor.actions.preview')}</button>
-                    <button id="btn-present" class="floating-pill floating-pill--primary" type="button">${t('editor.actions.present')}</button>
-                    <button id="btn-reset-project" class="floating-pill floating-pill--danger" type="button">${t('editor.actions.reset')}</button>
-                  </div>
-                  <div class="editor-floating-actions__row">
-                    <button id="btn-import" class="floating-pill" type="button">${t('editor.actions.import')}</button>
-                    <button id="btn-export" class="floating-pill" type="button">${t('editor.actions.export')}</button>
-                    <div id="undo-banner" class="undo-banner undo-banner--floating" role="status" aria-live="polite"></div>
-                  </div>
-                  <input type="file" id="file-import" accept=".prompter,.txt,.md,application/json,text/plain,text/markdown" hidden />
-                </div>
+                ${actionBar}
+                <div id="undo-banner" class="undo-banner undo-banner--floating" role="status" aria-live="polite"></div>
+                <input type="file" id="file-import" accept=".prompter,.txt,.md,application/json,text/plain,text/markdown" hidden />
               </div>
             </div>
           </div>
@@ -371,6 +379,7 @@ export class EditorView {
     this.textPanelTitleEl = this.container.querySelector('#text-panel-title') as HTMLHeadingElement;
     
     this.exportBtn = this.container.querySelector('#btn-export') as HTMLButtonElement;
+    this.saveBtn = this.container.querySelector('#btn-save-project') as HTMLButtonElement;
     this.importBtn = this.container.querySelector('#btn-import') as HTMLButtonElement;
     this.resetBtn = this.container.querySelector('#btn-reset-project') as HTMLButtonElement;
     this.fileInput = this.container.querySelector('#file-import') as HTMLInputElement;
@@ -755,6 +764,7 @@ export class EditorView {
     this.previewBtn.addEventListener('click', this.handlePreview);
     this.presentBtn.addEventListener('click', this.handlePresent);
     this.exportBtn.addEventListener('click', this.handleExport);
+    this.saveBtn.addEventListener('click', this.handleExport);
     this.importBtn.addEventListener('click', this.triggerImport);
     this.resetBtn.addEventListener('click', this.handleResetProject);
     this.fileInput.addEventListener('change', this.handleImport);
@@ -769,6 +779,7 @@ export class EditorView {
       this.previewBtn.removeEventListener('click', this.handlePreview);
       this.presentBtn.removeEventListener('click', this.handlePresent);
       this.exportBtn.removeEventListener('click', this.handleExport);
+      this.saveBtn.removeEventListener('click', this.handleExport);
       this.importBtn.removeEventListener('click', this.triggerImport);
       this.resetBtn.removeEventListener('click', this.handleResetProject);
       this.fileInput.removeEventListener('change', this.handleImport);

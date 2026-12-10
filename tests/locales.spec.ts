@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 const locales = {
   de: {
-    preview: 'Vorschau', present: 'Präsentieren', import: 'Projekt öffnen', export: 'Projekt speichern',
+    preview: 'Vorschau', present: 'Präsentieren', import: 'Laden', export: 'Exportieren',
     saved: 'Im Browser gespeichert.', importError: 'Fehler beim Öffnen der Datei. Die Datei enthält kein gültiges JSON.',
     history: 'Pitch-Verlauf',
     previewBack: 'Vorschau schließen', back: 'Zurück', fullscreen: 'Vollbild', faster: 'Geschwindigkeit erhöhen',
@@ -13,7 +13,7 @@ const locales = {
     example: 'Beispielprojekt', exampleAction: 'Beispielprojekt öffnen', exampleBody: 'lokales Beispielprojekt zur Photosynthese',
   },
   en: {
-    preview: 'Preview', present: 'Present', import: 'Open Project', export: 'Save Project',
+    preview: 'Preview', present: 'Present', import: 'Load', export: 'Export',
     saved: 'Saved in this browser.', importError: 'Error opening the file. The file does not contain valid JSON.',
     history: 'Pitch history',
     previewBack: 'Close preview', back: 'Back', fullscreen: 'Fullscreen', faster: 'Increase speed',
@@ -22,7 +22,7 @@ const locales = {
     example: 'Example project', exampleAction: 'Open example project', exampleBody: 'local photosynthesis example project',
   },
   fr: {
-    preview: 'Aperçu', present: 'Présenter', import: 'Ouvrir un projet', export: 'Enregistrer le projet',
+    preview: 'Aperçu', present: 'Présenter', import: 'Charger', export: 'Exporter',
     saved: 'Enregistré dans ce navigateur.', importError: 'Erreur lors de l’ouverture du fichier. Le fichier ne contient pas de JSON valide.',
     history: 'Historique des présentations',
     previewBack: 'Fermer l’aperçu', back: 'Retour', fullscreen: 'Plein écran', faster: 'Accélérer',
@@ -31,7 +31,7 @@ const locales = {
     example: 'Projet exemple', exampleAction: 'Ouvrir le projet exemple', exampleBody: 'projet local exemple sur la photosynthèse',
   },
   es: {
-    preview: 'Vista previa', present: 'Presentar', import: 'Abrir proyecto', export: 'Guardar proyecto',
+    preview: 'Vista previa', present: 'Presentar', import: 'Cargar', export: 'Exportar',
     saved: 'Guardado en este navegador.', importError: 'Error al abrir el archivo. El archivo no contiene JSON válido.',
     history: 'Historial de presentaciones',
     previewBack: 'Cerrar vista previa', back: 'Volver', fullscreen: 'Pantalla completa', faster: 'Aumentar velocidad',
@@ -40,7 +40,7 @@ const locales = {
     example: 'Proyecto de ejemplo', exampleAction: 'Abrir proyecto de ejemplo', exampleBody: 'proyecto local de ejemplo sobre la fotosíntesis',
   },
   nl: {
-    preview: 'Voorbeeld', present: 'Presenteren', import: 'Project openen', export: 'Project opslaan',
+    preview: 'Voorbeeld', present: 'Presenteren', import: 'Laden', export: 'Exporteren',
     saved: 'Opgeslagen in deze browser.', importError: 'Fout bij het openen van het bestand. Het bestand bevat geen geldige JSON.',
     history: 'Presentatiegeschiedenis',
     previewBack: 'Voorbeeld sluiten', back: 'Terug', fullscreen: 'Volledig scherm', faster: 'Sneller',
@@ -68,7 +68,9 @@ for (const [language, expected] of Object.entries(locales)) {
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     await expect(page.locator('#btn-preview')).toHaveText(expected.preview);
     await expect(page.locator('#btn-present')).toHaveText(expected.present);
+    await page.locator('.project-menu [data-creator-action-trigger]').click();
     await expect(page.locator('#btn-import')).toHaveText(expected.import);
+    await page.keyboard.press('Escape');
     await expect(page.locator('#btn-export')).toHaveText(expected.export);
     await expect(page.locator('#pitch-history-title')).toHaveText(expected.history);
 

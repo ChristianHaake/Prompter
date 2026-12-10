@@ -34,7 +34,7 @@ test('appearance modes keep hovered actions, fields and content links readable',
   await openSettings(page);
   for (const theme of ['light', 'dark', 'highContrast']) {
     await page.locator('#project-theme').selectOption(theme);
-    for (const selector of ['#btn-preview', '#btn-present', '#btn-reset-project', '#btn-import', '#btn-export']) {
+    for (const selector of ['#btn-preview', '#btn-present', '#btn-export']) {
       const action = page.locator(selector);
       await action.hover();
       await expect.poll(async () => {
@@ -45,6 +45,19 @@ test('appearance modes keep hovered actions, fields and content links readable',
         return contrast(colors[0], colors[1]);
       }).toBeGreaterThanOrEqual(4.5);
     }
+    await page.locator('.project-menu [data-creator-action-trigger]').click();
+    for (const selector of ['#btn-import', '#btn-save-project', '#btn-reset-project']) {
+      const action = page.locator(selector);
+      await action.hover();
+      await expect.poll(async () => {
+        const colors = await action.evaluate(element => {
+          const style = getComputedStyle(element);
+          return [style.color, style.backgroundColor];
+        });
+        return contrast(colors[0], colors[1]);
+      }).toBeGreaterThanOrEqual(4.5);
+    }
+    await page.keyboard.press('Escape');
     const colors = await page.locator('#project-title').evaluate(element => {
       const style = getComputedStyle(element);
       return [style.borderTopColor, style.backgroundColor];
@@ -65,13 +78,17 @@ test('central editor and recovery controls retain touch targets', async ({ page 
   await page.goto('/');
   await openSettings(page);
   for (const control of await page.locator([
-    '.editor-floating-actions button', '[data-timer-preset]', '#project-title',
+    '.editor-action-bar [data-creator-action-trigger]', '[data-creator-menu-trigger]', '[data-timer-preset]', '#project-title',
     '#project-duration', '#project-fontsize', '#project-lineheight', '#project-fontfamily',
     '#project-theme', '#project-textcolor', '#project-focus-position',
     '#btn-export-pitch-history', '#btn-clear-pitch-history',
     '.settings-disclosure > summary', '.shortcuts-panel > summary',
   ].join(',')).all()) {
     await expectTouchTarget(control);
+  }
+  await page.locator('.project-menu [data-creator-action-trigger]').click();
+  for (const item of await page.locator('#creator-project-menu button').all()) {
+    await expectTouchTarget(item);
   }
   page.once('dialog', dialog => dialog.accept());
   await page.locator('#btn-reset-project').click();
@@ -86,9 +103,9 @@ for (const width of [320, 390]) {
       await page.locator('#lang-select').selectOption(language);
       const editorBox = await page.locator('#project-text').boundingBox();
       expect(editorBox!.height).toBeGreaterThanOrEqual(280);
-      const actionsBox = await page.locator('.editor-floating-actions').boundingBox();
+      const actionsBox = await page.locator('.editor-action-bar').boundingBox();
       expect(actionsBox!.height).toBeLessThan(180);
-      for (const action of await page.locator('.editor-floating-actions button').all()) {
+      for (const action of await page.locator('.editor-action-bar [data-creator-action-trigger]').all()) {
         await expectTouchTarget(action);
         expect(await action.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
       }

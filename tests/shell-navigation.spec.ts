@@ -12,7 +12,7 @@ test('content language menu keeps route, theme and the latest draft on return', 
     await expect(page).toHaveURL(new RegExp(`${locale === 'de' ? '' : `/${locale}`}/kontakt/$`));
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('#lang-select')).toHaveValue(locale);
-    await expect(page.locator('.footer-nav a[href$="/hilfe/"]')).toHaveAttribute('href', `${locale === 'de' ? '' : `/${locale}`}/hilfe/`);
+    await expect(page.locator('[data-creator-menu-panel] a[href$="/hilfe/"]')).toHaveAttribute('href', `${locale === 'de' ? '' : `/${locale}`}/hilfe/`);
   }
   await page.locator('.back-link').click();
   await expect(page.locator('#project-text')).toHaveValue('Der letzte Tastendruck bleibt erhalten.');
@@ -64,4 +64,39 @@ test('browser back restores the language menu to the document language', async (
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.locator('#lang-select')).toHaveValue('de');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('prompter_language'))).toBe('de');
+});
+
+test('creator info and project menus toggle, close on Escape with focus return, and fit 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+
+  const infoTrigger = page.locator('[data-creator-menu-trigger]');
+  const infoPanel = page.locator('[data-creator-menu-panel]');
+  await infoTrigger.click();
+  await expect(infoTrigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(infoPanel).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.keyboard.press('Escape');
+  await expect(infoTrigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(infoPanel).toBeHidden();
+  await expect(infoTrigger).toBeFocused();
+
+  const projectTrigger = page.locator('.project-menu [data-creator-action-trigger]');
+  const projectPanel = page.locator('#creator-project-menu');
+  await projectTrigger.click();
+  await expect(projectTrigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(projectPanel).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.locator('#project-text').click();
+  await expect(projectTrigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(projectPanel).toBeHidden();
+
+  await page.goto('/hilfe/');
+  await page.locator('[data-creator-menu-trigger]').click();
+  await expect(page.locator('[data-creator-menu-panel]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-creator-menu-panel]')).toBeHidden();
+  await expect(page.locator('[data-creator-menu-trigger]')).toBeFocused();
 });

@@ -167,6 +167,7 @@ test('click path: import, export, reset, undo, history and example', async ({ pa
   const dialogs = installDialogCollector(page);
 
   // Import a plain text script after confirmation.
+  await page.locator('.project-menu [data-creator-action-trigger]').click();
   await page.locator('#btn-import').click();
   await page.locator('#file-import').setInputFiles({
     name: 'skript.txt',
@@ -177,6 +178,7 @@ test('click path: import, export, reset, undo, history and example', async ({ pa
   await expect(page.locator('#project-text')).toHaveValue('Importierter Text aus einer Datei');
 
   // A broken project file is rejected and keeps the current draft.
+  await page.locator('.project-menu [data-creator-action-trigger]').click();
   await page.locator('#btn-import').click();
   await page.locator('#file-import').setInputFiles({
     name: 'kaputt.prompter',
@@ -187,11 +189,12 @@ test('click path: import, export, reset, undo, history and example', async ({ pa
   await expect(page.locator('#project-text')).toHaveValue('Importierter Text aus einer Datei');
 
   // Reset with confirmation and undo.
+  await page.locator('.project-menu [data-creator-action-trigger]').click();
   await page.locator('#btn-reset-project').click();
   await expect.poll(() => dialogs.join(' ')).toContain('Lokale Daten zurücksetzen');
-  await expect(page.locator('.editor-floating-actions #btn-undo-last-action')).toBeVisible();
+  await expect(page.locator('#undo-banner #btn-undo-last-action')).toBeVisible();
   await expect(page.locator('#project-title')).toHaveValue('Beispiel-Pitch');
-  await page.locator('.editor-floating-actions #btn-undo-last-action').click();
+  await page.locator('#undo-banner #btn-undo-last-action').click();
   await expect(page.locator('#project-text')).toHaveValue('Importierter Text aus einer Datei');
 
   // Pitch history export and clearing with undo.
@@ -211,7 +214,7 @@ test('click path: import, export, reset, undo, history and example', async ({ pa
   await page.locator('#btn-clear-pitch-history').click();
   await expect.poll(() => dialogs.join(' ')).toContain('Pitch-Verlauf in diesem Browser löschen?');
   await expect(page.locator('.pitch-history')).toContainText('Noch keine Durchläufe gespeichert.');
-  await page.locator('.editor-floating-actions #btn-undo-last-action').click();
+  await page.locator('#undo-banner #btn-undo-last-action').click();
   await expect(page.locator('.pitch-history')).toContainText('Abgebrochen');
 
   // Example project requires confirmation.
@@ -226,18 +229,30 @@ test('click path: content pages, footer links and language switch', async ({ pag
   await page.locator('#project-text').fill('Entwurf bleibt erhalten');
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
 
-  const pages = [
-    ['Hilfe', 'hilfe', 'Hilfe'],
-    ['Beispiele', 'beispiele', '90-Sekunden-Beispiel'],
-    ['Über', 'ueber', 'Über Prompter'],
-    ['AGB', 'agb', 'Nutzungsbedingungen'],
-    ['Impressum', 'impressum', 'Impressum'],
-    ['Datenschutz', 'datenschutz', 'Datenschutzerklärung'],
-    ['Kontakt', 'kontakt', 'Kontakt'],
-    ['Unterstützen', 'unterstuetzung', 'Unterstützen'],
+  const infoPages = [
+    ['hilfe', 'Hilfe'],
+    ['beispiele', '90-Sekunden-Beispiel'],
+    ['ueber', 'Über Prompter'],
   ];
 
-  for (const [, route, heading] of pages) {
+  for (const [route, heading] of infoPages) {
+    await page.goto('/');
+    await page.locator('[data-creator-menu-trigger]').click();
+    await page.locator(`[data-creator-menu-panel] a[href="/${route}/"]`).click();
+    await expect(page.locator('h1').first()).toContainText(heading);
+    await page.locator('.app-header .brand').click();
+    await expect(page.locator('#project-text')).toHaveValue('Entwurf bleibt erhalten');
+  }
+
+  const footerPages = [
+    ['agb', 'Nutzungsbedingungen'],
+    ['impressum', 'Impressum'],
+    ['datenschutz', 'Datenschutzerklärung'],
+    ['kontakt', 'Kontakt'],
+    ['unterstuetzung', 'Unterstützen'],
+  ];
+
+  for (const [route, heading] of footerPages) {
     await page.goto('/');
     await page.locator(`.footer-nav a[href="/${route}/"]`).click();
     await expect(page.locator('h1').first()).toContainText(heading);

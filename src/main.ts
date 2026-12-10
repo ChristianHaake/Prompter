@@ -1,10 +1,12 @@
 import './style.css';
+import './creator/creator.css';
 import './app.css';
 import { store } from './store';
 import { EditorView } from './EditorView';
 import { PresentationView } from './PresentationView';
 import { renderSafeMarkdown } from './sanitizeHtml';
-import { t, type TranslationKey } from './i18n';
+import { t } from './i18n';
+import { initCreatorMenus, renderFooterInner, renderHeaderInner, type ShellLabels } from './creator/shell';
 import type { Language } from './types';
 import exampleProject from '../docs/examples/photosynthese-90s.prompter?raw';
 
@@ -27,36 +29,44 @@ const homeSeo: Record<Language, { title: string; description: string }> = {
   nl: { title: 'Online teleprompter voor spreekbeurten | Prompter', description: 'Schrijf je script, stel het tempo in en oefen in de browser, zonder account of upload van je tekst.' },
 };
 
-const languageSelect = document.querySelector<HTMLSelectElement>('#lang-select');
-languageSelect?.addEventListener('change', () => store.setLanguage(languageSelect.value as Language));
+const shellHeader = document.querySelector<HTMLElement>('.app-header');
+const shellFooter = document.querySelector<HTMLElement>('.app-footer');
+
+function shellLabels(): ShellLabels {
+  return {
+    privacyBadge: t('app.privacyBadge'),
+    footerPrivacy: t('app.footerPrivacy'),
+    footerAttribution: t('app.footerAttribution'),
+    footerNavLabel: t('app.footerNavLabel'),
+    logoAlt: 'Prompter Logo',
+    teachers: t('nav.teachers'),
+    help: t('nav.help'),
+    examples: t('nav.examples'),
+    about: t('nav.about'),
+    terms: t('nav.terms'),
+    imprint: t('nav.imprint'),
+    privacy: t('nav.privacy'),
+    contact: t('nav.contact'),
+    support: t('nav.support'),
+    repository: t('nav.repository'),
+  };
+}
+
+initCreatorMenus();
+
+document.addEventListener('change', event => {
+  if (event.target instanceof HTMLSelectElement && event.target.id === 'lang-select') {
+    store.setLanguage(event.target.value as Language);
+  }
+});
 
 function updateShellTranslations() {
-  const elements = document.querySelectorAll('[data-i18n]');
-  elements.forEach(el => {
-    const key = el.getAttribute('data-i18n') as TranslationKey;
-    if (key) {
-      el.textContent = t(key);
-    }
-  });
-  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
-    const key = el.getAttribute('data-i18n-aria-label') as TranslationKey;
-    if (key) el.setAttribute('aria-label', t(key));
-  });
-  if (languageSelect) languageSelect.value = store.getState().language;
-  const contentLinks = document.querySelectorAll<HTMLAnchorElement>('.app-header .header-button, .footer-nav a[href^="/"]');
-  const localePrefix = store.getState().language === 'de' ? '' : `/${store.getState().language}`;
-  contentLinks.forEach(link => {
-    const page = link.pathname.split('/').filter(Boolean).at(-1);
-    if (page && contentPages.has(page)) link.href = `${localePrefix}/${page}/`;
-  });
-  const repositoryLink = document.querySelector<HTMLAnchorElement>('.github-link');
-  if (repositoryLink) {
-    // The visible tooltip in the markup replaces the native browser tooltip,
-    // so the link only keeps the accessible name.
-    repositoryLink.setAttribute('aria-label', t('nav.repository'));
-  }
-  document.documentElement.lang = store.getState().language;
-  const seo = homeSeo[store.getState().language];
+  const locale = store.getState().language;
+  const labels = shellLabels();
+  if (shellHeader) shellHeader.innerHTML = renderHeaderInner({ locale, labels });
+  if (shellFooter) shellFooter.innerHTML = renderFooterInner({ locale, labels });
+  document.documentElement.lang = locale;
+  const seo = homeSeo[locale];
   document.title = seo.title;
   document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', seo.description);
   document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', seo.title);
@@ -72,8 +82,6 @@ updateShellTranslations();
 updateProjectTheme();
 
 const appDiv = document.querySelector<HTMLDivElement>('#app')!;
-const shellHeader = document.querySelector<HTMLElement>('.app-header');
-const shellFooter = document.querySelector<HTMLElement>('.app-footer');
 let contentTrigger: HTMLElement | null = null;
 
 document.addEventListener('click', event => {
