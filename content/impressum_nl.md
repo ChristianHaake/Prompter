@@ -1,6 +1,6 @@
 # Colofon
 
-> **Opmerking:** Deze pagina is met hulp van een KI vertaald. De Duitse versie is leidend: zie de [Duitse versie](/impressum/). Deze vertaling moet door de beheerder worden gecontroleerd.
+> **Opmerking:** Deze pagina is met hulp van een KI vertaald. De Duitse versie is leidend: zie de [Duitse versie](/impressum/). Goedgekeurd door de exploitant op 10 december 2026.
 
 Gegevens overeenkomstig § 5 DDG
 

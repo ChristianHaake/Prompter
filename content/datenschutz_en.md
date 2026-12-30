@@ -1,6 +1,6 @@
 # Privacy Policy
 
-> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/datenschutz/). This translation requires operator review.
+> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/datenschutz/). Approved by the operator on 10 December 2026.
 
 ## 1. Controller
 
@@ -100,5 +100,5 @@ objection. They may also lodge a complaint with a data protection authority.
 This notice may be updated when technical or legal changes require it. The
 current version published on this website applies.
 
-Last updated: June 2026
+Last updated: 10 December 2026
 

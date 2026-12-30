@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 const locales = {
   de: {
-    preview: 'Vorschau', present: 'Präsentieren', import: 'Projekt öffnen', export: 'Projekt speichern',
+    preview: 'Vorschau', present: 'Präsentieren', import: 'Laden', export: 'Exportieren',
     saved: 'Im Browser gespeichert.', importError: 'Fehler beim Öffnen der Datei. Die Datei enthält kein gültiges JSON.',
     history: 'Pitch-Verlauf',
     previewBack: 'Vorschau schließen', back: 'Zurück', fullscreen: 'Vollbild', faster: 'Geschwindigkeit erhöhen',
@@ -13,25 +13,25 @@ const locales = {
     example: 'Beispielprojekt', exampleAction: 'Beispielprojekt öffnen', exampleBody: 'lokales Beispielprojekt zur Photosynthese',
   },
   en: {
-    preview: 'Preview', present: 'Present', import: 'Open Project', export: 'Save Project',
+    preview: 'Preview', present: 'Present', import: 'Load', export: 'Export',
     saved: 'Saved in this browser.', importError: 'Error opening the file. The file does not contain valid JSON.',
     history: 'Pitch history',
     previewBack: 'Close preview', back: 'Back', fullscreen: 'Fullscreen', faster: 'Increase speed',
     helpBody: 'local browser teleprompter',
-    headings: ['Help', 'About Prompter', 'For Teachers', 'Support Prompter', 'Terms and conditions', 'Privacy Policy', 'Imprint', 'Contact'],
+    headings: ['Help', 'About Prompter', 'For Teachers', 'Support', 'Terms and conditions', 'Privacy Policy', 'Imprint', 'Contact'],
     example: 'Example project', exampleAction: 'Open example project', exampleBody: 'local photosynthesis example project',
   },
   fr: {
-    preview: 'Aperçu', present: 'Présenter', import: 'Ouvrir un projet', export: 'Enregistrer le projet',
+    preview: 'Aperçu', present: 'Présenter', import: 'Charger', export: 'Exporter',
     saved: 'Enregistré dans ce navigateur.', importError: 'Erreur lors de l’ouverture du fichier. Le fichier ne contient pas de JSON valide.',
     history: 'Historique des présentations',
     previewBack: 'Fermer l’aperçu', back: 'Retour', fullscreen: 'Plein écran', faster: 'Accélérer',
     helpBody: 'téléprompteur local dans le navigateur',
-    headings: ['Aide', 'À propos de Prompter', 'Pour les enseignants', 'Soutenir Prompter', 'Conditions d’utilisation (AGB)', 'Politique de confidentialité', 'Mentions légales', 'Contact'],
+    headings: ['Aide', 'À propos de Prompter', 'Pour les enseignants', 'Soutenir', 'Conditions d’utilisation (AGB)', 'Politique de confidentialité', 'Mentions légales', 'Contact'],
     example: 'Projet exemple', exampleAction: 'Ouvrir le projet exemple', exampleBody: 'projet local exemple sur la photosynthèse',
   },
   es: {
-    preview: 'Vista previa', present: 'Presentar', import: 'Abrir proyecto', export: 'Guardar proyecto',
+    preview: 'Vista previa', present: 'Presentar', import: 'Cargar', export: 'Exportar',
     saved: 'Guardado en este navegador.', importError: 'Error al abrir el archivo. El archivo no contiene JSON válido.',
     history: 'Historial de presentaciones',
     previewBack: 'Cerrar vista previa', back: 'Volver', fullscreen: 'Pantalla completa', faster: 'Aumentar velocidad',
@@ -40,7 +40,7 @@ const locales = {
     example: 'Proyecto de ejemplo', exampleAction: 'Abrir proyecto de ejemplo', exampleBody: 'proyecto local de ejemplo sobre la fotosíntesis',
   },
   nl: {
-    preview: 'Voorbeeld', present: 'Presenteren', import: 'Project openen', export: 'Project opslaan',
+    preview: 'Voorbeeld', present: 'Presenteren', import: 'Laden', export: 'Exporteren',
     saved: 'Opgeslagen in deze browser.', importError: 'Fout bij het openen van het bestand. Het bestand bevat geen geldige JSON.',
     history: 'Presentatiegeschiedenis',
     previewBack: 'Voorbeeld sluiten', back: 'Terug', fullscreen: 'Volledig scherm', faster: 'Sneller',
@@ -68,7 +68,9 @@ for (const [language, expected] of Object.entries(locales)) {
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     await expect(page.locator('#btn-preview')).toHaveText(expected.preview);
     await expect(page.locator('#btn-present')).toHaveText(expected.present);
+    await page.locator('.project-menu [data-creator-action-trigger]').click();
     await expect(page.locator('#btn-import')).toHaveText(expected.import);
+    await page.keyboard.press('Escape');
     await expect(page.locator('#btn-export')).toHaveText(expected.export);
     await expect(page.locator('#pitch-history-title')).toHaveText(expected.history);
 
@@ -130,7 +132,7 @@ for (const [language, expected] of Object.entries(locales)) {
   });
 }
 
-test('every language renders without raw translation keys and localizes the footer links', async ({ page }) => {
+test('every language renders without raw translation keys and localizes the shell links', async ({ page }) => {
   await page.goto('/');
   for (const language of ['de', 'en', 'fr', 'es', 'nl']) {
     await page.locator('#lang-select').selectOption(language);
@@ -155,9 +157,9 @@ test('every language renders without raw translation keys and localizes the foot
     expect(leakedKeys, `language ${language} leaks translation keys`).toEqual([]);
 
     await expect(page.locator('.more-apps-link')).not.toHaveText('');
-    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveCount(1);
+    await expect(page.locator('[data-creator-menu-panel] a[href*="/kontakt/"]')).toHaveCount(1);
     const expectedContactPath = language === 'de' ? '/kontakt/' : `/${language}/kontakt/`;
-    await expect(page.locator('.footer-nav a[href*="/kontakt/"]')).toHaveAttribute('href', expectedContactPath);
+    await expect(page.locator('[data-creator-menu-panel] a[href*="/kontakt/"]')).toHaveAttribute('href', expectedContactPath);
   }
 });
 

@@ -1,8 +1,8 @@
 # Terms and conditions
 
-> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/agb/). This translation requires operator review.
+> **Note:** This page was translated with the help of an AI. The German version is authoritative and remains the reference version: see the [German version](/agb/). Approved by the operator on 10 December 2026.
 
-**Draft for operator review. This version has not been approved.**
+**Approved by the operator on 10 December 2026.**
 
 ## Service
 

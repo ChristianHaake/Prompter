@@ -9,20 +9,36 @@ test('static routes retain the shared localized shell without JavaScript', async
       await page.goto(`${prefix}/${route}/`);
       await expect(page.locator('.app-header .brand')).toHaveAttribute('href', '/');
       await expect(page.locator('#lang-select')).toHaveValue(locale);
-      await expect(page.locator('#lang-select option')).toHaveText([
-        'Deutsch', 'English', 'Français', 'Español', 'Nederlands',
-      ]);
-      for (const target of ['hilfe', 'beispiele', 'ueber', 'agb', 'impressum', 'datenschutz', 'kontakt', 'unterstuetzung']) {
-        await expect(page.locator(`.footer-nav a[href="${prefix}/${target}/"]`)).toHaveCount(1);
+      await expect(page.locator('#lang-select option')).toHaveText(['🇩🇪', '🇬🇧', '🇫🇷', '🇪🇸', '🇳🇱']);
+      await expect(page.locator('#lang-select option').nth(0)).toHaveAttribute('aria-label', 'Deutsch');
+      for (const target of ['hilfe', 'beispiele', 'ueber', 'fuer-lehrkraefte', 'kontakt', 'unterstuetzung', 'agb', 'datenschutz', 'impressum']) {
+        await expect(page.locator(`[data-creator-menu-panel] a[href="${prefix}/${target}/"]`)).toHaveCount(1);
       }
+      for (const target of ['hilfe', 'beispiele', 'ueber', 'fuer-lehrkraefte', 'kontakt', 'agb', 'datenschutz', 'impressum']) {
+        await expect(page.locator(`.footer-noscript a[href="${prefix}/${target}/"]`)).toBeVisible();
+      }
+      await expect(page.locator('.footer-nav .support-link')).toHaveAttribute('href', `${prefix}/unterstuetzung/`);
+      await expect(page.locator('.footer-nav a')).toHaveCount(2);
       await expect(page.locator('.more-apps-link')).toHaveAttribute('target', '_blank');
       await expect(page.locator('.support-link svg')).toHaveAttribute('aria-hidden', 'true');
       await expect(page.locator('.github-link')).toHaveAttribute('aria-label', /Prompter.*GitHub/);
       await expect(page.locator('.footer-attribution')).toHaveAttribute('href', 'https://haak3.de/');
       await expect(page.locator('.seo-languages a')).toHaveCount(5);
       if (route === 'unterstuetzung') {
-        await expect(page.locator('article .support-cta svg')).toHaveAttribute('aria-hidden', 'true');
-        await expect(page.locator('article .support-cta')).toHaveAttribute('rel', 'noopener noreferrer');
+        const supportCta = page.locator('article .support-cta');
+        await expect(supportCta).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(supportCta.locator('svg')).toHaveCount(2);
+        for (const icon of await supportCta.locator('svg').all()) {
+          await expect(icon).toHaveAttribute('aria-hidden', 'true');
+        }
+        await expect(page.locator('article .support-page__hero')).toHaveCount(1);
+        await expect(page.locator('article .support-page__links a')).toHaveCount(2);
+        await expect(page.locator('article .support-page__contact a[href="mailto:apps@haak3.de"]')).toHaveCount(1);
+      }
+      if (route === 'kontakt') {
+        await expect(page.locator('article.contact-page a[href="mailto:apps@haak3.de"]')).toHaveCount(1);
+        await expect(page.locator('article.contact-page .contact-page__links a')).toHaveCount(2);
+        await expect(page.locator('article.contact-page .contact-page__profiles a')).toHaveCount(3);
       }
     }
   }
@@ -83,10 +99,10 @@ test('localized pages link to all reciprocal language versions', async ({ page }
   }
 });
 
-test('unapproved terms remain accessible but are not indexable', async ({ page }) => {
+test('operator-approved terms remain accessible and retain their noindex policy', async ({ page }) => {
   const response = await page.goto('/agb/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('article')).toContainText('Entwurf zur Betreiberprüfung');
+  await expect(page.locator('article')).toContainText('Vom Betreiber am 10. Dezember 2026 freigegeben');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
 

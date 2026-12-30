@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-> **Note :** Cette page a été traduite avec l’aide d’une IA. La version allemande fait foi et reste la version de référence : voir la [version allemande](/datenschutz/). Cette traduction doit être vérifiée par l’exploitant.
+> **Note :** Cette page a été traduite avec l’aide d’une IA. La version allemande fait foi et reste la version de référence : voir la [version allemande](/datenschutz/). Approuvé par l’exploitant le 10 décembre 2026.
 
 ## 1. Responsable du traitement
 
@@ -139,4 +139,4 @@ La présente politique de confidentialité peut être adaptée si des changement
 techniques ou juridiques le nécessitent. La version actuellement publiée sur ce
 site web est celle qui s’applique.
 
-Version : juin 2026
+Version : 10 décembre 2026

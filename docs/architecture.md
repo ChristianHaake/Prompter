@@ -30,7 +30,13 @@ one presentation view, and a small local store.
 
 ## Source Structure
 
-- `src/main.ts`: shell routing, Markdown content pages, and view mounting.
+- `src/main.ts`: shell routing, Markdown content pages, Creator header/footer
+  rendering, and view mounting.
+- `src/creator/shell.ts` & `src/creator/creator.css`: Vanilla TypeScript
+  implementation of the shared haak3 Creator shell (`renderHeader`,
+  `renderFooter`, `renderActionBar`, `renderActionMenu`, `initCreatorMenus`)
+  and unchanged shared base styles. Kept import-free so
+  `scripts/build-seo-pages.mjs` can transpile it directly for static SEO pages.
 - `src/i18n.ts`: language selection and translation lookup at runtime.
 - `src/i18n/translations.ts`: translation data for the five implemented
   languages, free of runtime dependencies so completeness can be unit-tested.
@@ -133,6 +139,10 @@ provide the no-JavaScript fallback. The small module preserves the chosen theme
 and locale, navigates to the matching translated path, and synchronizes the
 language menu when browser history restores a page. App project state stays
 local; content navigation never copies script text into URLs.
+Language changes are persisted before navigation, so returning before the next
+page's module loads preserves the chosen locale. Pending animation-frame updates
+retain that choice; a BFCache restoration resets it to the restored document's
+language.
 
 ## Network and Privacy
 

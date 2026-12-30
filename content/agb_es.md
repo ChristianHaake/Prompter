@@ -1,8 +1,8 @@
 # Condiciones de uso (AGB)
 
-> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/agb/). Esta traducción está pendiente de revisión por parte del operador.
+> **Nota:** Esta página se ha traducido con ayuda de una IA. El texto original en alemán es el autoritativo: consulta la [versión en alemán](/agb/). Aprobado por el operador el 10 de diciembre de 2026.
 
-**Borrador para revisión del operador. Esta versión aún no ha sido aprobada.**
+**Aprobado por el operador el 10 de diciembre de 2026.**
 
 ## Servicio
 
