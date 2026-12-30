@@ -35,6 +35,7 @@ jobs:
 
     - name: Run verification gate
       env:
+        DEBUG: pw:browser
         STAGE_BASE_URL: ${{ inputs.stage_smoke && 'https://stage.prompter.haak3.de' || '' }}
       run: npm run verify
       

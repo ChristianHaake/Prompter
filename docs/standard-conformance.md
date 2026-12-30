@@ -20,11 +20,31 @@ existing persisted projects and imported files are covered by regression tests.
 
 ## App-Specific Decisions
 
+- The development dependency audit includes the full dependency tree. Workbox
+  `7.4.1` still requires vulnerable Glob `^11.0.1`, so a scoped npm override pins
+  its build-time file discovery to patched Glob `14.0.6`. This deliberately
+  crosses the upstream major-version range; remove the override when Workbox
+  requires a patched Glob version (`>=14.0.6`). Build output, precache entries,
+  and the full browser suite must remain compatible when updating this override.
 - Audit corrections on 2026-12-08 unify the app and static content shell using
   `index.html` as their shared markup source. Both render paths use the same
   style rules, full-name language menu, required footer links, accessible
   repository name, and coffee/profile targets. The no-JavaScript content path
   retains full-name language links as progressive enhancement fallback.
+- Creator shell alignment (2026-12-10): Header, footer, language menu (flags
+  with `lang` and `aria-label`), info menu (`Für Lehrkräfte`, `Hilfe`,
+  `Beispiele`, `Über das Projekt`), and editor action bar (`Projekt` menu,
+  `Vorschau`, `Präsentieren`, primary orange `Exportieren` button, no undo/redo
+  buttons; existing reset undo banner preserved) match the Creator reference in
+  the shared standard. Because Prompter uses Vanilla TypeScript without React,
+  `src/creator/shell.ts` reproduces the Creator markup, `data-creator-*`
+  attributes, and menu behavior (toggle, outside click, Escape with focus
+  return, focusout) as pure string renderers and a delegated listener, reusing
+  `src/creator/creator.css` unchanged. `scripts/build-seo-pages.mjs` transpiles
+  `src/creator/shell.ts` at build time so static SEO pages share the exact same
+  header and footer, and `public/content-shell.js` provides the info-menu
+  behavior on static pages. This is a documented deviation from the React/TSX
+  sync manifest.
 - Central editor controls use 44px targets. Mobile editing retains at least
   280px text height and compact action rows. Dark-mode hover, input boundaries
   and content links use semantic contrast tokens, verified by browser tests.
@@ -86,13 +106,12 @@ Temporary or permanent: Temporary
 Review date: Before production release
 ```
 
-```text
-Rule: Browser and device validation must separate test harness failures from app behavior.
-Reason: Local Playwright Firefox on this macOS host fails to start its plugin-container with Operation not permitted; Linux CI passed all Firefox tests. Playwright WebKit reports an internal error on offline navigation; that one automated check is skipped for WebKit.
-Scope: Firefox local run and Safari/WebKit offline navigation. Chromium, Firefox, and WebKit online flows pass in Linux CI; real Safari offline behavior still needs confirmation.
-Temporary or permanent: Temporary
-Review date: Before production release
-```
+The earlier browser-harness exception was removed on 2026-12-09 by updating
+Playwright to `1.65.2` with Firefox 159 and WebKit 27.2. WebKit now navigates
+offline using the active service worker. Firefox starts locally and uses native
+reloads without the Firefox 151 driver-recovery workaround. Tests have no
+automatic retries; CI rejects flaky results and keeps failure traces and browser
+process diagnostics. Installed Safari/PWA and target-device checks remain manual.
 
 ```text
 Rule: PWA installability and offline behavior should be checked on target devices.
@@ -109,3 +128,23 @@ Scope: Interface texts in French, Spanish and Dutch
 Temporary or permanent: Temporary
 Review date: Before public production release
 ```
+
+
+## Shell alignment — 2026-12-10
+
+Header, footer, information-menu order, contact and support layouts now follow
+SocialMediaCreator's rendered support-page reference. The header measures 92px
+on desktop and 65px on mobile. Reading cards are 800px wide on desktop with
+16px outer gutters at 320px. Contact headings use 32px/20px; the support page
+preserves the operator-selected 32px title, large invitation, warm hero,
+coffee action and separate non-financial feedback section. This visible title
+size intentionally follows the requested live reference over the draft's
+small-title example. App logos, existing routes and product-specific text remain.
+
+Information routes are ordered Help, Examples where available, About,
+Educator guidance where applicable, Contact, Support, followed by separated
+legal routes and secondary tools. The compact footer groups haak3/local
+processing, Support, More apps, then the existing public-repository link.
+
+These are local implementation and browser-verification changes, not a
+production deployment or a claim of full accessibility conformance.

@@ -1,21 +1,17 @@
 # Apoyar
 
-Prompter se puede usar gratis. Las contribuciones son voluntarias y no cambian las funciones disponibles.
+Prompter sigue siendo gratuita, con o sin aportaciones. Mantengo la aplicación, corrijo errores y la pruebo en distintos dispositivos. Un café apoya este trabajo de forma voluntaria.
 
-## En qué ayudan las contribuciones
+## Si la aplicación te ayuda, invítame a un café
 
-Las contribuciones ayudan a mantener y desarrollar Prompter. Esto incluye corregir errores, hacer pruebas y mejorar la accesibilidad. La aplicación se distribuye como un sitio web estático en Cloudflare.
+[Invitar a un café](https://www.buymeacoffee.com/Haake)
 
-## Apoyo
+Este enlace abre Buy Me a Coffee en una pestaña nueva. El proveedor solo recibe una conexión entonces; esta página no carga ningún widget de donación.
 
-[Apoya a Prompter a través de Buy Me a Coffee](https://buymeacoffee.com/Haake)
+## Ayudar sin pagar
 
-El enlace abre un proveedor externo. Antes de abrirlo, Prompter no carga contenido, scripts ni píxeles de seguimiento de ese proveedor. Después de abrirlo, se aplica su [política de privacidad](https://www.buymeacoffee.com/privacy-policy).
-
-## Ayudar sin aportar dinero
+Un informe de error o una idea también me ayuda a mejorar Prompter.
 
 - [Informar de un error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
-- [Sugerir una función](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
-- Como alternativa, escribe a [apps@haak3.de](mailto:apps@haak3.de).
-
-Describe el navegador y los pasos para reproducir el problema, pero no compartas contenido privado de tus guiones.
+- [Proponer una función](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+- Para otras preguntas: [apps@haak3.de](mailto:apps@haak3.de)

@@ -54,7 +54,7 @@ describe('Translation completeness', () => {
 
   test('language menu in index.html matches the implemented locales', () => {
     const markup = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    const options = [...markup.matchAll(/<option value="([a-z]{2})">([^<]+)<\/option>/g)].map(match => ({
+    const options = [...markup.matchAll(/<option value="([a-z]{2})" lang="\1" aria-label="([^"]+)"[^>]*>([^<]+)<\/option>/g)].map(match => ({
       code: match[1],
       label: match[2].trim(),
     }));

@@ -1,21 +1,17 @@
-# Soutenir Prompter
+# Soutenir
 
-Prompter est gratuit. Les contributions sont volontaires et ne donnent accès à aucune fonctionnalité supplémentaire.
+Prompter reste gratuit, avec ou sans contribution. J’entretiens l’application, corrige les bugs et la teste sur différents appareils. Un café soutient librement ce travail.
 
-## À quoi servent les contributions ?
+## Si l’application vous aide, offrez-moi un café
 
-Les contributions soutiennent la maintenance et le développement de Prompter, notamment les corrections de bugs, les tests et l’amélioration de l’accessibilité. L’application est hébergée sous forme de site statique sur Cloudflare.
+[Offrir un café](https://www.buymeacoffee.com/Haake)
 
-## Contribuer
+Ce lien ouvre Buy Me a Coffee dans un nouvel onglet. Le fournisseur n’est contacté qu’à ce moment-là ; cette page ne charge aucun widget de don.
 
-[Soutenir Prompter sur Buy Me a Coffee](https://buymeacoffee.com/Haake)
+## Aider sans payer
 
-Ce lien ouvre un service externe. Avant que vous ouvriez le lien, Prompter ne charge aucun contenu, script ni pixel de suivi de ce service. Après avoir quitté l’application, la [politique de confidentialité du service](https://www.buymeacoffee.com/privacy-policy) s’applique.
+Un signalement de bug ou une idée m’aide aussi à améliorer Prompter.
 
-## Aider sans contribution financière
-
-- [Signaler un problème](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
-- [Suggérer une fonctionnalité](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
-- Vous pouvez aussi écrire à [apps@haak3.de](mailto:apps@haak3.de).
-
-Indiquez votre navigateur et les étapes pour reproduire le problème, mais ne partagez pas de contenu de script privé.
+- [Signaler un bug](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Proposer une fonctionnalité](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+- Pour toute autre question : [apps@haak3.de](mailto:apps@haak3.de)

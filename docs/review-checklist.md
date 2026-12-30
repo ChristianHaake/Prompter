@@ -1,5 +1,30 @@
 # Release Review
 
+## Firefox-Live-Korrekturen — 2026-12-09
+
+- [x] Gewählte Inhaltssprache wird vor der Navigation gespeichert; verzögerte
+  Frame-Callbacks überschreiben sie nicht. BFCache-Rückkehr bleibt URL-getreu.
+- [x] Regressionstest ohne Service-Worker-Cache und mit blockiertem Zielmodul:
+  alter Code scheitert, Korrektur erhält Sprache und Entwurf.
+- [x] GitHub-Touchziel-Prüfung rundet wie die bestehenden Target-Prüfungen auf
+  zwei Dezimalstellen; das CSS-Mindestmaß bleibt 44 Pixel.
+- [x] 20 gezielte Prüfungen über alle vier Browserprojekte sowie Lint,
+  Typecheck, 24 Unit-Tests, Build und vollständiger Audit (0 Befunde) bestanden.
+- Vollständige CI- und Produktionsnachweise werden im zugehörigen PR erfasst.
+
+## Browser-Teststabilität — 2026-12-09
+
+- [x] Playwright auf `1.65.2` mit Firefox 159 und WebKit 27.2 aktualisiert.
+- [x] WebKit-Offline-Skip entfernt; der Test wartet auf Service-Worker-Kontrolle,
+  navigiert bei abgeschaltetem Netzwerk und prüft Entwurf und Netzwerkfehler.
+- [x] Firefox verwendet native Reloads; alter Driver-Recovery-Code und manuelle
+  Wiederholung der Vorschau-Schrifteingabe sind entfernt.
+- [x] Automatische Test-Retries deaktiviert; CI lehnt Flaky-Ergebnisse ab und
+  behält Fehler-Traces sowie Browser-Prozessdiagnosen.
+- [x] 20 gezielte Prüfungen in allen vier Browserprojekten bestanden.
+- Vollständiger Linux-CI-Nachweis wird im zugehörigen PR dokumentiert.
+- Geräte-, Screenreader- und installierte PWA-Prüfungen bleiben manuell.
+
 ## Auditkorrekturen — 2026-12-08 (lokaler Arbeitsstand)
 
 - [x] Alle elf [Auditbefunde](audit-2026-12-08.md) umgesetzt; Details und
@@ -120,10 +145,9 @@ npx playwright test --project=webkit
 npx playwright test --project=firefox
 ```
 
-The WebKit offline-navigation test is skipped because Playwright WebKit reports
-an internal error at `page.goto` while offline. This is a test-harness limit,
-not evidence that installed Safari works offline. Stage device testing remains
-required.
+The former WebKit offline-navigation skip is resolved with Playwright 1.65.2.
+The automated check uses actual offline emulation and validates the retained
+draft. This does not replace installed Safari/PWA or target-device testing.
 
 ## Previous release review
 

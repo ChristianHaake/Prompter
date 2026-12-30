@@ -37,20 +37,22 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   const viewport = page.viewportSize();
   await expect(page.locator('.brand__logo')).toHaveCSS(
     'width',
-    viewport && viewport.width >= 640 ? '184px' : '120px',
+    viewport && viewport.width >= 640 ? '164px' : '120px',
   );
   await expect(page.locator('.privacy-badge')).toContainText('Lokale Verarbeitung im Browser');
   await expect(page.locator('.education-notice')).toHaveCount(0);
   await expect(page.locator('#lang-select')).toHaveValue('de');
-  await expect(page.locator('#lang-select option')).toHaveText(['Deutsch', 'English', 'Français', 'Español', 'Nederlands']);
+  await expect(page.locator('#lang-select option')).toHaveText(['🇩🇪', '🇬🇧', '🇫🇷', '🇪🇸', '🇳🇱']);
+  await expect(page.locator('#lang-select option').nth(0)).toHaveAttribute('aria-label', 'Deutsch');
   const privacyBox = await page.locator('.privacy-badge').boundingBox();
   const languageBox = await page.locator('.language-toggle').boundingBox();
-  const teacherBox = await page.locator('.header-button').boundingBox();
-  expect(privacyBox).toBeTruthy();
+  const menuTriggerBox = await page.locator('[data-creator-menu-trigger]').boundingBox();
+  if (viewport && viewport.width > 900) expect(privacyBox).toBeTruthy();
+  else await expect(page.locator('.privacy-badge')).toBeHidden();
   expect(languageBox).toBeTruthy();
-  expect(teacherBox).toBeTruthy();
-  expect(privacyBox!.y).toBeLessThan(languageBox!.y);
-  expect(privacyBox!.y).toBeLessThan(teacherBox!.y);
+  expect(menuTriggerBox).toBeTruthy();
+  expect(menuTriggerBox!.height).toBeGreaterThanOrEqual(44);
+  expect(menuTriggerBox!.width).toBeGreaterThanOrEqual(44);
 
   const githubLink = page.locator('.github-link');
   await expect(githubLink).toBeVisible();
@@ -63,56 +65,42 @@ test('has title, brand logo, and GitHub footer button', async ({ page }) => {
   await expect(supportLink).toContainText('Unterstützen');
 
   await expect(page.locator('.footer-local')).toContainText('Dein Skript bleibt in diesem Browser');
-  await expect(page.locator('.footer-nav')).toContainText('Über das Projekt');
   await expect(page.locator('.app-footer')).toHaveCSS('position', 'static');
   const footerLinks = page.locator('.footer-nav a');
-  await expect(footerLinks.nth(0)).toHaveText('Hilfe');
-  await expect(footerLinks.nth(1)).toHaveText('Beispiele');
-  await expect(footerLinks.nth(2)).toHaveText('Über das Projekt');
-  await expect(footerLinks.nth(3)).toHaveText('Weitere Apps');
-  await expect(footerLinks.nth(4)).toHaveText('AGB');
-  await expect(footerLinks.nth(5)).toHaveText('Impressum');
-  await expect(footerLinks.nth(6)).toHaveText('Datenschutz');
-  await expect(footerLinks.nth(7)).toHaveText('Kontakt');
+  await expect(footerLinks).toHaveText(['Unterstützen', 'Weitere Apps']);
 });
 
-test('editor workflow actions are floating pills below the text editor', async ({ page }) => {
+test('editor workflow actions use the Creator action bar below the text editor', async ({ page }) => {
   await page.goto('/');
 
   const textBox = await page.locator('#project-text').boundingBox();
-  const previewBox = await page.locator('#btn-preview').boundingBox();
-  const presentBox = await page.locator('#btn-present').boundingBox();
-  const resetBox = await page.locator('#btn-reset-project').boundingBox();
-  const importBox = await page.locator('#btn-import').boundingBox();
-  const exportBox = await page.locator('#btn-export').boundingBox();
+  const projectTrigger = page.locator('.project-menu [data-creator-action-trigger]');
+  const previewBtn = page.locator('#btn-preview');
+  const presentBtn = page.locator('#btn-present');
+  const exportBtn = page.locator('#btn-export');
+  const projectBox = await projectTrigger.boundingBox();
+  const previewBox = await previewBtn.boundingBox();
+  const presentBox = await presentBtn.boundingBox();
+  const exportBox = await exportBtn.boundingBox();
   expect(textBox).toBeTruthy();
+  expect(projectBox).toBeTruthy();
   expect(previewBox).toBeTruthy();
   expect(presentBox).toBeTruthy();
-  expect(resetBox).toBeTruthy();
-  expect(importBox).toBeTruthy();
   expect(exportBox).toBeTruthy();
   expect(previewBox!.y).toBeGreaterThan(textBox!.y + textBox!.height);
-  expect(importBox!.y).toBeGreaterThan(textBox!.y + textBox!.height);
-  const viewport = page.viewportSize();
-  if (viewport && viewport.width >= 640) {
-    expect(Math.abs(previewBox!.y - presentBox!.y)).toBeLessThan(4);
-    expect(Math.abs(presentBox!.y - resetBox!.y)).toBeLessThan(4);
-    expect(Math.abs(importBox!.y - exportBox!.y)).toBeLessThan(4);
-    expect(importBox!.y).toBeGreaterThan(previewBox!.y);
-  } else {
-    expect(Math.abs(previewBox!.y - presentBox!.y)).toBeLessThan(4);
-    expect(Math.abs(presentBox!.y - resetBox!.y)).toBeLessThan(4);
-    expect(Math.abs(importBox!.y - exportBox!.y)).toBeLessThan(4);
-    expect(importBox!.y).toBeGreaterThan(previewBox!.y);
-    await expect
-      .poll(async () => page.evaluate(() => document.body.scrollWidth <= window.innerWidth))
-      .toBe(true);
-  }
+  expect(exportBox!.y).toBeGreaterThan(textBox!.y + textBox!.height);
+
+  await projectTrigger.click();
+  await expect(page.locator('#btn-import')).toBeVisible();
+  await expect(page.locator('#btn-save-project')).toBeVisible();
+  await expect(page.locator('#btn-reset-project')).toBeVisible();
+  await page.keyboard.press('Escape');
 
   page.on('dialog', dialog => dialog.accept());
-  await page.locator('#project-text').fill('Undo Floating Pill');
+  await page.locator('#project-text').fill('Undo Action Bar');
+  await projectTrigger.click();
   await page.locator('#btn-reset-project').click();
-  await expect(page.locator('.editor-floating-actions #btn-undo-last-action')).toBeVisible();
+  await expect(page.locator('#undo-banner #btn-undo-last-action')).toBeVisible();
 });
 
 test('text panel heading reflects the project title with fallback', async ({ page }) => {
@@ -174,18 +162,35 @@ test('PWA manifest and service worker are available in production preview', asyn
   expect(serviceWorkerText.match(/manifest\.webmanifest/g)).toHaveLength(1);
 });
 
-test('service worker keeps the app shell navigable offline', async ({ page, context }, testInfo) => {
-  test.skip(testInfo.project.name === 'webkit', 'Playwright WebKit fails offline navigation internally; check Safari on a device.');
+test('service worker keeps the app shell navigable offline', async ({ page, context }) => {
   await page.goto('/');
+  await page.locator('#project-text').fill('Offline draft remains available');
+  await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise<void>(resolve => navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), { once: true }));
+    }
   });
 
-  await context.setOffline(true);
-  await page.goto('/');
-  await expect(page.locator('#btn-present')).toBeVisible();
-  await expect(page.locator('#project-text')).toBeVisible();
-  await context.setOffline(false);
+  try {
+    await context.setOffline(true);
+    expect(await page.evaluate(() => navigator.onLine)).toBe(false);
+    const response = await page.goto('/');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('#btn-present')).toBeVisible();
+    await expect(page.locator('#project-text')).toHaveValue('Offline draft remains available');
+    expect(await page.evaluate(async () => {
+      try {
+        await fetch(`/offline-network-probe?${Date.now()}`, { cache: 'no-store' });
+        return false;
+      } catch {
+        return true;
+      }
+    })).toBe(true);
+  } finally {
+    await context.setOffline(false);
+  }
 });
 
 test('can type text and use presentation controls', async ({ page }) => {
@@ -228,15 +233,9 @@ test('preview reflects settings without recording pitch history', async ({ page 
   // Preview is playable (no countdown), so play is enabled immediately.
   await expect(page.locator('#btn-playpause')).toBeEnabled();
 
-  // WebKit automation occasionally focuses and blurs this number input without
-  // delivering its input event. Retry the interaction, but still require the
-  // stored value to update before exercising playback.
   const previewFontSize = page.locator('#preview-fontsize');
-  for (let attempt = 0; attempt < 3; attempt++) {
-    await previewFontSize.fill('80');
-    await previewFontSize.press('Tab');
-    if (await page.locator('#prompter-text').evaluate(el => getComputedStyle(el).fontSize) === '80px') break;
-  }
+  await previewFontSize.fill('80');
+  await previewFontSize.press('Tab');
   await expect(previewFontSize).toHaveValue('80');
   await expect(page.locator('#prompter-text')).toHaveCSS('font-size', '80px');
   await page.locator('#btn-playpause').click();
@@ -387,6 +386,7 @@ test('undo restores reset draft and cleared pitch history', async ({ page }) => 
   await page.goto('/');
   await page.locator('#project-title').fill('Undo Projekt');
   await page.locator('#project-text').fill('Dieser Entwurf kommt zurueck.');
+  await page.locator('.project-menu [data-creator-action-trigger]').click();
   await page.locator('#btn-reset-project').click();
   await page.locator('#btn-undo-last-action').click();
   await expect(page.locator('#project-title')).toHaveValue('Undo Projekt');
@@ -421,6 +421,7 @@ test('reset clears pending editor text updates', async ({ page }) => {
 
   await page.goto('/');
   await page.locator('#project-text').fill('This pending text must not return after reset.');
+  await page.locator('.project-menu [data-creator-action-trigger]').click();
   await page.locator('#btn-reset-project').click();
 
   await expect(page.locator('#project-text')).toHaveValue(/Hallo und herzlich willkommen/);
@@ -489,7 +490,7 @@ test('opening the local example requires confirmation and preserves a cancelled 
   await expect(page.locator('#project-text')).toContainText('Photosynthese');
 });
 
-test('export and sanitized presentation work under production CSP', async ({ page }) => {
+test('export and sanitized presentation work under production CSP', async ({ page, browserName }) => {
   const cspErrors: string[] = [];
   page.on('console', message => {
     const text = message.text();
@@ -517,7 +518,11 @@ test('export and sanitized presentation work under production CSP', async ({ pag
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#btn-export').click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('Runtime - Audit- File-.prompter');
+  // Linux WebKit reports spaces as underscores in the suggested download name.
+  const expectedFilename = browserName === 'webkit' && process.platform === 'linux'
+    ? 'Runtime_-_Audit-_File-.prompter'
+    : 'Runtime - Audit- File-.prompter';
+  expect(download.suggestedFilename()).toBe(expectedFilename);
 
   const path = await download.path();
   expect(path).toBeTruthy();
@@ -709,9 +714,13 @@ test('responsive shell and footer remain reachable without overflow', async ({ p
     const support = await page.locator('.support-link').boundingBox();
     expect(language?.height).toBeGreaterThanOrEqual(44);
     expect(support?.height).toBeGreaterThanOrEqual(44);
-    for (const route of ['hilfe', 'beispiele', 'ueber', 'agb', 'impressum', 'datenschutz', 'unterstuetzung']) {
-      await expect(page.locator(`.footer-nav a[href="/${route}/"]`)).toBeVisible();
+    await expect(page.locator('.footer-nav .support-link')).toBeVisible();
+    await expect(page.locator('.footer-nav .more-apps-link')).toBeVisible();
+    await page.locator('[data-creator-menu-trigger]').click();
+    for (const route of ['fuer-lehrkraefte', 'hilfe', 'beispiele', 'ueber', 'kontakt', 'unterstuetzung', 'agb', 'datenschutz', 'impressum']) {
+      await expect(page.locator(`[data-creator-menu-panel] a[href="/${route}/"]`)).toBeVisible();
     }
+    await page.keyboard.press('Escape');
     if (viewport.width <= 800) {
       const text = await page.locator('.preview-panel').boundingBox();
       const settings = await page.locator('.editor-panel').boundingBox();
@@ -829,8 +838,9 @@ test('repository link shows a tooltip on hover and keyboard focus', async ({ pag
 
   const box = await page.locator('.github-link').boundingBox();
   expect(box).toBeTruthy();
-  expect(box!.height).toBeGreaterThanOrEqual(44);
-  expect(box!.width).toBeGreaterThanOrEqual(44);
+  // Firefox may report 43.999938 for an exact 44 CSS-pixel target.
+  expect(Number(box!.height.toFixed(2))).toBeGreaterThanOrEqual(44);
+  expect(Number(box!.width.toFixed(2))).toBeGreaterThanOrEqual(44);
 });
 
 test('advanced settings are collapsed by default and operable with the keyboard', async ({ page }) => {
@@ -858,12 +868,13 @@ test('advanced settings are collapsed by default and operable with the keyboard'
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
 });
 
-test('contact page is reachable from the footer and keeps the current draft', async ({ page }) => {
+test('contact page is reachable from the information menu and keeps the current draft', async ({ page }) => {
   await page.goto('/');
   await page.locator('#project-text').fill('Entwurf vor dem Kontakt');
   await expect(page.locator('#save-status')).toContainText('Im Browser gespeichert');
 
-  await page.locator('.footer-nav a[href="/kontakt/"]').click();
+  await page.locator('[data-creator-menu-trigger]').click();
+  await page.locator('[data-creator-menu-panel] a[href="/kontakt/"]').click();
   await expect(page.locator('article h1')).toHaveText('Kontakt');
   await expect(page.locator('article')).toContainText('apps@haak3.de');
   await expect(page.locator('article a[href^="https://haak3.atlassian.net/"]').first()).toHaveAttribute('target', '_blank');
